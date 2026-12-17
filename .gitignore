@@ -1,0 +1,11 @@
+# Konfigurasi lokal yang berisi kredensial database
+config/database.local.php
+
+# Editor dan sistem operasi
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Log
+*.log
