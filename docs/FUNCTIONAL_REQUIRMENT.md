@@ -28,7 +28,7 @@
 | **FR-17** | Menambah Anggaran                                 | Pengguna | Anggaran        | Pengguna dapat menetapkan batas anggaran untuk sebuah kategori pengeluaran pada bulan dan tahun tertentu.                                                         |
 | **FR-18** | Mengubah Anggaran                                 | Pengguna | Anggaran        | Pengguna dapat mengubah batas anggaran yang tersimpan.                                                                                                            |
 | **FR-19** | Menghapus Anggaran                                | Pengguna | Anggaran        | Pengguna dapat menghapus anggaran yang tidak diperlukan.                                                                                                          |
-| **FR-20** | Melihat Dasbor                                    | Pengguna | Dasbor          | Pengguna dapat melihat ringkasan keuangan bulan berjalan berupa total pemasukan, pengeluaran, dan arus kas bersih.                                                |
+| **FR-20** | Melihat Ringkasan Dasbor                          | Pengguna | Dasbor          | Pengguna dapat melihat ringkasan keuangan bulan berjalan berupa total pemasukan, pengeluaran, dan arus kas bersih.                                                |
 | **FR-21** | Melihat Rasio Sisa Pemasukan                      | Pengguna | Dasbor          | Pengguna dapat melihat persentase sisa pemasukan bulan berjalan setelah dikurangi pengeluaran.                                                                    |
 | **FR-22** | Melihat Tren Arus Kas 6 Bulan                     | Pengguna | Dasbor          | Pengguna dapat melihat tren pemasukan, pengeluaran, dan arus kas bersih selama 6 bulan terakhir dalam bentuk tabel per bulan (grafik bersifat opsional).          |
 | **FR-23** | Melihat Daftar Target Tabungan                    | Pengguna | Target Tabungan | Pengguna dapat melihat daftar target tabungan beserta jumlah terkumpul, sisa, dan persentase progresnya.                                                          |
@@ -41,8 +41,6 @@
 | **FR-30** | Melihat Peringkat Pengeluaran per Kategori        | Pengguna | Analisis        | Pengguna dapat melihat daftar kategori pengeluaran terurut dari yang terbesar beserta total, persentase, dan jumlah transaksinya.                                 |
 | **FR-31** | Melihat Pengeluaran Terbesar                      | Pengguna | Analisis        | Pengguna dapat melihat daftar 5 transaksi pengeluaran terbesar pada bulan yang dipilih.                                                                           |
 | **FR-32** | Membandingkan Pengeluaran dengan Bulan Sebelumnya | Pengguna | Analisis        | Pengguna dapat melihat daftar perbandingan total pengeluaran per kategori dengan bulan sebelumnya beserta selisih dan penanda naik atau turun.                    |
-
-> Akun dibuat melalui registrasi mandiri oleh pengguna.
 
 ## Aturan Bisnis
 
