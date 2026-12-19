@@ -1,9 +1,9 @@
 ﻿# Implementation Plan
 
 **Task:** `Domain Target Tabungan (FR-23 s.d. FR-28) — rencana implementasi dan strategi pengujian`
-**Status:** `DRAFT`
+**Status:** `DONE`
 **Created:** `2026-12-18`
-**Updated:** `2026-12-18`
+**Updated:** `2026-12-19`
 
 ## 1. Discovery
 
@@ -257,43 +257,43 @@
 | Catatan terlalu panjang | Error DB | Validasi max 255 |
 
 **Required Checks:**
-- [ ] `php -l` pada semua file PHP domain Target Tabungan
-- [ ] E2E `test/e2e-target-tabungan.php` PASS
-- [ ] Regression `tests/e2e-pengguna.php` PASS
-- [ ] Cek tidak ada query SQL di halaman `goals`/`goals/savings`
-- [ ] Cek prepared statement untuk semua input user
-- [ ] Cek `e()` pada semua output
-- [ ] Cek CSRF pada semua form POST
+- [x] `php -l` pada semua file PHP domain Target Tabungan
+- [x] E2E `tests/e2e-target-tabungan.php` PASS
+- [x] Regression `tests/e2e-pengguna.php` PASS
+- [x] Cek tidak ada query SQL di halaman `goals`/`goals/savings`
+- [x] Cek prepared statement untuk semua input user
+- [x] Cek `e()` pada semua output
+- [x] Cek CSRF pada semua form POST
 
 ## 8. Definition of Done
 
-- [ ] Semua fase domain Target Tabungan (FR-23..FR-28) selesai sesuai scope.
-- [ ] Implementasi mengikuti arsitektur modul/layer proyek.
-- [ ] JSDoc ada pada semua function baru di `src/modules/goals/*`.
-- [ ] Validasi PHP lint dan test E2E lolos.
-- [ ] Tidak ada perubahan di luar kebutuhan domain Target Tabungan (kecuali nav dashboard minimal).
-- [ ] Arsitektur/konvensi existing dipertahankan.
+- [x] Semua fase domain Target Tabungan (FR-23..FR-28) selesai sesuai scope.
+- [x] Implementasi mengikuti arsitektur modul/layer proyek.
+- [x] JSDoc ada pada semua function baru di `src/modules/goals/*`.
+- [x] Validasi PHP lint dan test E2E lolos.
+- [x] Tidak ada perubahan di luar kebutuhan domain Target Tabungan (kecuali nav dashboard minimal).
+- [x] Arsitektur/konvensi existing dipertahankan.
 
 ## 9. Execution Log
 
 | Phase | Status | Actual Changes | Validation |
 |---|---|---|---|
-| 1 | PENDING | - | - |
-| 2 | PENDING | - | - |
-| 3 | PENDING | - | - |
-| 4 | PENDING | - | - |
-| 5 | PENDING | - | - |
-| 6 | PENDING | - | - |
+| 1 | DONE | `src/modules/goals/goal_repository.php`, `src/modules/goals/goal_service.php` (validasi, progres cap 100% BR-12, status tercapai BR-13, kepemilikan via `goals.user_id` BR-01) | `php -l` lolos |
+| 2 | DONE | `src/modules/goals/goal_actions.php`, `src/modules/goals/saving_actions.php` (auth, CSRF semua POST, flash, redirect PRG) | `php -l` lolos; CSRF/kepemilikan negatif terverifikasi E2E |
+| 3 | DONE | `src/app/dashboard/goals/index.php` (FR-23..FR-26), link Target Tabungan di `src/app/dashboard/index.php` | `php -l` lolos; E2E FR-23..FR-26 PASS |
+| 4 | DONE | `src/app/dashboard/goals/savings/index.php` (FR-27, FR-28) | `php -l` lolos; E2E FR-27..FR-28 PASS |
+| 5 | DONE | `tests/e2e-target-tabungan.php` (39 assertion: positive/negative/edge FR-23..FR-28, BR-01/BR-12/BR-13/BR-14, cleanup user uji) | `php tests/e2e-target-tabungan.php http://hartaku.test` PASS (exit 0) |
+| 6 | DONE | Hardening: tanpa SQL di halaman, prepared statement, `e()`, CSRF, cek BOM | `php -l` semua file baru lolos; regresi `e2e-pengguna`, `e2e-dasbor`, `e2e-analisis` PASS (exit 0) |
 
-**Deviations:** belum ada.
+**Deviations:** script test ditempatkan di `tests/` (bukan `test/`) mengikuti konvensi existing `tests/e2e-pengguna.php` dan `AGENTS.md`; handler mengikuti pola `profile_actions`/`analytics_actions` existing (PDO + userId eksplisit).
 
 ## 10. Final Report
 
-- **Summary:** belum dieksekusi (plan only).
-- **Files Changed:** belum ada.
-- **Validation:** belum ada.
-- **Limitations:** plan disusun tanpa mengubah source code / tanpa membuat test script.
-- **Remaining Work:** implementasi Phase 1–6 setelah plan disetujui.
+- **Summary:** Domain Target Tabungan FR-23..FR-28 terimplementasi end-to-end (CRUD target, tambah setoran, riwayat, progres/sisa/status, hapus cascade riwayat).
+- **Files Changed:** `src/modules/goals/{goal_repository,goal_service,goal_actions,saving_actions}.php`, `src/app/dashboard/goals/index.php`, `src/app/dashboard/goals/savings/index.php`, `src/app/dashboard/index.php` (nav), `tests/e2e-target-tabungan.php`, plan ini.
+- **Validation:** `php -l` lolos semua file baru; `php tests/e2e-target-tabungan.php http://hartaku.test` 39 PASS; regresi `tests/e2e-pengguna.php`, `tests/e2e-dasbor.php`, `tests/e2e-analisis.php` PASS; tanpa BOM/SQL di halaman.
+- **Limitations:** tidak ada edit/hapus setoran individual dan tidak ada integrasi ke transaksi (sesuai scope/BR-14).
+- **Remaining Work:** tidak ada untuk FR-23..FR-28.
 - **Commit:** `feat(goals): implement savings goal domain (FR-23-FR-28)` (usulan saat implementasi).
 
 ## 11. Assumptions & Open Questions

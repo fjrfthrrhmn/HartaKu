@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 
 function startSession(): void
 {
