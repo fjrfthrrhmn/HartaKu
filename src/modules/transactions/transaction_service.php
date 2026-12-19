@@ -119,6 +119,34 @@ function getTransactionsForUser(PDO $pdo, int $userId, array $filters): array
 }
 
 /**
+ * Menghitung ringkasan tampilan dari daftar transaksi yang sedang ditampilkan (FR-10).
+ *
+ * @param array<int, array<string, mixed>> $transactions Daftar transaksi hasil query.
+ * @return array{count:int, total_income:float, total_expense:float} Jumlah transaksi, total pemasukan, dan total pengeluaran.
+ */
+function summarizeTransactions(array $transactions): array
+{
+    $totalIncome = 0.0;
+    $totalExpense = 0.0;
+
+    foreach ($transactions as $transaction) {
+        $amount = (float) ($transaction['jumlah'] ?? 0);
+        $type = (string) ($transaction['category_type'] ?? '');
+        if ($type === 'pemasukan') {
+            $totalIncome += $amount;
+        } elseif ($type === 'pengeluaran') {
+            $totalExpense += $amount;
+        }
+    }
+
+    return [
+        'count' => count($transactions),
+        'total_income' => $totalIncome,
+        'total_expense' => $totalExpense,
+    ];
+}
+
+/**
  * Mengambil daftar kategori milik user untuk form dan filter.
  *
  * @param PDO $pdo Koneksi database.
