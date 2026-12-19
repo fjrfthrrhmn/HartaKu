@@ -5,6 +5,7 @@ require_once __DIR__ . '/../../../shared/csrf.php';
 require_once __DIR__ . '/../../../shared/flash.php';
 require_once __DIR__ . '/../../../shared/view.php';
 require_once __DIR__ . '/../../../shared/url.php';
+require_once __DIR__ . '/../../../shared/layout.php';
 require_once __DIR__ . '/../../../config/session.php';
 require_once __DIR__ . '/../../../config/database.php';
 require_once __DIR__ . '/../../../modules/transactions/transaction_actions.php';
@@ -44,32 +45,6 @@ $isTransactionFormPost = $requestMethod === 'POST' && in_array($postedAction, ['
 $openTransactionDialog = $editing !== null || $isCreateRequest || $isTransactionFormPost;
 $hasTransactionFormErrors = $state['errors'] !== [] && ($isTransactionFormPost || $editing !== null);
 
-$displayName = trim((string) ($_SESSION['user_name'] ?? ''));
-if ($displayName === '') {
-    $displayName = 'Pengguna';
-}
-$displayEmail = trim((string) ($_SESSION['user_email'] ?? ''));
-if ($displayEmail === '') {
-    $displayEmail = '-';
-}
-$nameParts = preg_split('/\s+/u', $displayName) ?: [];
-$initials = '';
-foreach (array_slice($nameParts, 0, 2) as $part) {
-    $initials .= mb_strtoupper(mb_substr($part, 0, 1));
-}
-if ($initials === '') {
-    $initials = 'P';
-}
-
-$navItems = [
-    ['label' => 'Dasbor', 'path' => 'src/app/dashboard/index.php', 'icon' => 'home', 'current' => false],
-    ['label' => 'Transaksi', 'path' => 'src/app/dashboard/transactions/index.php', 'icon' => 'receipt-text', 'current' => true],
-    ['label' => 'Kategori', 'path' => 'src/app/dashboard/categories/index.php', 'icon' => 'layers', 'current' => false],
-    ['label' => 'Anggaran', 'path' => 'src/app/dashboard/budgets/index.php', 'icon' => 'wallet', 'current' => false],
-    ['label' => 'Target Tabungan', 'path' => 'src/app/dashboard/goals/index.php', 'icon' => 'target', 'current' => false],
-    ['label' => 'Analisis', 'path' => 'src/app/dashboard/analytics/index.php', 'icon' => 'chart-pie', 'current' => false],
-    ['label' => 'Profil', 'path' => 'src/app/dashboard/profile/index.php', 'icon' => 'user', 'current' => false],
-];
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -86,6 +61,7 @@ $navItems = [
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <script src="https://unpkg.com/reicon/cdn/reicon.js" defer></script>
     <script src="../../../assets/js/auth.js" defer></script>
+    <script src="../../../assets/js/sidebar.js" defer></script>
     <script src="../../../assets/js/transactions.js" defer></script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -97,76 +73,7 @@ $navItems = [
 </head>
 
 <body class="min-h-screen bg-[var(--background)] text-[var(--foreground)] antialiased">
-    <header class="sticky top-0 z-40 flex items-center justify-between border-b border-[var(--border)] bg-[var(--background)] px-4 py-3 backdrop-blur lg:hidden">
-        <a href="<?= e(appUrl('src/app/dashboard/index.php')) ?>" class="flex items-center gap-2.5 text-base font-semibold">
-            <span class="b-pri grid size-8 place-items-center rounded-lg">
-                <re-icon icon="wallet" size="16" aria-hidden="true"></re-icon>
-            </span>
-            HartaKu
-        </a>
-        <button
-            type="button"
-            class="btn b-out ico border border-[var(--border)]"
-            aria-label="Buka navigasi"
-            aria-controls="app-sidebar"
-            aria-expanded="false"
-            data-sidebar-toggle
-        >
-            <re-icon icon="menu" size="18" aria-hidden="true"></re-icon>
-        </button>
-    </header>
-
-    <div
-        class="fixed inset-0 z-40 hidden bg-black/40 lg:hidden"
-        data-sidebar-overlay
-        aria-hidden="true"
-    ></div>
-
-    <aside
-        id="app-sidebar"
-        class="fixed inset-y-3 left-3 z-50 flex w-64 -translate-x-[115%] flex-col gap-2 overflow-y-auto rounded-2xl border border-[var(--sidebar-border)] bg-[var(--sidebar)] p-4 text-[var(--sidebar-foreground)] shadow-lg transition-transform duration-300 data-[open=true]:translate-x-0 lg:translate-x-0"
-        aria-label="Navigasi samping"
-    >
-        <div class="flex items-center justify-between">
-            <a href="<?= e(appUrl('src/app/dashboard/index.php')) ?>" class="flex items-center gap-2.5 text-base font-semibold no-underline">
-                <span class="b-pri grid size-8 place-items-center rounded-lg">
-                    <re-icon icon="wallet" size="16" aria-hidden="true"></re-icon>
-                </span>
-                HartaKu
-            </a>
-        </div>
-
-        <nav class="nav mt-3 flex flex-col gap-0.5" aria-label="Navigasi utama">
-            <?php foreach ($navItems as $navItem): ?>
-                <a
-                    href="<?= e(appUrl($navItem['path'])) ?>"
-                    <?php if ($navItem['current']): ?>
-                        aria-current="page"
-                        class="rounded-full bg-[var(--accent)] font-medium text-[var(--accent-foreground)]"
-                    <?php endif; ?>
-                >
-                    <re-icon icon="<?= e($navItem['icon']) ?>" size="16" aria-hidden="true"></re-icon>
-                    <?= e($navItem['label']) ?>
-                </a>
-            <?php endforeach; ?>
-        </nav>
-
-        <div class="mt-auto flex items-center gap-3 rounded-xl border border-[var(--border)] p-2">
-            <span class="grid size-9 shrink-0 place-items-center rounded-full bg-[var(--muted)] text-sm font-semibold" aria-hidden="true">
-                <?= e($initials) ?>
-            </span>
-            <div class="min-w-0 flex-1 text-sm">
-                <b class="block truncate"><?= e($displayName) ?></b>
-                <span class="block truncate text-xs text-[var(--muted-foreground)]"><?= e($displayEmail) ?></span>
-            </div>
-            <form method="post" action="<?= e(appUrl('src/app/(public)/auth/logout/')) ?>">
-                <input type="hidden" name="csrf_token" value="<?= e(csrfToken()) ?>">
-                <button type="submit" class="btn b-gho ico" aria-label="Keluar" title="Keluar">
-                    <re-icon icon="arrow-right-up" size="16" aria-hidden="true"></re-icon>
-                </button>
-            </form>
-        </div>
-    </aside>
+    <?php renderAppSidebar('transactions'); ?>
 
     <main class="px-4 pb-16 pt-6 lg:ml-72 lg:px-10">
         <div class="mx-auto max-w-6xl">
