@@ -141,7 +141,7 @@ $openDrawer = isset($_GET['drawer']) && $_GET['drawer'] === 'password';
                     <span class="grid size-10 shrink-0 place-items-center rounded-[var(--radius)] bg-[var(--muted)] text-[var(--foreground)]"><re-icon icon="bell" size="18"></re-icon></span>
                     <span>
                         <span class="block text-sm font-medium">Notifikasi</span>
-                        <span class="mt-1 block text-sm text-[var(--muted-foreground)]">Kelola pengingat dan pemberitahuan.</span>
+                        <span class="mt-1 block text-sm text-[var(--muted-foreground)]">Kelola pemberitahuan.</span>
                     </span>
                 </button>
                 <button type="button" class="card flex items-start gap-4 text-left transition hover:bg-[var(--accent)]" data-soon="Keamanan">
@@ -155,7 +155,7 @@ $openDrawer = isset($_GET['drawer']) && $_GET['drawer'] === 'password';
                     <span class="grid size-10 shrink-0 place-items-center rounded-[var(--radius)] bg-[var(--muted)] text-[var(--foreground)]"><re-icon icon="info-circle" size="18"></re-icon></span>
                     <span>
                         <span class="block text-sm font-medium">Bantuan</span>
-                        <span class="mt-1 block text-sm text-[var(--muted-foreground)]">Temukan jawaban atas pertanyaan umum.</span>
+                        <span class="mt-1 block text-sm text-[var(--muted-foreground)]">Temukan jawaban pertanyaan.</span>
                     </span>
                 </button>
                 <button type="button" class="card flex items-start gap-4 text-left transition hover:bg-[var(--accent)]" data-soon="Dukungan">
