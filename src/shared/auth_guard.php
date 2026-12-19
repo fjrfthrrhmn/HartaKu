@@ -18,7 +18,7 @@ function currentUserId(): ?int
 function requireAuth(): void
 {
     if (!isLoggedIn()) {
-        header('Location: ' . appUrl('src/app/(public)/auth/login/'));
+        header('Location: ' . appUrl('src/app/(public)/auth/login/index.php'));
         exit;
     }
 }
