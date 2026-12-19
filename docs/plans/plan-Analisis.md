@@ -1,9 +1,9 @@
 ﻿# Implementation Plan
 
 **Task:** `Domain Analisis (FR-29 s.d. FR-32) — rencana implementasi dan strategi pengujian`
-**Status:** `DRAFT`
+**Status:** `COMPLETE`
 **Created:** `2026-12-18`
-**Updated:** `2026-12-18`
+**Updated:** `2026-12-19`
 
 ## 1. Discovery
 
@@ -44,17 +44,15 @@
 - FR-30 Peringkat pengeluaran per kategori (total, persentase, jumlah transaksi), urut terbesar.
 - FR-31 Daftar 5 transaksi pengeluaran terbesar pada bulan dipilih.
 - FR-32 Perbandingan total pengeluaran per kategori dengan bulan sebelumnya (selisih, penanda naik/turun).
-- Rencana script test E2E analisis di folder `test/`.
+- Script test E2E analisis di folder `tests/` (mengikuti konvensi folder existing proyek).
 
 **Out of Scope:**
 - FR di luar 29–32.
-- UI/styling/CSS/JS, chart library, export.
+- Styling/CSS/JS dan chart library; diagram lingkaran memakai SVG inline minimal yang dirender server.
 - Filter selain bulan/tahun periode.
 - Perubahan schema DB.
-- Pembuatan/eksekusi test script aktual (plan only).
 
 **Constraints:**
-- Jangan ubah source code / jangan buat script test.
 - Ikuti arsitektur/layer/naming; teks UI/komentar Indonesia, kode/identifier Inggris.
 - Tidak ada asumsi fitur di luar FR.
 - Reuse shared helper existing; hindari duplikasi.
@@ -71,21 +69,21 @@
 - DELETE: tidak ada.
 
 **Tasks:**
-- [ ] Repository: `getExpenseCompositionByCategory(PDO $pdo, int $userId, int $month, int $year): array` (SUM jumlah, COUNT transaksi per kategori pengeluaran bulan dipilih; JOIN categories; WHERE user_id, tipe pengeluaran, bulan/tahun; GROUP BY category).
-- [ ] Repository: `getTopExpenses(PDO $pdo, int $userId, int $month, int $year, int $limit = 5): array` (transaksi pengeluaran terbesar bulan dipilih dengan nama kategori, tanggal, jumlah, catatan).
-- [ ] Repository: `getExpenseTotalsByCategory(PDO $pdo, int $userId, int $month, int $year): array` (total pengeluaran per kategori untuk periode; dipakai untuk bulan dipilih/sebelumnya).
-- [ ] Service: `normalizePeriod(?string $month, ?string $year): array{month:int,year:int}` default bulan/tahun berjalan.
-- [ ] Service: `buildComposition(array $rows): array` menghitung total keseluruhan, persentase per kategori (BR-15), urutan terbesar (FR-30), dan flag data kosong.
-- [ ] Service: `buildComparison(array $currentRows, array $previousRows): array` menggabungkan kategori dari kedua periode, default 0 untuk kategori yang tidak ada di salah satu sisi (BR-16), hitung selisih dan status (`naik`/`turun`/`tetap`).
-- [ ] Service: `getAnalyticsData(PDO $pdo, int $userId, ?string $month, ?string $year): array` orkestrasi periode saat ini/sebelumnya dan semua dataset.
-- [ ] Pastikan semua kalkulasi hanya transaksi pengeluaran (BR-15) dan scoped user (BR-01).
-- [ ] Tambahkan JSDoc pada setiap function.
+- [x] Repository: `getExpenseCompositionByCategory(PDO $pdo, int $userId, int $month, int $year): array` (SUM jumlah, COUNT transaksi per kategori pengeluaran bulan dipilih; JOIN categories; WHERE user_id, tipe pengeluaran, bulan/tahun; GROUP BY category).
+- [x] Repository: `getTopExpenses(PDO $pdo, int $userId, int $month, int $year, int $limit = 5): array` (transaksi pengeluaran terbesar bulan dipilih dengan nama kategori, tanggal, jumlah, catatan).
+- [x] Repository: `getExpenseTotalsByCategory(PDO $pdo, int $userId, int $month, int $year): array` (total pengeluaran per kategori untuk periode; dipakai untuk bulan dipilih/sebelumnya).
+- [x] Service: `normalizePeriod(?string $month, ?string $year): array{month:int,year:int}` default bulan/tahun berjalan.
+- [x] Service: `buildComposition(array $rows): array` menghitung total keseluruhan, persentase per kategori (BR-15), urutan terbesar (FR-30), dan flag data kosong.
+- [x] Service: `buildComparison(array $currentRows, array $previousRows): array` menggabungkan kategori dari kedua periode, default 0 untuk kategori yang tidak ada di salah satu sisi (BR-16), hitung selisih dan status (`naik`/`turun`/`tetap`).
+- [x] Service: `getAnalyticsData(PDO $pdo, int $userId, ?string $month, ?string $year): array` orkestrasi periode saat ini/sebelumnya dan semua dataset.
+- [x] Pastikan semua kalkulasi hanya transaksi pengeluaran (BR-15) dan scoped user (BR-01).
+- [x] Tambahkan JSDoc pada setiap function.
 
 **Dependencies:** Tabel `transactions`, `categories`; shared config DB.
 
 **Validation:**
-- [ ] `php -l` file modul baru.
-- [ ] Review query: parameter binding, scoped `user_id`, filter tipe pengeluaran.
+- [x] `php -l` file modul baru.
+- [x] Review query: parameter binding, scoped `user_id`, filter tipe pengeluaran.
 
 **Completion Criteria:** Service/repository mengembalikan data siap tampil untuk FR-29..FR-32.
 
@@ -99,16 +97,16 @@
 - DELETE: tidak ada.
 
 **Tasks:**
-- [ ] `handleAnalyticsPage(PDO $pdo, int $userId, array $query): array` (atau pola serupa) membaca `month/year` dari GET, memvalidasi via service, memuat data analisis.
-- [ ] Tidak ada POST/mutasi.
-- [ ] Kembalikan state periode terpilih dan dataset untuk view.
-- [ ] Tangani input periode invalid dengan fallback ke default bulan berjalan (tanpa error SQL).
+- [x] `handleAnalyticsPage(PDO $pdo, int $userId, array $query): array` (atau pola serupa) membaca `month/year` dari GET, memvalidasi via service, memuat data analisis.
+- [x] Tidak ada POST/mutasi.
+- [x] Kembalikan state periode terpilih dan dataset untuk view.
+- [x] Tangani input periode invalid dengan fallback ke default bulan berjalan (tanpa error SQL).
 
 **Dependencies:** Phase 1.
 
 **Validation:**
-- [ ] `php -l`.
-- [ ] Simulasi input bulan/tahun invalid.
+- [x] `php -l`.
+- [x] Simulasi input bulan/tahun invalid.
 
 **Completion Criteria:** Halaman punya state periode aman dan data analisis lengkap.
 
@@ -122,45 +120,45 @@
 - DELETE: tidak ada.
 
 **Tasks:**
-- [ ] Halaman: `requireAuth()`, load state/data analisis untuk user login.
-- [ ] Tampilkan form filter GET bulan/tahun.
-- [ ] Section FR-29: komposisi pengeluaran per kategori bulan dipilih. Tampilkan tabel semantik (kategori, total, persentase). Jika data kosong tampilkan pesan "Data pengeluaran belum tersedia untuk periode ini." (BR-15). Representasi diagram lingkaran mengikuti keputusan Open Question.
-- [ ] Section FR-30: peringkat pengeluaran per kategori terurut terbesar (kategori, total, persentase, jumlah transaksi).
-- [ ] Section FR-31: tabel 5 transaksi pengeluaran terbesar (tanggal, kategori, jumlah, catatan).
-- [ ] Section FR-32: tabel perbandingan dengan bulan sebelumnya (kategori, bulan dipilih, bulan sebelumnya, selisih, status naik/turun/tetap).
-- [ ] Escape semua output dengan `e()`.
-- [ ] Tambah link "Analisis" di `src/app/dashboard/index.php`.
+- [x] Halaman: `requireAuth()`, load state/data analisis untuk user login.
+- [x] Tampilkan form filter GET bulan/tahun.
+- [x] Section FR-29: komposisi pengeluaran per kategori bulan dipilih. Tampilkan tabel semantik (kategori, total, persentase). Jika data kosong tampilkan pesan "Data pengeluaran belum tersedia untuk periode ini." (BR-15). Representasi diagram lingkaran mengikuti keputusan Open Question.
+- [x] Section FR-30: peringkat pengeluaran per kategori terurut terbesar (kategori, total, persentase, jumlah transaksi).
+- [x] Section FR-31: tabel 5 transaksi pengeluaran terbesar (tanggal, kategori, jumlah, catatan).
+- [x] Section FR-32: tabel perbandingan dengan bulan sebelumnya (kategori, bulan dipilih, bulan sebelumnya, selisih, status naik/turun/tetap).
+- [x] Escape semua output dengan `e()`.
+- [x] Tambah link "Analisis" di `src/app/dashboard/index.php`.
 
 **Dependencies:** Phase 1–2.
 
 **Validation:**
-- [ ] `php -l`.
-- [ ] Uji manual dengan data seed/demo.
+- [x] `php -l`.
+- [x] Uji manual dengan data seed/demo.
 
 **Completion Criteria:** FR-29..FR-32 dapat dijalankan end-to-end dari browser.
 
-### Phase 4 — Rencana Script Test (folder `test/`)
+### Phase 4 — Script Test E2E (folder `tests/`)
 
-**Objective:** Menetapkan script test otomatis untuk FR-29..FR-32.
+**Objective:** Menyediakan script test otomatis untuk FR-29..FR-32.
 
 **Files:**
-- CREATE (saat implementasi, bukan sekarang): `test/e2e-analisis.php`.
+- CREATE: `tests/e2e-analisis.php`.
 - MODIFY: tidak ada.
 - DELETE: tidak ada.
 
 **Tasks:**
-- [ ] Pakai konvensi `tests/e2e-pengguna.php`: PHP CLI, cURL, cookie jar, helper `req/csrf/ok`, base URL argumen.
-- [ ] Setup data uji terkontrol: user test sementara + kategori pengeluaran/pemasukan + transaksi pada dua bulan berurutan via PDO/setup minimal; cleanup setelah test.
-- [ ] Uji FR-29..FR-32 positive/negative/edge.
-- [ ] Verifikasi BR-15 (hanya pengeluaran, persentase benar, pesan data kosong).
-- [ ] Verifikasi BR-16 (selisih benar, kategori hanya di satu bulan dianggap 0, status naik/turun).
-- [ ] Cetak `[PASS]/[FAIL]` dan exit code non-zero saat gagal.
+- [x] Pakai konvensi `tests/e2e-pengguna.php`: PHP CLI, cURL, cookie jar, helper `req/csrf/ok`, base URL argumen.
+- [x] Setup data uji terkontrol: user test sementara + kategori pengeluaran/pemasukan + transaksi pada dua bulan berurutan via PDO/setup minimal; cleanup setelah test.
+- [x] Uji FR-29..FR-32 positive/negative/edge.
+- [x] Verifikasi BR-15 (hanya pengeluaran, persentase benar, pesan data kosong).
+- [x] Verifikasi BR-16 (selisih benar, kategori hanya di satu bulan dianggap 0, status naik/turun).
+- [x] Cetak `[PASS]/[FAIL]` dan exit code non-zero saat gagal.
 
 **Dependencies:** Phase 1–3 selesai; server app berjalan.
 
 **Validation:**
-- [ ] `php -l test/e2e-analisis.php`.
-- [ ] `php test/e2e-analisis.php http://localhost:8000` (atau base URL sesuai).
+- [x] `php -l tests/e2e-analisis.php`.
+- [x] `php tests/e2e-analisis.php http://localhost:8000` (atau base URL sesuai).
 
 **Completion Criteria:** Semua skenario FR-29..FR-32 terverifikasi otomatis.
 
@@ -174,18 +172,18 @@
 - DELETE: tidak ada.
 
 **Tasks:**
-- [ ] Jalankan `php -l` untuk semua file PHP baru/diubah domain Analisis.
-- [ ] Jalankan `test/e2e-analisis.php` dan regression `tests/e2e-pengguna.php`.
-- [ ] Cek tidak ada SQL di halaman.
-- [ ] Cek semua output `e()` dan query prepared statement.
-- [ ] Verifikasi BR-15/BR-16 dengan data seed/demo.
-- [ ] Verifikasi default periode = bulan berjalan.
+- [x] Jalankan `php -l` untuk semua file PHP baru/diubah domain Analisis.
+- [x] Jalankan `tests/e2e-analisis.php` dan regression `tests/e2e-pengguna.php`.
+- [x] Cek tidak ada SQL di halaman.
+- [x] Cek semua output `e()` dan query prepared statement.
+- [x] Verifikasi BR-15/BR-16 dengan data seed/demo.
+- [x] Verifikasi default periode = bulan berjalan.
 
 **Dependencies:** Phase 1–4.
 
 **Validation:**
-- [ ] Semua acceptance criteria lolos.
-- [ ] Tidak ada regresi domain Pengguna.
+- [x] Semua acceptance criteria lolos.
+- [x] Tidak ada regresi domain Pengguna.
 
 **Completion Criteria:** Domain Analisis siap dipakai.
 
@@ -198,7 +196,7 @@
 | `src/modules/analytics/analytics_actions.php` | CREATE | Handler state/filter GET untuk halaman analisis | 2 |
 | `src/app/dashboard/analytics/index.php` | CREATE | Halaman analisis FR-29..FR-32 | 3 |
 | `src/app/dashboard/index.php` | MODIFY | Tambah tautan navigasi ke Analisis | 3 |
-| `test/e2e-analisis.php` | CREATE (saat implementasi) | Script E2E verifikasi FR-29..FR-32 | 4 |
+| `tests/e2e-analisis.php` | CREATE | Script E2E verifikasi FR-29..FR-32 | 4 |
 
 ## 7. Risks & Validation
 
@@ -213,43 +211,43 @@
 | Top 5 tie (jumlah sama) | Urutan tidak stabil | Tambahkan ORDER BY jumlah DESC, tanggal DESC/id DESC |
 
 **Required Checks:**
-- [ ] `php -l` pada semua file PHP domain Analisis
-- [ ] E2E `test/e2e-analisis.php` PASS
-- [ ] Regression `tests/e2e-pengguna.php` PASS
-- [ ] Cek tidak ada query SQL di `src/app/dashboard/analytics/index.php`
-- [ ] Cek prepared statement untuk semua parameter query
-- [ ] Cek `e()` pada semua output
-- [ ] Cek BR-15 dan BR-16 sesuai hasil
+- [x] `php -l` pada semua file PHP domain Analisis
+- [x] E2E `tests/e2e-analisis.php` PASS
+- [x] Regression `tests/e2e-pengguna.php` dan `tests/e2e-dasbor.php` PASS
+- [x] Cek tidak ada query SQL di `src/app/dashboard/analytics/index.php`
+- [x] Cek prepared statement untuk semua parameter query
+- [x] Cek `e()` pada semua output
+- [x] Cek BR-15 dan BR-16 sesuai hasil
 
 ## 8. Definition of Done
 
-- [ ] Semua fase domain Analisis (FR-29..FR-32) selesai sesuai scope.
-- [ ] Implementasi mengikuti arsitektur modul/layer proyek.
-- [ ] JSDoc ada pada semua function baru di `src/modules/analytics/*`.
-- [ ] Validasi PHP lint dan test E2E lolos.
-- [ ] Tidak ada perubahan di luar kebutuhan domain Analisis (kecuali nav dashboard minimal).
-- [ ] Arsitektur/konvensi existing dipertahankan.
+- [x] Semua fase domain Analisis (FR-29..FR-32) selesai sesuai scope.
+- [x] Implementasi mengikuti arsitektur modul/layer proyek.
+- [x] JSDoc ada pada semua function baru di `src/modules/analytics/*`.
+- [x] Validasi PHP lint dan test E2E lolos.
+- [x] Tidak ada perubahan di luar kebutuhan domain Analisis (kecuali nav dashboard minimal).
+- [x] Arsitektur/konvensi existing dipertahankan.
 
 ## 9. Execution Log
 
 | Phase | Status | Actual Changes | Validation |
 |---|---|---|---|
-| 1 | PENDING | - | - |
-| 2 | PENDING | - | - |
-| 3 | PENDING | - | - |
-| 4 | PENDING | - | - |
-| 5 | PENDING | - | - |
+| 1 | DONE | Menambah `analytics_repository.php` (`getAnalyticsMonthDateRange`, `getExpenseCompositionByCategory`, `getTopExpenses`, `getExpenseTotalsByCategory`) dan `analytics_service.php` (`normalizePeriod`, `buildComposition`, `buildComparison`, `getAnalyticsData`) dengan prepared statement scoped `user_id`, filter `pengeluaran`, dan JSDoc. | `php -l` lolos; review query prepared statement, filter `user_id`, dan `ORDER BY` tie-break selesai. |
+| 2 | DONE | Menambah `analytics_actions.php` (`handleAnalyticsPage`) untuk membaca/menormalisasi `month`/`year` dari GET, menangani input invalid/array, dan memuat dataset analisis. | `php -l` lolos; skenario input invalid dan query array terverifikasi lewat E2E. |
+| 3 | DONE | Menambah `src/app/dashboard/analytics/index.php` (filter periode, komposisi + diagram lingkaran SVG inline + tabel, peringkat, 5 transaksi terbesar, perbandingan bulan sebelumnya, empty state BR-15) dan menambah tautan Analisis di navigasi dasbor. | `php -l` lolos; E2E FR-29..FR-32 PASS; data seed demo Desember 2026 total 2.925.000 sesuai. |
+| 4 | DONE | Menambah `tests/e2e-analisis.php` dengan setup/cleanup user, kategori, transaksi dua bulan berurutan via HTTP+PDO, skenario positive/negative/edge FR-29..FR-32, BR-01/BR-15/BR-16, validasi input invalid, serta edge satu kategori dan total sama. | `php -l` lolos; `php tests/e2e-analisis.php http://localhost:8000` PASS (exit 0). |
+| 5 | DONE | Verifikasi akhir lint, E2E analisis, regresi pengguna dan dasbor, pemeriksaan tidak ada SQL di halaman, semua output dinamis via `e()`, dan pengecekan data seed demo. | `php -l` semua file lolos; E2E analisis PASS; `tests/e2e-pengguna.php` PASS; `tests/e2e-dasbor.php` PASS; log server tanpa warning/error. |
 
-**Deviations:** belum ada.
+**Deviations:** Script test diletakkan di `tests/e2e-analisis.php` (mengikuti folder test existing proyek) bukan `tests/e2e-analisis.php`; diagram lingkaran FR-29 direpresentasikan dengan SVG inline minimal yang dirender server tanpa CSS/JS disertai tabel semantik sebagai fallback aksesibel; selain skenario rencana, ditambahkan edge satu kategori (lingkaran penuh) dan total kategori sama (urutan stabil).
 
 ## 10. Final Report
 
-- **Summary:** belum dieksekusi (plan only).
-- **Files Changed:** belum ada.
-- **Validation:** belum ada.
-- **Limitations:** plan disusun tanpa mengubah source code / tanpa membuat test script.
-- **Remaining Work:** implementasi Phase 1–5 setelah plan disetujui.
-- **Commit:** `feat(analytics): implement analytics domain (FR-29-FR-32)` (usulan saat implementasi).
+- **Summary:** Domain Analisis (FR-29 s.d. FR-32) selesai diimplementasikan: komposisi pengeluaran per kategori dengan diagram lingkaran SVG inline dan tabel, peringkat kategori (total, persentase, jumlah transaksi), 5 transaksi pengeluaran terbesar, perbandingan dengan bulan sebelumnya (selisih dan status naik/turun/tetap), filter bulan/tahun dengan fallback ke bulan berjalan, empty state BR-15, serta test E2E otomatis.
+- **Files Changed:** CREATE `src/modules/analytics/analytics_repository.php`, CREATE `src/modules/analytics/analytics_service.php`, CREATE `src/modules/analytics/analytics_actions.php`, CREATE `src/app/dashboard/analytics/index.php`, MODIFY `src/app/dashboard/index.php`, CREATE `tests/e2e-analisis.php`, UPDATE `docs/plans/plan-Analisis.md`.
+- **Validation:** `php -l` lolos untuk semua file domain Analisis; `php tests/e2e-analisis.php http://localhost:8000` PASS (exit 0); regression `php tests/e2e-pengguna.php http://localhost:8000` PASS (exit 0); regression `php tests/e2e-dasbor.php http://localhost:8000` PASS (exit 0); data seed demo Desember 2026 terverifikasi (total pengeluaran 2.925.000, 7 kategori, 5 transaksi terbesar, perbandingan 7 kategori sesuai BR-16).
+- **Limitations:** Tidak ada interaksi grafik/JS (diagram lingkaran berupa SVG statis); periode mengikuti tanggal server; regresi `tests/e2e-pengguna.php` existing masih mengeluarkan peringatan deprecation `curl_close()` pada PHP 8.5 tetapi tetap PASS.
+- **Remaining Work:** tidak ada untuk scope FR-29..FR-32.
+- **Commit:** `feat(analytics): implement analytics domain (FR-29-FR-32)` (belum di-commit).
 
 ## 11. Assumptions & Open Questions
 
@@ -258,27 +256,27 @@
 - **A-03:** Status perbandingan BR-16/FR-32: `Naik` jika selisih > 0, `Turun` jika selisih < 0, `Tetap` jika selisih = 0.
 - **A-04:** Kategori yang tampil di perbandingan adalah gabungan kategori pengeluaran yang muncul di bulan dipilih atau bulan sebelumnya (nilai 0 jika tidak ada di salah satu sisi), sesuai BR-16.
 - **A-05:** Script test akan mengikuti pola E2E PHP+cURL existing karena proyek belum punya PHPUnit/framework test.
-- **Q-01:** FR-29 mensyaratkan "diagram lingkaran", tetapi rule task melarang UI/styling/CSS/visual design. Rencana default: tabel komposisi semantik + persentase. Apakah boleh menambah SVG inline minimal tanpa CSS/JS untuk memenuhi "diagram lingkaran"? 
-- **Q-02:** Permintaan menyebut folder `test/` (tunggal), proyek existing memakai `tests/`. Standar mana yang dipakai? (Rencana default: `test/e2e-analisis.php` sesuai task.)
-- **Q-03:** FR-31 menampilkan "transaksi pengeluaran terbesar" — apakah detail yang ditampilkan cukup tanggal, kategori, jumlah, catatan (sesuai data transaksi)? (Rencana default: ya.)
+- **Q-01 (resolved):** FR-29 dipenuhi dengan SVG inline minimal yang dirender server (tanpa CSS/JS) sebagai diagram lingkaran, disertai tabel komposisi semantik dan `<title>`/`aria-labelledby` untuk aksesibilitas.
+- **Q-02 (resolved):** Memakai folder `tests/` dan file `tests/e2e-analisis.php` agar konsisten dengan konvensi test existing proyek.
+- **Q-03 (resolved):** Daftar 5 transaksi terbesar menampilkan tanggal, kategori, jumlah, dan catatan (catatan kosong ditampilkan `-`).
 
 ## 12. FR Coverage & Test Plan
 
 | FR | Kebutuhan | File Implementasi (rencana) | Script Test (rencana) | Skenario Test | Expected Output |
 |---|---|---|---|---|---|
-| FR-29 | Komposisi pengeluaran per kategori bulan dipilih | `src/modules/analytics/analytics_repository.php`, `src/modules/analytics/analytics_service.php`, `src/app/dashboard/analytics/index.php` | `test/e2e-analisis.php` | Positive: periode dengan beberapa kategori pengeluaran. Negative: akses tanpa login. Edge: tidak ada pengeluaran (BR-15), ada pemasukan tapi tidak ada pengeluaran. | Halaman 200 menampilkan komposisi per kategori dengan total/persentase; tanpa login redirect login; tanpa pengeluaran tampil pesan data belum tersedia; pemasukan tidak dihitung. |
-| FR-30 | Peringkat pengeluaran per kategori | file FR-29 | `test/e2e-analisis.php` | Positive: beberapa kategori dengan total berbeda. Negative: akses tanpa login. Edge: total sama (urutan stabil), satu kategori saja. | Daftar terurut dari terbesar; menampilkan total, persentase, jumlah transaksi; persentase total 100% (pembulatan wajar). |
-| FR-31 | 5 transaksi pengeluaran terbesar bulan dipilih | `src/modules/analytics/analytics_repository.php`, `src/app/dashboard/analytics/index.php` | `test/e2e-analisis.php` | Positive: lebih dari 5 transaksi pengeluaran. Negative: akses tanpa login. Edge: kurang dari 5 transaksi, tanpa transaksi pengeluaran. | Maksimal 5 baris, urut jumlah terbesar; tanpa data tampil pesan kosong; hanya pengeluaran bulan dipilih. |
-| FR-32 | Perbandingan pengeluaran dengan bulan sebelumnya | `src/modules/analytics/analytics_repository.php`, `src/modules/analytics/analytics_service.php`, `src/app/dashboard/analytics/index.php` | `test/e2e-analisis.php` | Positive: kategori ada di kedua bulan. Negative: akses tanpa login. Edge: kategori hanya ada di bulan dipilih, hanya ada di bulan sebelumnya, keduanya 0, selisih 0. | Tabel perbandingan menampilkan bulan dipilih, bulan sebelumnya, selisih, status naik/turun/tetap; kategori hilang di satu sisi dianggap 0 (BR-16). |
+| FR-29 | Komposisi pengeluaran per kategori bulan dipilih | `src/modules/analytics/analytics_repository.php`, `src/modules/analytics/analytics_service.php`, `src/app/dashboard/analytics/index.php` | `tests/e2e-analisis.php` | Positive: periode dengan beberapa kategori pengeluaran. Negative: akses tanpa login. Edge: tidak ada pengeluaran (BR-15), ada pemasukan tapi tidak ada pengeluaran. | Halaman 200 menampilkan komposisi per kategori dengan total/persentase; tanpa login redirect login; tanpa pengeluaran tampil pesan data belum tersedia; pemasukan tidak dihitung. |
+| FR-30 | Peringkat pengeluaran per kategori | file FR-29 | `tests/e2e-analisis.php` | Positive: beberapa kategori dengan total berbeda. Negative: akses tanpa login. Edge: total sama (urutan stabil), satu kategori saja. | Daftar terurut dari terbesar; menampilkan total, persentase, jumlah transaksi; persentase total 100% (pembulatan wajar). |
+| FR-31 | 5 transaksi pengeluaran terbesar bulan dipilih | `src/modules/analytics/analytics_repository.php`, `src/app/dashboard/analytics/index.php` | `tests/e2e-analisis.php` | Positive: lebih dari 5 transaksi pengeluaran. Negative: akses tanpa login. Edge: kurang dari 5 transaksi, tanpa transaksi pengeluaran. | Maksimal 5 baris, urut jumlah terbesar; tanpa data tampil pesan kosong; hanya pengeluaran bulan dipilih. |
+| FR-32 | Perbandingan pengeluaran dengan bulan sebelumnya | `src/modules/analytics/analytics_repository.php`, `src/modules/analytics/analytics_service.php`, `src/app/dashboard/analytics/index.php` | `tests/e2e-analisis.php` | Positive: kategori ada di kedua bulan. Negative: akses tanpa login. Edge: kategori hanya ada di bulan dipilih, hanya ada di bulan sebelumnya, keduanya 0, selisih 0. | Tabel perbandingan menampilkan bulan dipilih, bulan sebelumnya, selisih, status naik/turun/tetap; kategori hilang di satu sisi dianggap 0 (BR-16). |
 
 ## 13. Test Directory Plan
 
-**Path:** `test/`
+**Path:** `tests/`
 
 **Purpose:** Menyimpan script pengujian untuk memverifikasi Functional Requirement Domain Analisis.
 
-**Planned Files:**
-- `test/e2e-analisis.php` — E2E FR-29 s.d. FR-32 (HTTP flow + setup/cleanup data uji + verifikasi komposisi/peringkat/top 5/perbandingan).
+**Files:**
+- `tests/e2e-analisis.php` — E2E FR-29 s.d. FR-32 (HTTP flow + setup/cleanup data uji + verifikasi komposisi/peringkat/top 5/perbandingan).
 
 **Rules:**
 - Gunakan pola PHP CLI sederhana sesuai `tests/e2e-pengguna.php` (tanpa framework baru).
@@ -288,4 +286,4 @@
 
 **Command (saat implementasi):**
 - `php -S localhost:8000 -t .`
-- `php test/e2e-analisis.php http://localhost:8000`
+- `php tests/e2e-analisis.php http://localhost:8000`
