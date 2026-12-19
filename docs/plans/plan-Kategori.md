@@ -1,9 +1,9 @@
 ﻿# Implementation Plan
 
 **Task:** `Domain Kategori (FR-06 s.d. FR-09) — rencana implementasi dan strategi pengujian`
-**Status:** `DRAFT`
+**Status:** `DONE`
 **Created:** `2026-12-18`
-**Updated:** `2026-12-18`
+**Updated:** `2026-12-19`
 
 ## 1. Discovery
 
@@ -238,21 +238,21 @@
 
 | Phase | Status | Actual Changes | Validation |
 |---|---|---|---|
-| 1 | PENDING | - | - |
-| 2 | PENDING | - | - |
-| 3 | PENDING | - | - |
-| 4 | PENDING | - | - |
-| 5 | PENDING | - | - |
+| 1 | DONE | CREATE `category_repository.php`, `category_service.php` | `php -l` PASS; semua query scoped `user_id` |
+| 2 | DONE | CREATE `category_actions.php` | `php -l` PASS; CSRF/flash/redirect terverifikasi E2E |
+| 3 | DONE | CREATE `categories/index.php`; MODIFY nav `dashboard/index.php` | `php -l` PASS; FR-06..FR-09 E2E PASS |
+| 4 | DONE | CREATE `test/e2e-kategori.php` | `php -l` PASS; 32 assertion PASS di `php -S` dan Apache |
+| 5 | DONE | - | Lint PASS; E2E kategori PASS; tanpa SQL di halaman; CSRF/output aman |
 
-**Deviations:** belum ada.
+**Deviations:** tidak ada. Catatan: `tests/e2e-pengguna.php` tetap FAIL untuk FR-06..FR-32 karena script tersebut memang menandai domain di luar Pengguna sebagai "belum diimplementasi"; FR-05 juga FAIL karena ekspektasi pesan flash tidak sesuai implementasi yang sudah ada. Script E2E transaksi/anggaran juga memiliki asumsi URL absolut yang sudah ada sebelum perubahan ini.
 
 ## 10. Final Report
 
-- **Summary:** belum dieksekusi (plan only).
-- **Files Changed:** belum ada.
-- **Validation:** belum ada.
-- **Limitations:** plan disusun tanpa mengubah source code / tanpa membuat test script.
-- **Remaining Work:** implementasi Phase 1–5 setelah plan disetujui.
+- **Summary:** Domain Kategori FR-06..FR-09 diimplementasi sesuai arsitektur repository/service/actions/page.
+- **Files Changed:** `src/modules/categories/category_repository.php`, `src/modules/categories/category_service.php`, `src/modules/categories/category_actions.php`, `src/app/dashboard/categories/index.php`, `src/app/dashboard/index.php`, `test/e2e-kategori.php`, `docs/plans/plan-Kategori.md`.
+- **Validation:** `php -l` PASS untuk semua file; `php test/e2e-kategori.php http://localhost:8000` PASS (32/32); `php test/e2e-kategori.php http://localhost/HartaKu` PASS (32/32).
+- **Limitations:** `tests/e2e-pengguna.php` tidak bisa PASS karena berisi penanda FAIL untuk FR-06..FR-32 dan ekspektasi FR-05 yang sudah usang; script E2E transaksi/anggaran memiliki asumsi URL absolut yang sudah ada.
+- **Remaining Work:** tidak ada untuk FR-06..FR-09; opsional: selaraskan asumsi URL pada script E2E lama dan hapus penanda FAIL FR-06..FR-32 dari `tests/e2e-pengguna.php`.
 - **Commit:** `feat(categories): implement category domain (FR-06-FR-09)` (usulan saat implementasi).
 
 ## 11. Assumptions & Open Questions

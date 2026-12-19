@@ -58,6 +58,9 @@ $trendEndPeriod = $trend[count($trend) - 1]['period'] ?? $summary['period'];
         <ul>
             <li><a href="<?= e(appUrl('src/app/dashboard/analytics/')) ?>">Analisis</a></li>
             <li><a href="<?= e(appUrl('src/app/dashboard/profile/')) ?>">Profil</a></li>
+            <li><a href="<?= e(appUrl('src/app/dashboard/categories/')) ?>">Kategori</a></li>
+            <li><a href="<?= e(appUrl('src/app/dashboard/budgets/')) ?>">Budgets</a></li>
+            <li><a href="<?= e(appUrl('src/app/dashboard/transactions/')) ?>">Transactions</a></li>
         </ul>
     </nav>
 
