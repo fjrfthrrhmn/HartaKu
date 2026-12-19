@@ -24,6 +24,7 @@ $name = $_SESSION['user_name'] ?? 'Pengguna';
 
     <nav>
         <ul>
+            <li><a href="/src/app/dashboard/analytics/index.php">Analisis</a></li>
             <li><a href="/src/app/dashboard/profile/index.php">Profil</a></li>
         </ul>
     </nav>
