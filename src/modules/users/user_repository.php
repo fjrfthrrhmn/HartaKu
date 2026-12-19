@@ -9,7 +9,7 @@
  */
 function findUserById(PDO $pdo, int $id): ?array
 {
-    $stmt = $pdo->prepare('SELECT id, nama, email, password FROM users WHERE id = :id LIMIT 1');
+    $stmt = $pdo->prepare('SELECT id, nama, email, password, created_at FROM users WHERE id = :id LIMIT 1');
     $stmt->execute(['id' => $id]);
     $user = $stmt->fetch();
 

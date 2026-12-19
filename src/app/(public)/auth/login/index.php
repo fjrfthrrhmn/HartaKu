@@ -43,8 +43,8 @@ $old = $_SESSION['old_login'] ?? ['email' => ''];
         <section class="mx-auto flex min-h-screen max-w-6xl items-center justify-center px-6 py-12 md:py-16 lg:py-20" aria-labelledby="login-title">
             <form method="post" action="" class="flex w-full max-w-md flex-col">
                 <input type="hidden" name="csrf_token" value="<?= e(csrfToken()) ?>">
-                <div class="mb-8 inline-flex w-fit items-center">
-                    <img src="../../../../../public/logo.png" alt="Logo HartaKu" class="size-16 md:size-24 w-auto object-contain">
+                <div class="mb-8 inline-flex w-fit items-center rounded-3xl">
+                    <img src="../../../../../public/logo.png" alt="Logo HartaKu" class="size-16 md:size-20 w-auto object-contain shadow-md rounded-3xl border-4">
                 </div>
 
                 <div class="mb-8">

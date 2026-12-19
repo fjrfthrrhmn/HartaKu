@@ -9,7 +9,7 @@ require_once __DIR__ . '/../../shared/url.php';
 require_once __DIR__ . '/user_service.php';
 
 /**
- * Memproses aksi profil: ubah profil atau ubah password.
+ * Memproses aksi profil: ubah profil dan/atau ubah password.
  *
  * @return void
  */
@@ -42,6 +42,19 @@ function handleProfileActions(): void
             return;
         }
         $_SESSION['user_name'] = $result['name'];
+
+        $oldPassword = (string) ($_POST['old_password'] ?? '');
+        $newPassword = (string) ($_POST['new_password'] ?? '');
+        $wantsPasswordChange = $oldPassword !== '' || $newPassword !== '';
+        if ($wantsPasswordChange) {
+            $passwordResult = changePasswordForUser($pdo, $userId, $oldPassword, $newPassword);
+            if ($passwordResult['errors'] !== []) {
+                setFlash('error', implode(' ', $passwordResult['errors']));
+                header('Location: ' . appUrl('src/app/dashboard/profile/?drawer=password'));
+                exit;
+            }
+        }
+
         setFlash('success', 'Profil berhasil diperbarui.');
         header('Location: ' . appUrl('src/app/dashboard/profile/'));
         exit;
@@ -53,7 +66,7 @@ function handleProfileActions(): void
             setFlash('error', implode(' ', $result['errors']));
             return;
         }
-        setFlash('success', 'Password berhasil diubah.');
+        setFlash('success', 'Profil berhasil diperbarui.');
         header('Location: ' . appUrl('src/app/dashboard/profile/'));
         exit;
     }

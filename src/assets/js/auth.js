@@ -30,11 +30,12 @@ function initToasts() {
   });
 }
 
-const toggleButton = document.querySelector("[data-password-toggle]");
-const passwordInput = document.querySelector("[data-password-input]");
-
-if (toggleButton instanceof HTMLButtonElement && passwordInput instanceof HTMLInputElement) {
-  initPasswordToggle(toggleButton, passwordInput);
-}
+document.querySelectorAll("[data-password-toggle]").forEach((button) => {
+  const wrap = button.closest(".relative") || button.parentElement;
+  const input = wrap ? wrap.querySelector("[data-password-input]") : null;
+  if (button instanceof HTMLButtonElement && input instanceof HTMLInputElement) {
+    initPasswordToggle(button, input);
+  }
+});
 
 initToasts();
