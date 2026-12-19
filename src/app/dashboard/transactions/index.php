@@ -91,9 +91,8 @@ $navItems = [
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Lora:ital,wght@0,400..700;1,400..700&display=swap"
-      rel="stylesheet"
-    />
+        href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Lora:ital,wght@0,400..700;1,400..700&display=swap"
+        rel="stylesheet" />
 </head>
 
 <body class="min-h-screen bg-[var(--background)] text-[var(--foreground)] antialiased">
@@ -110,8 +109,7 @@ $navItems = [
             aria-label="Buka navigasi"
             aria-controls="app-sidebar"
             aria-expanded="false"
-            data-sidebar-toggle
-        >
+            data-sidebar-toggle>
             <re-icon icon="menu" size="18" aria-hidden="true"></re-icon>
         </button>
     </header>
@@ -119,58 +117,44 @@ $navItems = [
     <div
         class="fixed inset-0 z-40 hidden bg-black/40 lg:hidden"
         data-sidebar-overlay
-        aria-hidden="true"
-    ></div>
+        aria-hidden="true"></div>
 
     <aside
         id="app-sidebar"
         class="fixed inset-y-3 left-3 z-50 flex w-64 -translate-x-[115%] flex-col gap-2 overflow-y-auto rounded-2xl border border-[var(--sidebar-border)] bg-[var(--sidebar)] p-4 text-[var(--sidebar-foreground)] shadow-lg transition-transform duration-300 data-[open=true]:translate-x-0 lg:translate-x-0"
-        aria-label="Navigasi samping"
-    >
+        aria-label="Navigasi samping">
         <div class="flex items-center justify-between">
             <a href="<?= e(appUrl('src/app/dashboard/index.php')) ?>" class="flex items-center gap-2.5 text-base font-semibold no-underline">
                 <span class="b-pri grid size-8 place-items-center rounded-lg">
-                    <re-icon icon="wallet" size="16" aria-hidden="true"></re-icon>
+                    <img src="../../../../public/logo.png" alt="Logo" class="">
                 </span>
-                HartaKu
+                <div class="flex flex-col">
+                    HartaKu
+                    <small class="text-[var(--muted-foreground)]">Lorem Ipsum Dolor</small>
+                </div>
             </a>
         </div>
 
-        <nav class="nav mt-3 flex flex-col gap-0.5" aria-label="Navigasi utama">
+        <hr class="dark:border-zinc-800 border-zinc-200 mt-3">
+
+        <nav class="nav flex flex-col gap-0.5" aria-label="Navigasi utama">
             <?php foreach ($navItems as $navItem): ?>
                 <a
                     href="<?= e(appUrl($navItem['path'])) ?>"
                     <?php if ($navItem['current']): ?>
-                        aria-current="page"
-                        class="rounded-full bg-[var(--accent)] font-medium text-[var(--accent-foreground)]"
-                    <?php endif; ?>
-                >
+                    aria-current="page"
+                    class="rounded-full bg-[var(--sidebar-accent)] font-medium text-[var(--sidebar-primary)]"
+                    <?php endif; ?>>
                     <re-icon icon="<?= e($navItem['icon']) ?>" size="16" aria-hidden="true"></re-icon>
                     <?= e($navItem['label']) ?>
                 </a>
             <?php endforeach; ?>
         </nav>
-
-        <div class="mt-auto flex items-center gap-3 rounded-xl border border-[var(--border)] p-2">
-            <span class="grid size-9 shrink-0 place-items-center rounded-full bg-[var(--muted)] text-sm font-semibold" aria-hidden="true">
-                <?= e($initials) ?>
-            </span>
-            <div class="min-w-0 flex-1 text-sm">
-                <b class="block truncate"><?= e($displayName) ?></b>
-                <span class="block truncate text-xs text-[var(--muted-foreground)]"><?= e($displayEmail) ?></span>
-            </div>
-            <form method="post" action="<?= e(appUrl('src/app/(public)/auth/logout/')) ?>">
-                <input type="hidden" name="csrf_token" value="<?= e(csrfToken()) ?>">
-                <button type="submit" class="btn b-gho ico" aria-label="Keluar" title="Keluar">
-                    <re-icon icon="arrow-right-up" size="16" aria-hidden="true"></re-icon>
-                </button>
-            </form>
-        </div>
     </aside>
 
     <main class="px-4 pb-16 pt-6 lg:ml-72 lg:px-10">
         <div class="mx-auto max-w-6xl">
-            <header class="mb-6 flex flex-wrap items-start justify-between gap-3">
+            <header class="mb-0 flex flex-wrap items-start justify-between gap-3">
                 <div>
                     <h1 class="text-2xl font-semibold tracking-tight">Transaksi</h1>
                     <p class="mt-1 text-sm text-[var(--muted-foreground)]">Kelola transaksi pemasukan dan pengeluaran.</p>
@@ -179,8 +163,7 @@ $navItems = [
                     <a
                         href="<?= e($baseTransactionUrl . '?create=1') ?>"
                         class="btn b-pri"
-                        data-open-dialog="transaction-dialog"
-                    >
+                        data-open-dialog="transaction-dialog">
                         <re-icon icon="plus" size="16" aria-hidden="true"></re-icon>
                         Tambah Transaksi
                     </a>
@@ -201,37 +184,96 @@ $navItems = [
                 </div>
             <?php endif; ?>
 
-            <section aria-labelledby="transaction-summary-heading" class="mb-4">
-                <h2 id="transaction-summary-heading" class="sr-only">Ringkasan transaksi</h2>
-                <div class="grid gap-3 sm:grid-cols-3">
-                    <div class="card p-4">
-                        <span class="text-sm text-[var(--muted-foreground)]">Transaksi ditampilkan</span>
-                        <b id="transaction-summary-count" class="mt-1 block font-mono text-xl tabular-nums"><?= e((string) $summary['count']) ?></b>
+
+
+            <section aria-labelledby="transaction-summary-heading" class="mb-5">
+                <h2 id="transaction-summary-heading" class="sr-only">
+                    Ringkasan transaksi
+                </h2>
+
+                <div class="grid gap-3 sm:grid-cols-3 py-5">
+
+                    <!-- Total Transaksi -->
+                    <div class="group relative overflow-hidden rounded-xl border border-[var(--border)] bg-gradient-to-tr from-sky-300 via-sky-200 to-white p-4 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-md dark:from-sky-800 dark:via-sky-900 dark:to-black">
+
+                        <div class="relative flex items-center justify-between gap-3">
+                            <span class="text-sm font-medium text-sky-800 dark:text-sky-300">
+                                Transaksi Ditampilkan
+                            </span>
+
+                            <span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-sky-500/15 text-sky-700 dark:bg-sky-400/15 dark:text-sky-300">
+                                <re-icon icon="receipt" size="18"></re-icon>
+                            </span>
+                        </div>
+
+                        <b id="transaction-summary-count"
+                            class="relative mt-2 block font-mono text-2xl font-semibold tracking-tight tabular-nums text-sky-950 dark:text-sky-100">
+                            <?= e((string) $summary['count']) ?>
+                        </b>
+
+                        <p class="relative mt-1 text-xs text-sky-800/70 dark:text-sky-300/70">
+                            Total transaksi
+                        </p>
                     </div>
-                    <div class="card p-4">
-                        <span class="text-sm text-[var(--muted-foreground)]">Total pemasukan</span>
-                        <b id="transaction-summary-income" class="mt-1 block font-mono text-xl tabular-nums text-emerald-500"><?= e($formatRupiah($summary['total_income'])) ?></b>
+
+                    <!-- Total Pemasukan -->
+                    <div class="group relative overflow-hidden rounded-xl border border-[var(--border)] bg-gradient-to-tr from-emerald-300 via-emerald-200 to-white p-4 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-md dark:from-emerald-800 dark:via-emerald-900 dark:to-black">
+
+                        <div class="relative flex items-center justify-between gap-3">
+                            <span class="text-sm font-medium text-emerald-800 dark:text-emerald-300">
+                                Total Pemasukan
+                            </span>
+
+                            <span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-700 dark:bg-emerald-400/15 dark:text-emerald-300">
+                                <re-icon icon="course-up" size="18"></re-icon>
+                            </span>
+                        </div>
+
+                        <b id="transaction-summary-income"
+                            class="relative mt-2 block font-mono text-2xl font-semibold tracking-tight tabular-nums text-emerald-950 dark:text-emerald-100">
+                            <?= e($formatRupiah($summary['total_income'])) ?>
+                        </b>
+
+                        <p class="relative mt-1 text-xs text-emerald-800/70 dark:text-emerald-300/70">
+                            Total uang masuk
+                        </p>
                     </div>
-                    <div class="card p-4">
-                        <span class="text-sm text-[var(--muted-foreground)]">Total pengeluaran</span>
-                        <b id="transaction-summary-expense" class="mt-1 block font-mono text-xl tabular-nums text-rose-500"><?= e($formatRupiah($summary['total_expense'])) ?></b>
+
+                    <!-- Total Pengeluaran -->
+                    <div class="group relative overflow-hidden rounded-xl border border-[var(--border)] dark:border-none bg-gradient-to-tr from-rose-300 via-rose-200 to-white p-4 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-md dark:from-rose-800 dark:via-rose-900 dark:to-black">
+
+                        <div class="relative flex items-center justify-between gap-3">
+                            <span class="text-sm font-medium text-rose-800 dark:text-rose-300">
+                                Total Pengeluaran
+                            </span>
+
+                            <span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-rose-500/15 text-rose-700 dark:bg-rose-400/15 dark:text-rose-300">
+                                <re-icon icon="course-down" size="18"></re-icon>
+                            </span>
+                        </div>
+
+                        <b id="transaction-summary-expense"
+                            class="relative mt-2 block font-mono text-2xl font-semibold tracking-tight tabular-nums text-rose-950 dark:text-rose-100">
+                            <?= e($formatRupiah($summary['total_expense'])) ?>
+                        </b>
+
+                        <p class="relative mt-1 text-xs text-rose-800/70 dark:text-rose-300/70">
+                            Total uang keluar
+                        </p>
                     </div>
+
                 </div>
             </section>
 
-            <section aria-labelledby="transaction-filter-heading" class="card mb-4">
-                <h2 id="transaction-filter-heading" class="text-base font-semibold">Filter dan Pencarian</h2>
-                <form method="get" action="" id="transaction-filter" class="mt-4 space-y-4">
-                    <div class="grid gap-3 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
-                        <div>
+
+
+            <section aria-labelledby="transaction-filter-heading" class="mb-4">
+                <!-- <h2 id="transaction-filter-heading" class="text-base font-semibold">Filter dan Pencarian</h2> -->
+                <form method="get" action="" id="transaction-filter" class="space-y-4">
+                    <div class="grid gap-3 lg:grid-cols-6">
+                        <div class="lg:col-span-4">
                             <label for="q" class="fl mb-1.5">Kata kunci</label>
                             <div class="relative">
-                                <re-icon
-                                    icon="search"
-                                    size="16"
-                                    class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)]"
-                                    aria-hidden="true"
-                                ></re-icon>
                                 <input
                                     id="q"
                                     name="q"
@@ -240,30 +282,31 @@ $navItems = [
                                     value="<?= e($filters['q']) ?>"
                                     placeholder="Cari catatan atau nama kategori"
                                     class="inp pl-9"
-                                    aria-describedby="q-hint"
-                                >
+                                    aria-describedby="q-hint">
                             </div>
                             <p id="q-hint" class="hint mt-1.5">Cari berdasarkan catatan atau nama kategori.</p>
                         </div>
-                        <div class="flex flex-wrap items-center gap-2">
-                            <button type="submit" class="btn b-pri">Filter</button>
-                            <a href="<?= e($baseTransactionUrl) ?>" class="btn b-out border border-[var(--border)]">Atur Ulang</a>
+                        <div class="flex flex- items-center gap-2 lg:col-span-2">
+                            <button type="submit" class="btn b-pri w-full">
+                                <re-icon icon="search" size="16" aria-hidden="true"></re-icon>
+                                Cari
+                            </button>
+                            <a href="<?= e($baseTransactionUrl) ?>" class="btn b-out border border-[var(--border)] w-full">Atur Ulang</a>
                         </div>
                     </div>
 
                     <details
                         id="transaction-advanced-filter"
-                        class="rounded-xl border border-[var(--border)] p-3"
-                        <?= $hasAdvancedFilters ? ' open' : '' ?>
-                    >
+                        class="rounded-xl border border-[var(--border)] p-3 card"
+                        <?= $hasAdvancedFilters ? ' open' : '' ?>>
                         <summary class="cursor-pointer text-sm font-medium">Semua filter</summary>
                         <div class="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                             <div>
                                 <label for="type" class="fl mb-1.5">Tipe</label>
                                 <select id="type" name="type" class="inp">
-                                    <option value=""<?= $filters['type'] === '' ? ' selected' : '' ?>>Semua tipe</option>
-                                    <option value="pemasukan"<?= $filters['type'] === 'pemasukan' ? ' selected' : '' ?>>Pemasukan</option>
-                                    <option value="pengeluaran"<?= $filters['type'] === 'pengeluaran' ? ' selected' : '' ?>>Pengeluaran</option>
+                                    <option value="" <?= $filters['type'] === '' ? ' selected' : '' ?>>Semua tipe</option>
+                                    <option value="pemasukan" <?= $filters['type'] === 'pemasukan' ? ' selected' : '' ?>>Pemasukan</option>
+                                    <option value="pengeluaran" <?= $filters['type'] === 'pengeluaran' ? ' selected' : '' ?>>Pengeluaran</option>
                                 </select>
                             </div>
                             <div>
@@ -271,7 +314,7 @@ $navItems = [
                                 <select id="filter_category_id" name="category_id" class="inp">
                                     <option value="">Semua kategori</option>
                                     <?php foreach ($categories as $category): ?>
-                                        <option value="<?= e((string) $category['id']) ?>"<?= $filters['category_id'] === $category['id'] ? ' selected' : '' ?>><?= e($category['nama']) ?> (<?= e($category['tipe']) ?>)</option>
+                                        <option value="<?= e((string) $category['id']) ?>" <?= $filters['category_id'] === $category['id'] ? ' selected' : '' ?>><?= e($category['nama']) ?> (<?= e($category['tipe']) ?>)</option>
                                     <?php endforeach; ?>
                                 </select>
                             </div>
@@ -294,21 +337,12 @@ $navItems = [
                     <div
                         id="transactions-empty"
                         class="grid place-items-center rounded-2xl border border-dashed border-[var(--border)] bg-[var(--card)] p-10 text-center"
-                        role="status"
-                    >
+                        role="status">
                         <span class="grid size-11 place-items-center rounded-full bg-[var(--muted)]" aria-hidden="true">
                             <re-icon icon="empty-wallet" size="22"></re-icon>
                         </span>
                         <p class="mt-3 font-semibold">Belum ada transaksi.</p>
                         <p class="mt-1 text-sm text-[var(--muted-foreground)]">Ubah filter atau catat transaksi pertama Anda.</p>
-                        <a
-                            href="<?= e($baseTransactionUrl . '?create=1') ?>"
-                            class="btn b-pri mt-4"
-                            data-open-dialog="transaction-dialog"
-                        >
-                            <re-icon icon="plus" size="16" aria-hidden="true"></re-icon>
-                            Tambah Transaksi
-                        </a>
                     </div>
                 <?php else: ?>
                     <div class="overflow-x-auto rounded-2xl border border-[var(--border)] bg-[var(--card)]">
@@ -357,8 +391,7 @@ $navItems = [
                                                     href="<?= e($baseTransactionUrl . '?edit=' . (string) $transaction['id']) ?>"
                                                     class="btn b-gho ico"
                                                     aria-label="Ubah transaksi"
-                                                    title="Ubah"
-                                                >
+                                                    title="Ubah">
                                                     <re-icon icon="pen" size="16" aria-hidden="true"></re-icon>
                                                     <span class="sr-only">Ubah</span>
                                                 </a>
@@ -372,8 +405,7 @@ $navItems = [
                                                         aria-label="Hapus transaksi"
                                                         title="Hapus"
                                                         data-delete-trigger
-                                                        data-transaction-label="<?= e($deleteLabel) ?>"
-                                                    >
+                                                        data-transaction-label="<?= e($deleteLabel) ?>">
                                                         <re-icon icon="trash" size="16" aria-hidden="true"></re-icon>
                                                         <span class="sr-only">Hapus</span>
                                                     </button>
@@ -395,8 +427,7 @@ $navItems = [
         class="max-h-[90vh] overflow-y-auto"
         aria-labelledby="transaction-dialog-title"
         aria-describedby="transaction-dialog-description"
-        <?= $openTransactionDialog ? ' open data-auto-open="true"' : '' ?>
-    >
+        <?= $openTransactionDialog ? ' open data-auto-open="true"' : '' ?>>
         <div class="flex items-start justify-between gap-3">
             <div>
                 <h2 id="transaction-dialog-title" class="text-lg font-semibold">
@@ -411,9 +442,8 @@ $navItems = [
                 class="btn b-gho ico"
                 data-close-dialog="transaction-dialog"
                 aria-label="Tutup dialog"
-                title="Tutup"
-            >
-                <re-icon icon="close" size="16" aria-hidden="true"></re-icon>
+                title="Tutup">
+                <re-icon icon="x" size="16" aria-hidden="true"></re-icon>
             </button>
         </div>
 
@@ -440,7 +470,7 @@ $navItems = [
                 <select id="category_id" name="category_id" class="inp" required>
                     <option value="">Pilih kategori</option>
                     <?php foreach ($categories as $category): ?>
-                        <option value="<?= e((string) $category['id']) ?>"<?= $old['category_id'] === (string) $category['id'] ? ' selected' : '' ?>><?= e($category['nama']) ?> (<?= e($category['tipe']) ?>)</option>
+                        <option value="<?= e((string) $category['id']) ?>" <?= $old['category_id'] === (string) $category['id'] ? ' selected' : '' ?>><?= e($category['nama']) ?> (<?= e($category['tipe']) ?>)</option>
                     <?php endforeach; ?>
                 </select>
             </div>
@@ -457,8 +487,7 @@ $navItems = [
                     value="<?= e($old['jumlah']) ?>"
                     placeholder="0"
                     class="inp"
-                    aria-describedby="jumlah-hint"
-                >
+                    aria-describedby="jumlah-hint">
                 <p id="jumlah-hint" class="hint mt-1.5">Harus lebih besar dari 0.</p>
             </div>
 
@@ -476,8 +505,7 @@ $navItems = [
                     maxlength="255"
                     value="<?= e($old['catatan']) ?>"
                     placeholder="Opsional"
-                    class="inp"
-                >
+                    class="inp">
             </div>
 
             <div class="flex flex-wrap justify-end gap-2 pt-1">
@@ -493,8 +521,7 @@ $navItems = [
         id="delete-dialog"
         class="max-h-[90vh] overflow-y-auto"
         aria-labelledby="delete-dialog-title"
-        aria-describedby="delete-dialog-description"
-    >
+        aria-describedby="delete-dialog-description">
         <div class="flex items-start gap-3">
             <span class="grid size-11 shrink-0 place-items-center rounded-full bg-[var(--muted)] text-[var(--destructive)]" aria-hidden="true">
                 <re-icon icon="trash" size="20"></re-icon>
