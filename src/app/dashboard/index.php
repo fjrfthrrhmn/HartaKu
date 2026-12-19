@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 
 require_once __DIR__ . '/../../shared/auth_guard.php';
 require_once __DIR__ . '/../../shared/csrf.php';
@@ -56,6 +56,7 @@ $trendEndPeriod = $trend[count($trend) - 1]['period'] ?? $summary['period'];
     <nav aria-label="Navigasi utama">
         <ul>
             <li><a href="/src/app/dashboard/analytics/index.php">Analisis</a></li>
+            <li><a href="/src/app/dashboard/goals/index.php">Target Tabungan</a></li>
             <li><a href="/src/app/dashboard/profile/index.php">Profil</a></li>
         </ul>
     </nav>

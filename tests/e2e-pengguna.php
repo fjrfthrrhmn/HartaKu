@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 $base = rtrim($argv[1] ?? 'http://localhost:8000', '/');
 $cookie = tempnam(sys_get_temp_dir(), 'hk');
 $email = 'e2e+' . time() . '@example.com';

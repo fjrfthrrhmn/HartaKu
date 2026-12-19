@@ -1,6 +1,18 @@
 # Konfigurasi lokal yang berisi kredensial database
 config/database.local.php
 
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Konfigurasi lerd
+.lerd.yaml
+.lerd.local.yaml
+.lerd/
+.php-version
+.node-version
+
 # Editor dan sistem operasi
 .idea/
 .vscode/
@@ -9,3 +21,6 @@ Thumbs.db
 
 # Log
 *.log
+
+
+AGENTS.md
