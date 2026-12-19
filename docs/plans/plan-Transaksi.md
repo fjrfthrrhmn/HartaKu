@@ -1,9 +1,9 @@
 ﻿# Implementation Plan
 
 **Task:** `Domain Transaksi (FR-10 s.d. FR-15) — rencana implementasi dan strategi pengujian`
-**Status:** `DRAFT`
+**Status:** `DONE`
 **Created:** `2026-12-18`
-**Updated:** `2026-12-18`
+**Updated:** `2026-12-19`
 
 ## 1. Discovery
 
@@ -242,21 +242,21 @@
 
 | Phase | Status | Actual Changes | Validation |
 |---|---|---|---|
-| 1 | PENDING | - | - |
-| 2 | PENDING | - | - |
-| 3 | PENDING | - | - |
-| 4 | PENDING | - | - |
-| 5 | PENDING | - | - |
+| 1 | DONE | `transaction_repository.php`, `transaction_service.php` (validasi input/filter, kepemilikan kategori, tangkap PDOException 23000) | `php -l` lolos |
+| 2 | DONE | `transaction_actions.php` (auth/CSRF/flash/redirect, state filter/edit) | `php -l` lolos; E2E CSRF/auth PASS |
+| 3 | DONE | `src/app/dashboard/transactions/index.php`; link Transaksi di dasbor | `php -l` lolos; uji manual via E2E PASS |
+| 4 | DONE | `tests/e2e-transaksi.php` (47 skenario FR-10 s.d. FR-15) | Exit 0, semua PASS |
+| 5 | DONE | Verifikasi SQL/CSRF/`e()`/BOM; regresi pengguna, dasbor, analisis, target tabungan | Semua PASS tanpa FAIL |
 
-**Deviations:** belum ada.
+**Deviations:** Script test ditempatkan di `tests/` mengikuti konvensi proyek di `AGENTS.md` (bukan `test/` pada Q-01). Cleanup test menghapus transaksi sebelum user karena FK kategori `RESTRICT`.
 
 ## 10. Final Report
 
-- **Summary:** belum dieksekusi (plan only).
-- **Files Changed:** belum ada.
-- **Validation:** belum ada.
-- **Limitations:** plan disusun tanpa mengubah source code / tanpa membuat test script.
-- **Remaining Work:** implementasi Phase 1–5 setelah plan disetujui.
+- **Summary:** Domain Transaksi FR-10 s.d. FR-15 terimplementasi end-to-end (daftar, tambah, ubah, hapus, filter tipe/kategori/rentang tanggal, pencarian catatan/nama kategori).
+- **Files Changed:** `src/modules/transactions/transaction_repository.php`, `src/modules/transactions/transaction_service.php`, `src/modules/transactions/transaction_actions.php`, `src/app/dashboard/transactions/index.php`, `src/app/dashboard/index.php`, `tests/e2e-transaksi.php`.
+- **Validation:** `php -l` semua file baru/diubah lolos; `tests/e2e-transaksi.php` 47 PASS exit 0; regresi `e2e-pengguna`, `e2e-dasbor`, `e2e-analisis`, `e2e-target-tabungan` PASS; tidak ada SQL/BOM di halaman transaksi.
+- **Limitations:** Redirect setelah mutasi ke halaman bersih (filter tidak dipertahankan, sesuai asumsi plan); tidak ada pagination/sort/export.
+- **Remaining Work:** tidak ada untuk FR-10 s.d. FR-15.
 - **Commit:** `feat(transactions): implement transaction domain (FR-10-FR-15)` (usulan saat implementasi).
 
 ## 11. Assumptions & Open Questions
