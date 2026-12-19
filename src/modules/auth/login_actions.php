@@ -40,6 +40,6 @@ function handleLogin(): void
     $_SESSION['user_id'] = (int) $user['id'];
     $_SESSION['user_name'] = $user['nama'];
     unset($_SESSION['old_login']);
-    header('Location: ' . appUrl('src/app/dashboard/'));
+    header('Location: ' . appUrl('src/app/dashboard/index.php'));
     exit;
 }
