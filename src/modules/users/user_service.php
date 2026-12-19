@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 
 require_once __DIR__ . '/user_repository.php';
 require_once __DIR__ . '/../auth/auth_service.php';

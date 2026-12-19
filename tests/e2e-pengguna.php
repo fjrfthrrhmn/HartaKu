@@ -1,5 +1,5 @@
-﻿<?php
-$base = rtrim($argv[1] ?? 'http://localhost/HartaKu', '/');
+<?php
+$base = rtrim($argv[1] ?? 'http://localhost:8000', '/');
 $cookie = tempnam(sys_get_temp_dir(), 'hk');
 $cookie2 = tempnam(sys_get_temp_dir(), 'hk');
 $cookie3 = tempnam(sys_get_temp_dir(), 'hk');
