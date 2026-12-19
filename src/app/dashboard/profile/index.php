@@ -47,7 +47,6 @@ $openDrawer = isset($_GET['drawer']) && $_GET['drawer'] === 'password';
     <main class="mx-auto max-w-[1040px] px-6 py-10">
         <header class="mb-8 flex flex-wrap items-start justify-between gap-4">
             <div>
-                <p class="text-sm text-[var(--muted-foreground)]">Akun</p>
                 <h1 class="mt-1 text-3xl font-semibold tracking-tight">Profil</h1>
                 <p class="mt-2 text-sm text-[var(--muted-foreground)]">Kelola informasi akun dan keamanan Anda.</p>
             </div>
@@ -123,6 +122,8 @@ $openDrawer = isset($_GET['drawer']) && $_GET['drawer'] === 'password';
                 </div>
             </dl>
         </section>
+        
+        <hr class="dark:border-zinc-800 border-zinc-200 my-6">
 
         <section class="mb-6" aria-labelledby="general-heading">
             <div class="mb-4">

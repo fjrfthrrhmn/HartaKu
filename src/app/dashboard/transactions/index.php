@@ -171,7 +171,7 @@ $navItems = [
             </header>
 
             <?php if ($state['errors'] !== []): ?>
-                <div class="alert mb-4" role="alert">
+                <div class="alert mt-4" role="alert">
                     <re-icon icon="alert-circle" size="18" class="mt-0.5 shrink-0 text-[var(--destructive)]" aria-hidden="true"></re-icon>
                     <div>
                         <p class="font-medium">Periksa kembali data berikut.</p>
@@ -350,6 +350,7 @@ $navItems = [
                             <caption class="sr-only">Daftar transaksi pemasukan dan pengeluaran</caption>
                             <thead class="bg-[var(--muted)] text-left text-xs text-[var(--muted-foreground)]">
                                 <tr>
+                                    <th scope="col" class="px-4 py-3 font-medium">ID</th>
                                     <th scope="col" class="px-4 py-3 font-medium">Tanggal</th>
                                     <th scope="col" class="px-4 py-3 font-medium">Tipe</th>
                                     <th scope="col" class="px-4 py-3 font-medium">Kategori</th>
@@ -359,6 +360,7 @@ $navItems = [
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-[var(--border)]">
+                                <?php $index = 1; ?>
                                 <?php foreach ($transactions as $transaction): ?>
                                     <?php
                                     $isIncome = $transaction['category_type'] === 'pemasukan';
@@ -374,6 +376,9 @@ $navItems = [
                                     $deleteLabel = $labelBase . ' (' . $formatRupiah((float) $transaction['jumlah']) . ')';
                                     ?>
                                     <tr class="hover:bg-[var(--accent)]" data-transaction-id="<?= e((string) $transaction['id']) ?>">
+                                        <td data-field="tipe" class="whitespace-nowrap px-4 py-3">
+                                            <span><?= e($index++) ?></span>
+                                        </td>
                                         <td data-field="tanggal" class="whitespace-nowrap px-4 py-3 text-[var(--muted-foreground)]">
                                             <time datetime="<?= e($transaction['tanggal']) ?>"><?= e($transaction['tanggal']) ?></time>
                                         </td>

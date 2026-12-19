@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kategori - HartaKu</title><meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('hk-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script><script src="https://unpkg.com/reicon/cdn/reicon.js"></script>
+<style type="text/tailwindcss">@custom-variant dark (&:where(.dark,.dark *));
+:root{--background:oklch(1 0 0);--foreground:oklch(0.141 0.005 285.823);--card:oklch(1 0 0);--card-foreground:oklch(0.141 0.005 285.823);--popover:oklch(1 0 0);--popover-foreground:oklch(0.141 0.005 285.823);--primary:#0ea5e9;--primary-foreground:oklch(0.97 0.014 254.604);--secondary:oklch(0.967 0.001 286.375);--secondary-foreground:oklch(0.21 0.006 285.885);--muted:oklch(0.967 0.001 286.375);--muted-foreground:oklch(0.552 0.016 285.938);--accent:oklch(0.967 0.001 286.375);--accent-foreground:oklch(0.21 0.006 285.885);--destructive:oklch(0.577 0.245 27.325);--border:oklch(0.92 0.004 286.32);--input:oklch(0.92 0.004 286.32);--ring:oklch(0.705 0.015 286.067);--radius:0.625rem;--sidebar:oklch(0.985 0 0);--sidebar-foreground:oklch(0.141 0.005 285.823);--sidebar-primary:oklch(0.546 0.245 262.881);--sidebar-accent:oklch(0.967 0.001 286.375);--sidebar-border:oklch(0.92 0.004 286.32);--bw:1.4px;--canvas:color-mix(in oklab,var(--muted) 65%,var(--background));--cx-1:#6d4fd6;--cx-2:#22c55e;--cx-3:#2563eb;--cx-4:#f59e0b;--cx-5:#e879f9;--cx-6:#38bdf8;--cx-grid:var(--border);--cx-track:var(--muted);--cx-text:var(--muted-foreground)}
+.dark{--background:oklch(0.141 0.005 285.823);--foreground:oklch(0.985 0 0);--card:oklch(0.21 0.006 285.885);--card-foreground:oklch(0.985 0 0);--popover:oklch(0.21 0.006 285.885);--popover-foreground:oklch(0.985 0 0);--secondary:oklch(0.274 0.006 286.033);--secondary-foreground:oklch(0.985 0 0);--muted:oklch(0.274 0.006 286.033);--muted-foreground:oklch(0.705 0.015 286.067);--accent:oklch(0.274 0.006 286.033);--accent-foreground:oklch(0.985 0 0);--destructive:oklch(0.704 0.191 22.216);--border:oklch(1 0 0 / 10%);--input:oklch(1 0 0 / 15%);--ring:oklch(0.552 0.016 285.938);--sidebar:oklch(0.21 0.006 285.885);--sidebar-foreground:oklch(0.985 0 0);--sidebar-primary:oklch(0.623 0.214 259.815);--sidebar-accent:oklch(0.274 0.006 286.033);--sidebar-border:oklch(1 0 0 / 10%);--canvas:color-mix(in oklab,var(--background) 78%,black);--cx-1:#9b87f5;--cx-2:#4ade80;--cx-3:#60a5fa;--cx-4:#fbbf24;--cx-5:#f0abfc;--cx-6:#7dd3fc}
+@theme inline{--color-background:var(--background);--color-foreground:var(--foreground);--color-card:var(--card);--color-card-foreground:var(--card-foreground);--color-popover:var(--popover);--color-popover-foreground:var(--popover-foreground);--color-primary:var(--primary);--color-primary-foreground:var(--primary-foreground);--color-secondary:var(--secondary);--color-secondary-foreground:var(--secondary-foreground);--color-muted:var(--muted);--color-muted-foreground:var(--muted-foreground);--color-accent:var(--accent);--color-accent-foreground:var(--accent-foreground);--color-destructive:var(--destructive);--color-border:var(--border);--color-input:var(--input);--color-ring:var(--ring);--color-sidebar:var(--sidebar);--color-sidebar-foreground:var(--sidebar-foreground);--color-sidebar-primary:var(--sidebar-primary);--color-sidebar-accent:var(--sidebar-accent);--color-sidebar-border:var(--sidebar-border);--radius-sm:calc(var(--radius) - 4px);--radius-md:calc(var(--radius) - 2px);--radius-lg:var(--radius);--radius-xl:calc(var(--radius) + 4px);--radius-2xl:calc(var(--radius) + 8px);--font-sans:Geist,ui-sans-serif,system-ui,sans-serif;--font-mono:"JetBrains Mono",ui-monospace,monospace}
+@layer base{*{border-color:var(--border)}html{scroll-behavior:smooth}body{@apply font-sans text-foreground antialiased;background:var(--canvas)}:focus-visible{outline:var(--bw) solid var(--ring);outline-offset:2px}@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}}}
+@layer components{
+.ln{border:var(--bw) solid var(--border)}
+.card{@apply rounded-xl bg-card p-5 text-card-foreground shadow-xs;border:var(--bw) solid var(--border)}
+.btn{@apply inline-flex h-9 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-lg px-4 text-sm font-medium transition duration-150 active:scale-[.97] disabled:pointer-events-none disabled:opacity-50}
+.ico{@apply size-9 p-0}
+.b-pri{background:linear-gradient(to top,#0369a1,#0ea5e9);color:var(--primary-foreground);box-shadow:inset 0 1px 0 #ffffff40,0 1px 2px #0369a14d}.b-pri:hover{filter:brightness(1.08)}
+.b-sec{@apply bg-secondary text-secondary-foreground hover:bg-foreground/10}
+.b-out{@apply bg-background hover:bg-accent;border:var(--bw) solid var(--input)}
+.b-gho{@apply hover:bg-accent}
+.b-des{@apply bg-destructive text-white hover:opacity-90}
+.inp{@apply h-9 w-full rounded-lg bg-background px-3 text-sm outline-none transition placeholder:text-muted-foreground;border:var(--bw) solid var(--input)}
+.inp:focus{border-color:var(--ring);box-shadow:0 0 0 var(--bw) var(--ring)}.inp[aria-invalid=true]{border-color:var(--destructive)}
+.fl{@apply mb-1.5 block text-sm font-medium}.hint{@apply mt-1.5 text-xs text-muted-foreground}.err{@apply mt-1.5 text-xs text-destructive}
+.bdg{@apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium}
+.bd-d{@apply bg-zinc-100 text-zinc-500 dark:bg-zinc-500/15 dark:text-zinc-300}.bd-p{@apply bg-sky-100 text-sky-500 dark:bg-sky-500/15 dark:text-sky-300}.bd-ok{@apply bg-emerald-100 text-emerald-500 dark:bg-emerald-500/15 dark:text-emerald-300}.bd-wa{@apply bg-amber-100 text-amber-500 dark:bg-amber-500/15 dark:text-amber-300}.bd-er{@apply bg-rose-100 text-rose-500 dark:bg-rose-500/15 dark:text-rose-300}.bd-in{@apply bg-indigo-100 text-indigo-500 dark:bg-indigo-500/15 dark:text-indigo-300}
+.tab{@apply rounded-lg px-3 py-1.5 text-sm font-medium text-muted-foreground transition hover:text-foreground aria-selected:bg-card aria-selected:text-foreground aria-selected:shadow-sm}
+.nav a{@apply flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-sidebar-foreground/80 transition hover:bg-sidebar-accent aria-[current=true]:bg-sidebar-accent aria-[current=true]:font-medium aria-[current=true]:text-sidebar-primary}
+.menu{@apply absolute z-30 hidden min-w-44 rounded-xl bg-popover p-1.5 text-popover-foreground shadow-lg;border:var(--bw) solid var(--border)}.menu.show{@apply block}
+.menu a,.menu button{@apply flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-sm hover:bg-accent}
+.pg{@apply h-2 overflow-hidden rounded-full bg-muted}.pg i{@apply block h-full rounded-full}
+dialog{@apply m-auto w-[min(92vw,26rem)] rounded-2xl bg-popover p-6 text-popover-foreground shadow-lg backdrop:bg-black/40 backdrop:backdrop-blur-sm;border:var(--bw) solid var(--border)}
+dialog.drawer{@apply m-0 mt-auto w-full max-w-none rounded-b-none rounded-t-2xl}
+}
+.cx svg text{fill:var(--cx-text);font-size:11px}
+.cx-tip{position:fixed;z-index:70;pointer-events:none;opacity:0;text-align:center;white-space:nowrap;padding:6px 10px;border-radius:10px;background:var(--foreground);color:var(--background);font-size:13px;line-height:1.25;box-shadow:0 6px 18px #0003;transform:translate(-50%,calc(-100% - 10px));transition:opacity .12s}.cx-tip.on{opacity:1}.cx-tip small{display:block;font-size:11px;opacity:.7}
+.cx-dot{display:inline-block;width:8px;height:8px;border-radius:99px;background:var(--c)}
+.cx-split{display:flex;gap:2px;height:12px;border-radius:99px;overflow:hidden;background:var(--cx-track)}.cx-split i{display:block;flex:0 1 0%;min-width:0;transition:flex-grow .55s cubic-bezier(.2,.8,.2,1)}.cx-split i:first-child{background:var(--cx-2)}.cx-split i:last-child{background:var(--cx-4)}
+.cx-lanes{display:grid;gap:12px;padding:8px 0;background:repeating-linear-gradient(to right,var(--cx-grid) 0 1px,transparent 1px 10%)}.cx-lane{position:relative;height:14px}.cx-bar{position:absolute;top:0;height:100%;border-radius:99px;overflow:hidden;cursor:pointer}.cx-bar i{display:block;height:100%;border-radius:99px}
+.cx-heat{display:grid;grid-template-columns:auto repeat(4,1fr);gap:6px;align-items:center}.cx-heat b{font-size:12px;font-weight:400;padding-right:8px}.cx-heat em{font-style:normal;font-size:11px;text-align:center;color:var(--cx-text)}.cx-heat i{display:grid;place-items:center;height:34px;border-radius:8px;font:normal 11px ui-monospace,monospace;cursor:pointer}
+
+.grain::after{content:"";position:absolute;inset:0;opacity:.2;mix-blend-mode:overlay;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
+</style></head>
+<body>
+<aside id="side" class="fixed inset-y-3 left-3 z-50 flex w-64 -translate-x-[115%] flex-col gap-3 overflow-y-auto rounded-2xl bg-sidebar p-4 text-sidebar-foreground shadow-lg transition-transform duration-300 data-[open=true]:translate-x-0 lg:translate-x-0" style="border:var(--bw) solid var(--sidebar-border)">
+<strong class="flex items-center gap-2.5 text-base"><span class="b-pri grid size-8 place-items-center rounded-lg"><re-icon icon="wallet" size="16"></re-icon></span>HartaKu</strong>
+<div class="relative"><re-icon icon="search" size="16" class="pointer-events-none absolute left-3 top-2.5 text-muted-foreground"></re-icon><input id="cs" class="inp cursor-pointer pl-9 pr-16" placeholder="Cari perintah" readonly aria-label="Buka menu perintah" data-open="cmd"><kbd class="pointer-events-none absolute right-2 top-2 rounded-md bg-muted px-1.5 font-mono text-xs text-muted-foreground">Ctrl K</kbd></div>
+<nav id="nav" class="nav flex flex-col gap-0.5" aria-label="Navigasi utama"></nav>
+<div class="mt-auto rounded-xl bg-muted p-3 text-xs text-muted-foreground"><b class="block text-sm text-foreground">Demo</b>Data contoh periode 17 Sep – 17 Des 2026.</div>
+</aside>
+<main class="px-4 pb-16 lg:ml-72 lg:px-8"><div class="mx-auto max-w-6xl">
+<div class="mb-6 flex flex-wrap items-end justify-between gap-3"><div><h1 class="text-3xl font-semibold tracking-tight">Kategori</h1><p class="mt-1 text-sm text-muted-foreground">Kelola kategori pemasukan dan pengeluaran.</p></div><div class="flex flex-wrap gap-2"><button class="btn b-pri" data-new><re-icon icon="plus" size="16"></re-icon>Tambah kategori</button></div></div>
+<div class="mb-5 flex flex-wrap items-center justify-between gap-3"><div class="inline-flex rounded-lg bg-muted p-1" role="group" aria-label="Filter tipe" id="ft"><button class="tab" aria-selected="true" data-f="">Semua</button><button class="tab" aria-selected="false" data-f="in">Pemasukan</button><button class="tab" aria-selected="false" data-f="out">Pengeluaran</button></div>
+<div class="relative w-full sm:w-64"><re-icon icon="search" size="16" class="pointer-events-none absolute left-3 top-2.5 text-muted-foreground"></re-icon><input id="q" type="search" class="inp pl-9" placeholder="Cari kategori" aria-label="Cari kategori"></div></div>
+<div id="grid" class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3"></div>
+</div></main>
+<div id="toasts" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2" aria-live="polite"></div>
+<dialog id="cmd"><div class="relative"><re-icon icon="search" size="16" class="absolute left-3 top-2.5 text-muted-foreground"></re-icon><input id="cq" class="inp pl-9" placeholder="Ketik perintah" aria-label="Perintah"></div><ul id="cl" class="mt-3 space-y-0.5 text-sm"></ul></dialog>
+<dialog id="df" class="drawer" style="max-width:640px"><div class="flex items-start justify-between gap-4"><div><h2 id="ft2" class="text-lg font-semibold"></h2><p class="mt-1 text-sm text-muted-foreground">Nama kategori harus unik. Tipe menentukan apakah kategori dipakai untuk pemasukan atau pengeluaran.</p></div><button type="button" class="btn b-out ico" data-x aria-label="Tutup"><re-icon icon="x" size="16"></re-icon></button></div>
+<form id="fm" class="mt-5 grid gap-4 sm:grid-cols-2" novalidate><div><label class="fl" for="fn">Nama kategori</label><input id="fn" class="inp" maxlength="60" placeholder="Contoh: Langganan" autocomplete="off"><p id="fne" class="err hidden"></p><p class="hint"><span id="fnc">0</span>/50 karakter</p></div>
+<div><label class="fl" for="ftp">Tipe</label><select id="ftp" class="inp"><option value="">Pilih tipe</option><option value="in">Pemasukan</option><option value="out">Pengeluaran</option></select><p id="fte" class="err hidden"></p></div>
+<div class="flex justify-end gap-2 sm:col-span-2"><button type="button" class="btn b-gho" data-x>Batal</button><button type="submit" class="btn b-pri">Simpan kategori</button></div></form></dialog><dialog id="dc"><span class="grid size-11 place-items-center rounded-full bg-rose-100 text-rose-500 dark:bg-rose-500/15 dark:text-rose-300"><re-icon icon="trash" size="20"></re-icon></span><h3 class="mt-4 text-lg font-semibold">Hapus kategori ini?</h3><p id="dct" class="mt-1 text-sm text-muted-foreground"></p><form method="dialog" class="mt-5 flex justify-end gap-2"><button class="btn b-out">Batal</button><button id="dcy" class="btn b-des" value="y">Hapus</button></form></dialog>
+<script>
+const PAGE='categories.html';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],ic=(n,s=16,x='')=>`<re-icon icon="${n}" size="${s}" ${x}></re-icon>`;
+function toast(m,k='ok'){const c={ok:['check-circle','text-emerald-500'],er:['close-circle','text-rose-500'],wa:['danger','text-amber-500'],in:['info-circle','text-sky-500']}[k]||['check-circle','text-emerald-500'],e=document.createElement('div');e.className='flex items-center gap-2 rounded-xl bg-popover px-4 py-2.5 text-sm shadow-lg ln';e.setAttribute('role','status');e.innerHTML=ic(c[0],16,`class="${c[1]}"`)+m;$('#toasts').append(e);setTimeout(()=>e.remove(),2800)}
+const NAV=[['Dasbor','home','dashboard.html'],['Transaksi','receipt-text','transactions.html'],['Kategori','layers','categories.html'],['Anggaran','wallet'],['Target Tabungan','target'],['Analisis','chart-pie'],['Profil','user']];
+$('#nav').innerHTML=NAV.map(([l,i,h])=>`<a href="${h||'#'}"${h===PAGE?' aria-current="true"':''}${h?'':` data-toast="${l} belum tersedia di prototipe" data-k="in"`}>${ic(i)}${l}</a>`).join('');
+$('#nav').onclick=()=>$('#side').dataset.open='false';
+const theme=()=>{const d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('hk-theme',d?'dark':'light')}catch(e){}};
+$$('[data-theme]').forEach(b=>b.onclick=theme);
+$('#menuBtn').onclick=()=>$('#side').dataset.open=$('#side').dataset.open!=='true';
+$('#cs').onkeydown=e=>{if(e.key==='Enter')$('#cmd').showModal()};
+const CM=[['Buka Dasbor','home','dashboard.html'],['Buka Transaksi','receipt-text','transactions.html'],['Buka Kategori','layers','categories.html'],['Tambah transaksi','plus','transactions.html#baru'],['Tambah kategori','plus','categories.html#baru'],['Ganti tema','moon']];
+const cl=(q='')=>{$('#cl').innerHTML=CM.filter(c=>c[0].toLowerCase().includes(q.toLowerCase())).map(c=>`<li><a href="${c[2]||'#'}"${c[2]?'':' data-cmd="theme"'} class="flex items-center gap-2 rounded-lg px-2.5 py-2 hover:bg-accent">${ic(c[1])}${c[0]}</a></li>`).join('')||'<li class="p-2 text-muted-foreground">Perintah tidak ditemukan.</li>'};cl();
+$('#cq').oninput=e=>cl(e.target.value);
+document.addEventListener('click',e=>{
+const t=e.target.closest('[data-toast]');if(t){e.preventDefault();toast(t.dataset.toast,t.dataset.k)}
+if(e.target.closest('[data-cmd=theme]')){e.preventDefault();$('#cmd').close();theme()}
+const o=e.target.closest('[data-open]');if(o)$('#'+o.dataset.open).showModal();
+const d=e.target.closest('[data-dd]');$$('[data-dm].show').forEach(m=>{if(!(d&&m===d.nextElementSibling))m.classList.remove('show')});if(d)d.nextElementSibling.classList.toggle('show')});
+$$('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#cmd').showModal()}});
+const rp=n=>'Rp '+n.toLocaleString('id-ID',{minimumFractionDigits:2,maximumFractionDigits:2});
+
+const GP=[['#1d4ed8','#22d3ee'],['#6d28d9','#e879f9'],['#047857','#4ade80'],['#b45309','#fbbf24'],['#be123c','#fb7185'],['#0369a1','#7dd3fc'],['#a21caf','#f0abfc']],
+gr=i=>{const[a,b]=GP[i%7];return `radial-gradient(70% 90% at 88% 15%,${b},transparent 70%),radial-gradient(60% 80% at 8% 100%,${b}99,transparent 70%),linear-gradient(135deg,${a},color-mix(in oklab,${a} 55%,black))`};
+let C=[[1,'Gaji','in',1,8500000,1],[2,'Freelance','in',1,1100000,1],[3,'Bonus','in',0,0,1],[4,'Makan & Minum','out',3,325000,1],[5,'Transportasi','out',2,100000,1],[6,'Tagihan','out',1,700000,1],[7,'Belanja Rumah','out',1,750000,1],[8,'Kesehatan','out',1,450000,1],[9,'Hiburan','out',1,200000,1],[10,'Pendidikan','out',1,400000,1]],nid=11,F='',Q='',edit=null,del=null;
+const dec=n=>{const s=rp(n),i=s.lastIndexOf(',');return s.slice(0,i)+`<span class="text-white/40">${s.slice(i)}</span>`};
+function draw(){const L=C.filter(c=>(!F||c[2]===F)&&c[1].toLowerCase().includes(Q.toLowerCase()));
+$('#grid').innerHTML=L.map(c=>`<article class="rounded-[26px] bg-zinc-950 p-2.5 text-white shadow-lg ring-1 ring-white/10 dark:bg-black"><div class="flex items-start justify-between gap-3 px-3.5 pb-3.5 pt-3"><div class="min-w-0"><h3 class="truncate text-xl font-medium">${c[1]}</h3><p class="mt-0.5 text-sm text-zinc-400">${c[2]==='in'?'Pemasukan':'Pengeluaran'} · ${c[3]?c[3]+' transaksi':'belum ada transaksi'}</p></div>
+<div class="relative flex shrink-0 items-center gap-1.5"><button class="h-9 rounded-full px-4 text-sm font-medium text-white shadow-[inset_0_1px_0_#ffffff40] transition active:scale-[.97]" style="background:linear-gradient(to top,${GP[c[0]%7][0]},${GP[c[0]%7][1]}88)" data-e="${c[0]}">Ubah</button><button class="grid size-9 place-items-center rounded-full bg-white/10 transition hover:bg-white/20" data-dd aria-label="Aksi ${c[1]}">${ic('menu',16)}</button><div class="menu right-0 top-11" data-dm><a href="transactions.html">${ic('receipt-text')}Lihat transaksi</a><button data-d="${c[0]}" class="text-destructive">${ic('trash')}Hapus</button></div></div></div>
+<div class="grain relative h-44 overflow-hidden rounded-[20px] p-5" style="background:${gr(c[0])}"><div class="flex items-center justify-between"><div class="flex"><span class="size-7 rounded-full bg-white/90"></span><span class="-ml-3 size-7 rounded-full bg-white/25 ring-1 ring-white/50 backdrop-blur"></span></div>${c[5]?'<span class="bdg bg-white/20 text-white">Dipakai</span>':'<span class="bdg bg-white/20 text-white">Baru</span>'}</div>
+<div class="absolute inset-x-5 bottom-5"><p class="text-3xl font-light tracking-tight">${dec(c[4])}</p><p class="mt-0.5 text-sm text-white/80">Total Desember 2026</p></div></div></article>`).join('')+`<button class="flex min-h-[18rem] flex-col items-center justify-center gap-2 rounded-[26px] text-sm text-muted-foreground transition hover:bg-accent" style="border:var(--bw) dashed var(--input)" data-new><span class="grid size-11 place-items-center rounded-full bg-muted text-foreground">${ic('plus',20)}</span>Tambah kategori</button>`;
+if(!L.length)$('#grid').insertAdjacentHTML('afterbegin','<div class="card col-span-full text-center text-sm text-muted-foreground">Tidak ada kategori yang cocok. Ubah kata kunci atau tambahkan kategori baru.</div>')}
+const err=(id,m)=>{const e=$('#'+id+'e');e.textContent=m||'';e.classList.toggle('hidden',!m);$('#'+id.replace('ft','ftp'))&&0};
+function open(c){edit=c;$('#ft2').textContent=c?'Ubah kategori':'Tambah kategori';$('#fn').value=c?c[1]:'';$('#ftp').value=c?c[2]:'';$('#fnc').textContent=$('#fn').value.length;err('fn');err('ft');$('#df').showModal()}
+document.addEventListener('click',e=>{const n=e.target.closest('[data-new]'),x=e.target.closest('[data-x]'),ed=e.target.closest('[data-e]'),d=e.target.closest('[data-d]');
+if(n)open(null);if(x)$('#df').close();if(ed)open(C.find(c=>c[0]==ed.dataset.e));
+if(d){const c=C.find(c=>c[0]==d.dataset.d);if(c[5]){toast('Kategori tidak dapat dihapus karena sudah digunakan.','er')}else{del=c;$('#dct').textContent=`Kategori "${c[1]}" akan dihapus. Tindakan ini tidak dapat dibatalkan.`;$('#dc').showModal()}}});
+$('#fn').oninput=e=>$('#fnc').textContent=e.target.value.length;
+$('#fm').onsubmit=e=>{e.preventDefault();const n=$('#fn').value.trim(),t=$('#ftp').value;let ok=1;
+if(!n){err('fn','Nama kategori wajib diisi.');ok=0}else if(n.length>50){err('fn','Nama kategori maksimal 50 karakter.');ok=0}else if(C.some(c=>c[1].toLowerCase()===n.toLowerCase()&&(!edit||c[0]!==edit[0]))){err('fn','Nama kategori sudah digunakan.');ok=0}else err('fn');
+if(!t){err('ft','Tipe kategori wajib dipilih.');ok=0}else err('ft');
+if(!ok)return;if(edit){edit[1]=n;edit[2]=t;toast('Kategori berhasil diperbarui.')}else{C.push([nid++,n,t,0,0,0]);toast('Kategori berhasil ditambahkan.')}$('#df').close();draw()};
+$('#dcy').onclick=()=>{C=C.filter(c=>c!==del);toast('Kategori berhasil dihapus.');draw()};
+$$('#ft [data-f]').forEach(b=>b.onclick=()=>{F=b.dataset.f;$$('#ft [data-f]').forEach(x=>x.setAttribute('aria-selected',x===b));draw()});
+$('#q').oninput=e=>{Q=e.target.value.trim();draw()};
+draw();if(location.hash==='#baru')open(null);
+
+</script></body></html>
