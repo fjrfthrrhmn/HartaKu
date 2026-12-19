@@ -4,6 +4,7 @@ require_once __DIR__ . '/../../../shared/auth_guard.php';
 require_once __DIR__ . '/../../../shared/csrf.php';
 require_once __DIR__ . '/../../../shared/flash.php';
 require_once __DIR__ . '/../../../shared/view.php';
+require_once __DIR__ . '/../../../shared/url.php';
 require_once __DIR__ . '/../../../config/database.php';
 require_once __DIR__ . '/../../../modules/users/profile_actions.php';
 require_once __DIR__ . '/../../../modules/users/user_repository.php';
@@ -14,7 +15,7 @@ handleProfileActions();
 $user = findUserById(getConnection(), (int) currentUserId());
 if ($user === null) {
     setFlash('error', 'Sesi tidak valid. Silakan masuk kembali.');
-    header('Location: /src/app/(public)/auth/login/index.php');
+    header('Location: ' . appUrl('src/app/(public)/auth/login/'));
     exit;
 }
 
@@ -75,7 +76,7 @@ $success = getFlash('success');
     </section>
 
     <nav>
-        <p><a href="/src/app/dashboard/index.php">Kembali ke Dasbor</a></p>
+        <p><a href="<?= e(appUrl('src/app/dashboard/')) ?>">Kembali ke Dasbor</a></p>
     </nav>
 </main>
 </body>

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HartaKu — Design System</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HartaKu Design System</title>
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,285 +12,594 @@
 <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 <script src="https://unpkg.com/reicon/cdn/reicon.js"></script>
 <style type="text/tailwindcss">
-@custom-variant dark (&:where(.dark, .dark *));
-:root{--background:oklch(1 0 0);--foreground:oklch(0.141 0.005 285.823);--card:oklch(0.985 0 0);--card-foreground:oklch(0.141 0.005 285.823);--popover:oklch(1 0 0);--popover-foreground:oklch(0.1884 0.0128 248.5103);--primary:oklch(0.6723 0.1606 244.9955);--primary-foreground:oklch(1 0 0);--secondary:oklch(0.1884 0.0128 248.5103);--secondary-foreground:oklch(1 0 0);--muted:oklch(0.967 0.001 286.375);--muted-foreground:oklch(0.21 0.006 285.885);--accent:oklch(0.9392 0.0166 250.8453);--accent-foreground:oklch(0.6723 0.1606 244.9955);--destructive:oklch(0.6188 0.2376 25.7658);--destructive-foreground:oklch(1 0 0);--border:oklch(0.92 0.004 286.32);--input:oklch(0.967 0.001 286.375);--ring:oklch(0.6818 0.1584 243.354);--chart-1:oklch(0.623 0.188 259.815);--chart-2:oklch(0.696 0.17 162.48);--chart-3:oklch(0.769 0.188 70.08);--chart-4:oklch(0.606 0.218 292.717);--chart-5:oklch(0.645 0.246 16.439);--sidebar:oklch(0.985 0 0);--sidebar-foreground:oklch(0.1884 0.0128 248.5103);--sidebar-primary:oklch(0.6723 0.1606 244.9955);--sidebar-primary-foreground:oklch(1 0 0);--sidebar-accent:oklch(0.9392 0.0166 250.8453);--sidebar-accent-foreground:oklch(0.6723 0.1606 244.9955);--sidebar-border:oklch(0.9271 0.0101 238.5177);--sidebar-ring:oklch(0.6818 0.1584 243.354);--radius:1.3rem;--font-sans:Geist,ui-sans-serif,sans-serif,system-ui;--font-serif:Georgia,serif;--font-mono:"JetBrains Mono",ui-monospace,monospace}
-.dark{--background:oklch(0 0 0);--foreground:oklch(0.9328 0.0025 228.7857);--card:oklch(0.2097 0.008 274.5332);--card-foreground:oklch(0.8853 0 0);--popover:oklch(0 0 0);--popover-foreground:oklch(0.9328 0.0025 228.7857);--primary:oklch(0.6692 0.1607 245.011);--primary-foreground:oklch(1 0 0);--secondary:oklch(0.9622 0.0035 219.5331);--secondary-foreground:oklch(0.1884 0.0128 248.5103);--muted:oklch(0.209 0 0);--muted-foreground:oklch(0.5637 0.0078 247.9662);--accent:oklch(0.1928 0.0331 242.5459);--accent-foreground:oklch(0.6692 0.1607 245.011);--destructive:oklch(0.6188 0.2376 25.7658);--destructive-foreground:oklch(1 0 0);--border:oklch(0.2674 0.0047 248.0045);--input:oklch(0.302 0.0288 244.8244);--ring:oklch(0.6818 0.1584 243.354);--chart-1:oklch(0.707 0.165 254.624);--chart-2:oklch(0.765 0.177 163.223);--chart-3:oklch(0.828 0.189 84.429);--chart-4:oklch(0.714 0.203 305.504);--chart-5:oklch(0.712 0.194 13.428);--sidebar:oklch(0.2097 0.008 274.5332);--sidebar-foreground:oklch(0.8853 0 0);--sidebar-primary:oklch(0.6818 0.1584 245.011);--sidebar-primary-foreground:oklch(1 0 0);--sidebar-accent:oklch(0.1928 0.0331 242.5459);--sidebar-accent-foreground:oklch(0.6692 0.1607 245.011);--sidebar-border:oklch(0.3795 0.022 240.5943);--sidebar-ring:oklch(0.6818 0.1584 243.354)}
-@theme inline{--color-background:var(--background);--color-foreground:var(--foreground);--color-card:var(--card);--color-card-foreground:var(--card-foreground);--color-popover:var(--popover);--color-popover-foreground:var(--popover-foreground);--color-primary:var(--primary);--color-primary-foreground:var(--primary-foreground);--color-secondary:var(--secondary);--color-secondary-foreground:var(--secondary-foreground);--color-muted:var(--muted);--color-muted-foreground:var(--muted-foreground);--color-accent:var(--accent);--color-accent-foreground:var(--accent-foreground);--color-destructive:var(--destructive);--color-destructive-foreground:var(--destructive-foreground);--color-border:var(--border);--color-input:var(--input);--color-ring:var(--ring);--color-sidebar:var(--sidebar);--color-sidebar-border:var(--sidebar-border);--radius-sm:calc(var(--radius) - 8px);--radius-md:calc(var(--radius) - 4px);--radius-lg:var(--radius);--radius-xl:calc(var(--radius) + 4px);--font-sans:var(--font-sans);--font-mono:var(--font-mono)}
-@layer base{*{border-color:var(--border)}body{@apply bg-background text-foreground font-sans antialiased}:focus-visible{outline:2px solid var(--ring);outline-offset:2px}}
+@custom-variant dark (&:where(.dark,.dark *));
+:root{--background:oklch(1 0 0);--foreground:oklch(0.141 0.005 285.823);--card:oklch(1 0 0);--card-foreground:oklch(0.141 0.005 285.823);--popover:oklch(1 0 0);--popover-foreground:oklch(0.141 0.005 285.823);--primary:#0ea5e9;--primary-foreground:oklch(0.97 0.014 254.604);--secondary:oklch(0.967 0.001 286.375);--secondary-foreground:oklch(0.21 0.006 285.885);--muted:oklch(0.967 0.001 286.375);--muted-foreground:oklch(0.552 0.016 285.938);--accent:oklch(0.967 0.001 286.375);--accent-foreground:oklch(0.21 0.006 285.885);--destructive:oklch(0.577 0.245 27.325);--border:oklch(0.92 0.004 286.32);--input:oklch(0.92 0.004 286.32);--ring:oklch(0.705 0.015 286.067);--chart-1:oklch(0.809 0.105 251.813);--chart-2:oklch(0.623 0.214 259.815);--chart-3:oklch(0.546 0.245 262.881);--chart-4:oklch(0.488 0.243 264.376);--chart-5:oklch(0.424 0.199 265.638);--radius:0.625rem;--sidebar:oklch(0.985 0 0);--sidebar-foreground:oklch(0.141 0.005 285.823);--sidebar-primary:oklch(0.546 0.245 262.881);--sidebar-primary-foreground:oklch(0.97 0.014 254.604);--sidebar-accent:oklch(0.967 0.001 286.375);--sidebar-accent-foreground:oklch(0.21 0.006 285.885);--sidebar-border:oklch(0.92 0.004 286.32);--sidebar-ring:oklch(0.705 0.015 286.067);--bw:1.4px;--canvas:color-mix(in oklab,var(--muted) 65%,var(--background))}
+.dark{--background:oklch(0.141 0.005 285.823);--foreground:oklch(0.985 0 0);--card:oklch(0.21 0.006 285.885);--card-foreground:oklch(0.985 0 0);--popover:oklch(0.21 0.006 285.885);--popover-foreground:oklch(0.985 0 0);--primary:#0ea5e9;--primary-foreground:oklch(0.97 0.014 254.604);--secondary:oklch(0.274 0.006 286.033);--secondary-foreground:oklch(0.985 0 0);--muted:oklch(0.274 0.006 286.033);--muted-foreground:oklch(0.705 0.015 286.067);--accent:oklch(0.274 0.006 286.033);--accent-foreground:oklch(0.985 0 0);--destructive:oklch(0.704 0.191 22.216);--border:oklch(1 0 0 / 10%);--input:oklch(1 0 0 / 15%);--ring:oklch(0.552 0.016 285.938);--sidebar:oklch(0.21 0.006 285.885);--sidebar-foreground:oklch(0.985 0 0);--sidebar-primary:oklch(0.623 0.214 259.815);--sidebar-primary-foreground:oklch(0.97 0.014 254.604);--sidebar-accent:oklch(0.274 0.006 286.033);--sidebar-accent-foreground:oklch(0.985 0 0);--sidebar-border:oklch(1 0 0 / 10%);--sidebar-ring:oklch(0.552 0.016 285.938);--canvas:color-mix(in oklab,var(--background) 78%,black)}
+@theme inline{--color-background:var(--background);--color-foreground:var(--foreground);--color-card:var(--card);--color-card-foreground:var(--card-foreground);--color-popover:var(--popover);--color-popover-foreground:var(--popover-foreground);--color-primary:var(--primary);--color-primary-foreground:var(--primary-foreground);--color-secondary:var(--secondary);--color-secondary-foreground:var(--secondary-foreground);--color-muted:var(--muted);--color-muted-foreground:var(--muted-foreground);--color-accent:var(--accent);--color-accent-foreground:var(--accent-foreground);--color-destructive:var(--destructive);--color-border:var(--border);--color-input:var(--input);--color-ring:var(--ring);--color-sidebar:var(--sidebar);--color-sidebar-foreground:var(--sidebar-foreground);--color-sidebar-primary:var(--sidebar-primary);--color-sidebar-accent:var(--sidebar-accent);--color-sidebar-border:var(--sidebar-border);--radius-sm:calc(var(--radius) - 4px);--radius-md:calc(var(--radius) - 2px);--radius-lg:var(--radius);--radius-xl:calc(var(--radius) + 4px);--radius-2xl:calc(var(--radius) + 8px);--font-sans:Geist,ui-sans-serif,system-ui,sans-serif;--font-mono:"JetBrains Mono",ui-monospace,monospace}
+@layer base{*{border-color:var(--border)}html{scroll-behavior:smooth}body{@apply font-sans text-foreground antialiased;background:var(--canvas)}:focus-visible{outline:var(--bw) solid var(--ring);outline-offset:2px}@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}}}
 @layer components{
-.demo{@apply flex flex-wrap items-center gap-3 rounded-lg border bg-card p-5}
-.lbl{@apply mb-2 mt-7 text-xs font-medium uppercase tracking-wider text-muted-foreground/80}
-.btn{@apply inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-full px-5 text-sm font-medium whitespace-nowrap transition duration-150 active:scale-95 disabled:pointer-events-none disabled:opacity-50}
-.b-pri{@apply bg-primary text-primary-foreground shadow-sm hover:opacity-90}
-.b-sec{@apply bg-secondary text-secondary-foreground hover:opacity-85}
-.b-out{@apply border bg-background hover:bg-accent hover:text-accent-foreground}
-.b-gho{@apply hover:bg-accent hover:text-accent-foreground}
-.b-des{@apply bg-destructive text-destructive-foreground hover:opacity-90}
-.ico{@apply size-10 p-0}
-.inp{@apply h-10 w-full rounded-full border border-transparent bg-input px-4 text-sm outline-none transition placeholder:text-muted-foreground/60 focus:border-ring focus:ring-4 focus:ring-ring/20}
-.fl{@apply mb-1.5 block text-sm font-medium}
-.hint{@apply mt-1.5 text-xs text-muted-foreground/80}
+.ln{border:var(--bw) solid var(--border)}
+.card{@apply rounded-xl bg-card p-5 text-card-foreground shadow-xs;border:var(--bw) solid var(--border)}
+.pv{@apply flex flex-wrap items-center gap-3 rounded-xl bg-card p-5;border:var(--bw) solid var(--border)}
+main section{@apply mb-14 scroll-mt-6}
+main section>h2{@apply text-2xl font-semibold tracking-tight}
+main section>p.lead{@apply mt-1 text-sm text-muted-foreground}
+.sh{@apply mb-2 mt-7 text-sm font-medium text-muted-foreground}
+.btn{@apply inline-flex h-9 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-lg px-4 text-sm font-medium transition duration-150 active:scale-[.97] disabled:pointer-events-none disabled:opacity-50}
+.ico{@apply size-9 p-0}
+.b-pri{background:linear-gradient(to top,#0369a1,#0ea5e9);color:var(--primary-foreground);box-shadow:inset 0 1px 0 #ffffff40,0 1px 2px #0369a14d}
+.b-pri:hover,.f-h{filter:brightness(1.08)}.b-pri:active,.f-a{filter:brightness(.92);transform:scale(.97)}.f-f{outline:var(--bw) solid var(--ring);outline-offset:2px}
+.b-sec{@apply bg-secondary text-secondary-foreground hover:bg-foreground/10}
+.b-out{@apply bg-background hover:bg-accent;border:var(--bw) solid var(--input)}
+.b-gho{@apply hover:bg-accent}
+.b-des{@apply bg-destructive text-white hover:opacity-90}
+[aria-pressed=true]{@apply bg-sky-100 text-sky-700 dark:bg-sky-500/15 dark:text-sky-300}
+.inp{@apply h-9 w-full rounded-lg bg-background px-3 text-sm outline-none transition placeholder:text-muted-foreground;border:var(--bw) solid var(--input)}
+.inp:focus{border-color:var(--ring);box-shadow:0 0 0 var(--bw) var(--ring)}
+.inp[aria-invalid=true]{border-color:var(--destructive)}
+.fl{@apply mb-1.5 block text-sm font-medium}.hint{@apply mt-1.5 text-xs text-muted-foreground}
+.sw{@apply h-6 w-11 shrink-0 rounded-full bg-input p-0.5 transition aria-checked:bg-primary}.sw i{@apply block size-5 rounded-full bg-white shadow transition}.sw[aria-checked=true] i{translate:1.25rem 0}
 .bdg{@apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium}
-.bd-ok{@apply bg-emerald-100 text-emerald-500 dark:bg-emerald-500/15 dark:text-emerald-300}
-.bd-wa{@apply bg-amber-100 text-amber-500 dark:bg-amber-500/15 dark:text-amber-300}
-.bd-er{@apply bg-rose-100 text-rose-500 dark:bg-rose-500/15 dark:text-rose-300}
-.bd-in{@apply bg-sky-100 text-sky-500 dark:bg-sky-500/15 dark:text-sky-300}
-.bd-vi{@apply bg-violet-100 text-violet-500 dark:bg-violet-500/15 dark:text-violet-300}
-.bd-mu{@apply bg-muted text-muted-foreground}
-.menu{@apply absolute left-0 top-12 z-30 hidden w-48 rounded-lg border bg-popover p-1.5 text-popover-foreground shadow-lg}
-.menu.show{@apply block}
-.menu a{@apply flex items-center gap-2 rounded-md px-3 py-2 text-sm hover:bg-accent hover:text-accent-foreground}
-.card{@apply rounded-lg border bg-card p-5 shadow-xs}
-.tab{@apply rounded-full px-4 py-1.5 text-sm font-medium text-muted-foreground transition hover:text-foreground aria-selected:bg-foreground aria-selected:text-background}
-.nav a{@apply flex items-center gap-2.5 rounded-full px-3.5 py-2 text-sm text-foreground/80 transition hover:bg-accent aria-[current=true]:bg-accent aria-[current=true]:font-medium aria-[current=true]:text-accent-foreground}
-.alert{@apply flex gap-3 rounded-lg border p-4 text-sm}
-dialog{@apply m-auto w-[min(92vw,26rem)] rounded-xl border bg-popover p-6 text-popover-foreground shadow-lg backdrop:bg-black/40 backdrop:backdrop-blur-sm}
+.bd-d{@apply bg-zinc-100 text-zinc-500 dark:bg-zinc-500/15 dark:text-zinc-300}.bd-p{@apply bg-sky-100 text-sky-500 dark:bg-sky-500/15 dark:text-sky-300}.bd-s{@apply bg-secondary text-secondary-foreground}.bd-ok{@apply bg-emerald-100 text-emerald-500 dark:bg-emerald-500/15 dark:text-emerald-300}.bd-wa{@apply bg-amber-100 text-amber-500 dark:bg-amber-500/15 dark:text-amber-300}.bd-er{@apply bg-rose-100 text-rose-500 dark:bg-rose-500/15 dark:text-rose-300}.bd-in{@apply bg-indigo-100 text-indigo-500 dark:bg-indigo-500/15 dark:text-indigo-300}
+.tab{@apply rounded-lg px-3 py-1.5 text-sm font-medium text-muted-foreground transition hover:text-foreground aria-selected:bg-card aria-selected:text-foreground aria-selected:shadow-sm}
+.nav a{@apply flex items-center gap-2.5 rounded-lg px-3 py-1.5 text-sm text-sidebar-foreground/80 transition hover:bg-sidebar-accent aria-[current=true]:bg-sidebar-accent aria-[current=true]:font-medium aria-[current=true]:text-sidebar-primary}
+.menu{@apply absolute z-30 hidden min-w-44 rounded-xl bg-popover p-1.5 text-popover-foreground shadow-lg;border:var(--bw) solid var(--border)}.menu.show{@apply block}
+.menu a,.menu button{@apply flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-sm hover:bg-accent}
+.pg{@apply h-2 overflow-hidden rounded-full bg-muted}.pg i{@apply block h-full rounded-full}
+.wf{@apply grid h-24 gap-1.5 rounded-lg bg-card p-2;border:var(--bw) solid var(--border)}.wf i{@apply rounded-sm bg-muted}.wf i.a{@apply bg-sky-500/30}
+dialog{@apply m-auto w-[min(92vw,26rem)] rounded-2xl bg-popover p-6 text-popover-foreground shadow-lg backdrop:bg-black/40 backdrop:backdrop-blur-sm;border:var(--bw) solid var(--border)}
+dialog.sheet{@apply m-0 ml-auto h-dvh max-h-none w-[min(92vw,22rem)] rounded-none rounded-l-2xl}dialog.drawer{@apply m-0 mt-auto w-full max-w-none rounded-b-none rounded-t-2xl}
 }
+</style>
+
+<style id="cx-css">
+/* ===== Chart extension tokens. New --cx-* namespace; existing --chart-1..5 are untouched. ===== */
+:root{
+  --cx-1:#6d4fd6;--cx-2:#22c55e;--cx-3:#2563eb;--cx-4:#f59e0b;--cx-5:#e879f9;--cx-6:#38bdf8;
+  --cx-1-soft:color-mix(in oklab,var(--cx-1) 22%,transparent);--cx-2-soft:color-mix(in oklab,var(--cx-2) 22%,transparent);
+  --cx-3-soft:color-mix(in oklab,var(--cx-3) 22%,transparent);--cx-4-soft:color-mix(in oklab,var(--cx-4) 22%,transparent);
+  --cx-5-soft:color-mix(in oklab,var(--cx-5) 22%,transparent);--cx-6-soft:color-mix(in oklab,var(--cx-6) 22%,transparent);
+  --cx-grid:var(--border);--cx-track:var(--muted);--cx-text:var(--muted-foreground);
+  --cx-tooltip-bg:var(--foreground);--cx-tooltip-fg:var(--background);
+}
+.dark{--cx-1:#9b87f5;--cx-2:#4ade80;--cx-3:#60a5fa;--cx-4:#fbbf24;--cx-5:#f0abfc;--cx-6:#7dd3fc}
+
+.cx{position:relative}
+.cx svg{display:block;width:100%;overflow:visible;touch-action:pan-y}
+.cx svg text{fill:var(--cx-text);font-family:inherit;font-size:11px}
+.cx-tip{position:fixed;z-index:70;pointer-events:none;opacity:0;text-align:center;white-space:nowrap;padding:6px 10px;border-radius:10px;
+  background:var(--cx-tooltip-bg);color:var(--cx-tooltip-fg);font-size:13px;line-height:1.25;box-shadow:0 6px 18px #0003;
+  transform:translate(-50%,calc(-100% - 10px)) scale(.96);transition:opacity .12s,transform .12s}
+.cx-tip.on{opacity:1;transform:translate(-50%,calc(-100% - 10px)) scale(1)}
+.cx-tip small{display:block;margin-top:2px;font-size:11px;font-weight:400;opacity:.7}
+.cx-tip .cx-kv{display:flex;justify-content:space-between;gap:14px;text-align:left}
+.cx-dot{display:inline-block;width:8px;height:8px;border-radius:99px;background:var(--c)}
+.cx-leg{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:12px;color:var(--muted-foreground)}
+.cx-leg button{display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border-radius:8px;cursor:pointer;transition:opacity .15s,background .15s}
+.cx-leg button:hover{background:var(--accent)}
+.cx-leg button[aria-pressed=true]{background:none;color:inherit}
+.cx-leg button[aria-pressed=true]:hover{background:var(--accent)}
+.cx-leg button[aria-pressed=false]{opacity:.45;text-decoration:line-through}
+
+.cx-split{display:flex;gap:2px;height:12px;border-radius:99px;overflow:hidden;background:var(--cx-track)}
+.cx-split i{display:block;flex:0 1 0%;min-width:0;height:100%;transition:flex-grow .55s cubic-bezier(.2,.8,.2,1),opacity .15s}
+.cx-split i:nth-child(1){background:var(--cx-4)}
+.cx-split i:nth-child(2){background:var(--cx-3)}
+
+.cx-days{display:grid;grid-template-columns:repeat(7,1fr);font-size:11px;color:var(--muted-foreground)}
+.cx-lanes{display:grid;gap:10px;margin-top:6px;padding:8px 0;background:repeating-linear-gradient(to right,var(--cx-grid) 0 1px,transparent 1px calc(100% / 7))}
+.cx-lane{position:relative;height:14px}
+.cx-bar{position:absolute;top:0;height:100%;border-radius:99px;overflow:hidden;cursor:pointer;transform-origin:left;animation:cx-in .5s cubic-bezier(.2,.8,.2,1) backwards}
+.cx-bar i{display:block;height:100%;border-radius:99px}
+@keyframes cx-in{from{transform:scaleX(0)}}
+
+.cx-heat{display:grid;grid-template-columns:auto repeat(12,minmax(26px,1fr));gap:6px;min-width:420px}
+.cx-heat>b{align-self:center;padding-right:8px;font-size:13px;font-weight:400}
+.cx-heat>i{aspect-ratio:1.5;border-radius:8px;cursor:pointer;animation:cx-fade .35s backwards;transition:transform .12s,box-shadow .12s}
+.cx-heat>i:hover{transform:scale(1.08);box-shadow:0 0 0 var(--bw,1.4px) var(--cx-1)}
+.cx-scale{width:80px;height:8px;border-radius:99px;background:linear-gradient(to right,color-mix(in oklab,var(--cx-1) 14%,var(--card)),var(--cx-1))}
+@keyframes cx-fade{from{opacity:0;transform:scale(.8)}}
+
+@keyframes cx-grow{from{transform:scale(.2);opacity:0}}
 </style>
 </head>
 <body>
-<header class="sticky top-0 z-40 flex items-center justify-between border-b bg-background/80 px-4 py-3 backdrop-blur lg:hidden">
-  <strong class="flex items-center gap-2"><span class="grid size-8 place-items-center rounded-full bg-primary text-primary-foreground"><re-icon icon="wallet" size="16"></re-icon></span>HartaKu</strong>
-  <button id="menuBtn" class="btn b-out ico" aria-label="Buka navigasi"><re-icon icon="menu" size="18"></re-icon></button>
-</header>
-
-<aside id="side" class="fixed inset-y-0 left-0 z-50 flex w-72 -translate-x-full flex-col gap-4 overflow-y-auto border-r bg-sidebar p-5 transition-transform duration-300 lg:translate-x-0 data-[open=true]:translate-x-0">
-  <div class="flex items-center justify-between">
-    <strong class="flex items-center gap-2.5 text-lg"><span class="grid size-9 place-items-center rounded-full bg-gradient-to-br from-primary to-sky-300 text-primary-foreground"><re-icon icon="wallet" size="18"></re-icon></span>HartaKu</strong>
-    <button id="theme" class="btn b-out ico" aria-label="Ganti tema"><re-icon icon="moon" size="18" class="dark:hidden"></re-icon><re-icon icon="sun" size="18" class="hidden dark:block"></re-icon></button>
-  </div>
-  <nav id="nav" class="nav flex flex-col gap-0.5" aria-label="Dokumentasi"></nav>
+<header class="sticky top-0 z-40 flex items-center justify-between bg-background/80 px-4 py-3 backdrop-blur lg:hidden" style="border-bottom:var(--bw) solid var(--border)"><strong>HartaKu</strong><div class="flex gap-2"><button class="btn b-out ico" data-theme aria-label="Toggle theme"><re-icon icon="moon" size="18" class="dark:hidden"></re-icon><re-icon icon="sun" size="18" class="hidden dark:block"></re-icon></button><button id="menuBtn" class="btn b-out ico" aria-label="Open navigation"><re-icon icon="menu" size="18"></re-icon></button></div></header>
+<aside id="side" class="fixed inset-y-3 left-3 z-50 flex w-64 -translate-x-[115%] flex-col gap-2 overflow-y-auto rounded-2xl bg-sidebar p-4 text-sidebar-foreground shadow-lg transition-transform duration-300 data-[open=true]:translate-x-0 lg:translate-x-0" style="border:var(--bw) solid var(--sidebar-border)">
+<div class="flex items-center justify-between"><strong class="flex items-center gap-2.5 text-base"><span class="b-pri grid size-8 place-items-center rounded-lg"><re-icon icon="wallet" size="16"></re-icon></span>HartaKu</strong><button class="btn b-out ico hidden lg:inline-flex" data-theme aria-label="Toggle theme"><re-icon icon="moon" size="18" class="dark:hidden"></re-icon><re-icon icon="sun" size="18" class="hidden dark:block"></re-icon></button></div>
+<nav id="nav" class="nav flex flex-col gap-0.5" aria-label="Documentation"></nav>
 </aside>
 
-<main class="px-4 pb-24 pt-8 lg:ml-72 lg:px-12">
-<div class="mx-auto max-w-4xl">
-
-<div class="relative mb-14 overflow-hidden rounded-xl border bg-gradient-to-br from-primary/15 via-accent to-card p-8 lg:p-10">
-  <span class="bdg bd-in">Versi 1.0.0 · Desember 2026</span>
-  <h1 class="mt-4 text-4xl font-bold tracking-tight lg:text-5xl">HartaKu Design System</h1>
-  <p class="mt-3 max-w-xl text-foreground/70">Acuan visual untuk antarmuka HartaKu: token, tipografi, komponen, dan pola halaman. Gaya Soft UI — permukaan tonal, border halus, bayangan ringan, sudut membulat.</p>
-  <div class="mt-6 flex flex-wrap gap-3"><a href="#colors" class="btn b-pri">Mulai dari warna <re-icon icon="arrow-right" size="16"></re-icon></a><button class="btn b-out" data-copy='<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>'><re-icon icon="copy" size="16"></re-icon>Salin tag Tailwind v4</button></div>
+<main class="px-4 pb-24 pt-6 lg:ml-72 lg:px-10"><div class="mx-auto max-w-5xl">
+<div class="card mb-14 bg-gradient-to-br from-sky-500/10 via-card to-card p-8 lg:p-10">
+<div class="flex gap-2"><span class="bdg bd-p">Version 1.1.0</span><span class="bdg bd-d">December 2026</span></div>
+<h1 class="mt-4 text-4xl font-semibold tracking-tight lg:text-5xl">HartaKu Design System</h1>
+<p class="mt-3 max-w-xl text-muted-foreground">Soft, number-first interface rules for a personal finance app. Tokens, components, patterns and templates in one place.</p>
+<div class="mt-6 flex flex-wrap gap-3"><a href="#colors" class="btn b-pri">Browse foundations</a><button class="btn b-out" id="copyAll"><re-icon icon="copy" size="16"></re-icon>Copy all tokens</button></div>
 </div>
 
-<!-- FOUNDATIONS -->
-<section id="colors" data-t="Warna" data-i="palette" data-g="Fondasi" class="mb-14 scroll-mt-20">
-  <h2 class="text-2xl font-semibold">Warna</h2>
-  <p class="mt-1 text-muted-foreground/80">Klik swatch untuk menyalin deklarasi token. Nilai mengikuti tema aktif.</p>
-  <div id="sw" class="mt-5 space-y-2"></div>
-  <h3 class="lbl">Warna semantik (badge)</h3>
-  <div class="demo"><span class="bdg bd-ok">Pemasukan</span><span class="bdg bd-er">Pengeluaran</span><span class="bdg bd-wa">Hampir habis</span><span class="bdg bd-in">Informasi</span><span class="bdg bd-vi">Target</span><span class="bdg bd-mu">Netral</span></div>
-  <p class="hint">Terang: <code class="font-mono">bg-*-100 + text-*-500</code>. Gelap: <code class="font-mono">bg-*-500/15 + text-*-300</code>. Hijau = positif, merah = negatif, kuning = peringatan.</p>
-  <h3 class="lbl">Gradien (selektif)</h3>
-  <div class="grid gap-3 sm:grid-cols-3">
-    <div class="rounded-lg bg-gradient-to-br from-primary to-sky-300 p-5 text-primary-foreground"><b>Sorotan</b><p class="mt-1 text-sm opacity-90">Kartu statistik utama</p></div>
-    <div class="rounded-lg border border-primary/40 bg-gradient-to-br from-primary/15 to-transparent p-5"><b>Terpilih</b><p class="mt-1 text-sm text-foreground/70">Kartu aktif / dipilih</p></div>
-    <div class="rounded-lg border bg-gradient-to-b from-accent to-card p-5"><b>Dekoratif</b><p class="mt-1 text-sm text-foreground/70">Latar hero &amp; empty state</p></div>
-  </div>
-</section>
+<section id="colors" data-t="Color Palette" data-i="palette" data-g="Foundations"><h2>Color Palette</h2><p class="lead">Click a swatch to copy its token. Values follow the active theme.</p><div id="sw"></div>
+<h3 class="sh">Semantic colors</h3><div class="pv"><span class="bdg bd-ok">Income</span><span class="bdg bd-er">Expense</span><span class="bdg bd-wa">Near limit</span><span class="bdg bd-in">Information</span><span class="bdg bd-p">Primary</span><span class="bdg bd-d">Neutral</span></div>
+<p class="hint">Light: <code class="font-mono">bg-*-100 text-*-500</code>. Dark: <code class="font-mono">bg-*-500/15 text-*-300</code>. Gradients appear only on primary buttons and one highlighted stat card.</p></section>
 
-<section id="type" data-t="Tipografi" data-i="text" data-g="Fondasi" class="mb-14 scroll-mt-20">
-  <h2 class="text-2xl font-semibold">Tipografi</h2>
-  <p class="mt-1 text-muted-foreground/80"><b class="text-foreground">Geist</b> untuk antarmuka — netral, tajam, nyaman untuk angka dan tabel. <b class="text-foreground">JetBrains Mono</b> untuk token, kode, dan nominal Rupiah di tabel (<code class="font-mono">tabular-nums</code>).</p>
-  <div class="card mt-5 space-y-4">
-    <div class="flex items-baseline justify-between gap-4"><span class="text-4xl font-bold tracking-tight">Rp9.600.000</span><code class="font-mono text-xs text-muted-foreground/80">text-4xl · 700</code></div>
-    <div class="flex items-baseline justify-between gap-4"><span class="text-2xl font-semibold">Ringkasan Bulan Ini</span><code class="font-mono text-xs text-muted-foreground/80">text-2xl · 600</code></div>
-    <div class="flex items-baseline justify-between gap-4"><span class="text-xl font-semibold">Judul kartu</span><code class="font-mono text-xs text-muted-foreground/80">text-xl · 600</code></div>
-    <div class="flex items-baseline justify-between gap-4"><span>Teks isi — catat setiap transaksi agar laporan akurat.</span><code class="font-mono text-xs text-muted-foreground/80">text-base · 400</code></div>
-    <div class="flex items-baseline justify-between gap-4"><span class="text-sm font-medium">Label &amp; tombol</span><code class="font-mono text-xs text-muted-foreground/80">text-sm · 500</code></div>
-    <div class="flex items-baseline justify-between gap-4"><span class="text-xs text-muted-foreground/80">Keterangan &amp; bantuan</span><code class="font-mono text-xs text-muted-foreground/80">text-xs · 400</code></div>
-    <div class="flex items-baseline justify-between gap-4"><span class="font-mono tabular-nums">1.250.000,00</span><code class="font-mono text-xs text-muted-foreground/80">font-mono</code></div>
-  </div>
-</section>
+<section id="type" data-t="Typography" data-i="text" data-g="Foundations"><h2>Typography</h2><p class="lead">Geist carries the interface. JetBrains Mono sets tokens and tabular amounts, so digits line up in tables.</p><div id="ty" class="card mt-5 space-y-4"></div></section>
 
-<section id="scale" data-t="Spasi, Radius, Bayangan" data-i="layers" data-g="Fondasi" class="mb-14 scroll-mt-20">
-  <h2 class="text-2xl font-semibold">Spasi, Radius &amp; Bayangan</h2>
-  <h3 class="lbl">Spasi (kelipatan 4px)</h3>
-  <div class="card flex flex-wrap items-end gap-4">
-    <script>[1,2,3,4,6,8,12,16].forEach(n=>document.write(`<div class="text-center"><div class="mx-auto rounded-sm bg-primary/70" style="width:${n*4}px;height:${n*4}px"></div><code class="mt-2 block font-mono text-xs text-muted-foreground/80">${n*4}px<br>p-${n}</code></div>`))</script>
-  </div>
-  <h3 class="lbl">Radius — dasar 1.3rem</h3>
-  <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
-    <div class="rounded-sm border bg-card p-4 text-center text-sm">sm<br><code class="font-mono text-xs text-muted-foreground/80">radius − 8px</code></div>
-    <div class="rounded-md border bg-card p-4 text-center text-sm">md<br><code class="font-mono text-xs text-muted-foreground/80">radius − 4px</code></div>
-    <div class="rounded-lg border bg-card p-4 text-center text-sm">lg<br><code class="font-mono text-xs text-muted-foreground/80">1.3rem</code></div>
-    <div class="rounded-full border bg-card p-4 text-center text-sm">full<br><code class="font-mono text-xs text-muted-foreground/80">tombol, input</code></div>
-  </div>
-  <h3 class="lbl">Elevasi</h3>
-  <div class="grid grid-cols-2 gap-4 rounded-lg bg-muted p-5 sm:grid-cols-4">
-    <div class="rounded-lg bg-card p-4 text-center text-sm shadow-xs">xs</div><div class="rounded-lg bg-card p-4 text-center text-sm shadow-sm">sm</div><div class="rounded-lg bg-card p-4 text-center text-sm shadow-md">md</div><div class="rounded-lg bg-card p-4 text-center text-sm shadow-lg">lg</div>
-  </div>
-  <h3 class="lbl">Border, opacity, z-index, breakpoint</h3>
-  <div class="grid gap-3 sm:grid-cols-2">
-    <div class="card text-sm"><b>Border</b> 1px <code class="font-mono">--border</code>; fokus: ring 4px <code class="font-mono">ring/20</code>.<br><b>Opacity</b> disabled 50% · overlay 40% · teks bantu 80%.</div>
-    <div class="card text-sm"><b>Z-index</b> sticky 40 · sidebar 50 · menu 30 · dialog (top layer).<br><b>Breakpoint</b> sm 640 · md 768 · lg 1024 · xl 1280. Kontainer maks. <code class="font-mono">max-w-4xl</code>, grid 12 kolom.</div>
-  </div>
-  <h3 class="lbl">Motion — arahkan kursor</h3>
-  <div class="demo"><script>[150,200,300].forEach(d=>document.write(`<div class="grid h-20 w-32 cursor-pointer place-items-center rounded-lg border bg-accent text-sm text-accent-foreground transition hover:-translate-y-1 hover:shadow-md" style="transition-duration:${d}ms">${d}ms</div>`))</script><p class="text-xs text-muted-foreground/80">150ms hover · 200ms toggle · 300ms panel. Easing <code class="font-mono">ease-out</code>.</p></div>
-</section>
+<section id="scale" data-t="Spacing, Radius, Shadow" data-i="layers" data-g="Foundations"><h2>Spacing, Radius &amp; Shadow</h2><h3 class="sh">Spacing (4px base)</h3><div id="sp" class="card flex flex-wrap items-end gap-5"></div>
+<h3 class="sh">Border radius (base 0.625rem)</h3><div id="rd" class="grid grid-cols-2 gap-3 sm:grid-cols-6"></div>
+<h3 class="sh">Shadow and elevation</h3><div id="sd" class="grid grid-cols-2 gap-4 rounded-xl bg-muted p-5 sm:grid-cols-4"></div></section>
 
-<section id="icons" data-t="Ikon" data-i="star" data-g="Fondasi" class="mb-14 scroll-mt-20">
-  <h2 class="text-2xl font-semibold">Ikon — ReIcon Vanilla</h2>
-  <p class="mt-1 text-muted-foreground/80">Gunakan <code class="font-mono">&lt;re-icon icon="nama" size="20"&gt;</code>; warna mengikuti <code class="font-mono">currentColor</code>. Ukuran: 16 (inline), 18–20 (tombol), 24 (judul). Klik untuk menyalin.</p>
-  <div id="ic" class="mt-5 grid grid-cols-3 gap-2 sm:grid-cols-5"></div>
-</section>
+<section id="borders" data-t="Borders, Opacity, Z-Index" data-i="document" data-g="Foundations"><h2>Borders, Opacity &amp; Z-Index</h2><div class="mt-5 grid gap-3 sm:grid-cols-3">
+<div class="ln grid h-20 place-items-center rounded-xl bg-card text-sm">Border 1.4px</div><div class="grid h-20 place-items-center rounded-xl bg-card text-sm" style="box-shadow:0 0 0 var(--bw) var(--ring)">Ring 1.4px</div><div class="grid h-20 place-items-center rounded-xl bg-card text-sm text-destructive" style="border:var(--bw) solid var(--destructive)">Error border</div></div>
+<h3 class="sh">Opacity</h3><div id="op" class="flex gap-2"></div>
+<h3 class="sh">Z-index</h3><div id="zi" class="card grid gap-1 font-mono text-xs sm:grid-cols-3"></div></section>
 
-<!-- COMPONENTS -->
-<section id="buttons" data-t="Tombol" data-i="bolt" data-g="Komponen" class="mb-14 scroll-mt-20">
-  <h2 class="text-2xl font-semibold">Tombol &amp; Aksi</h2>
-  <h3 class="lbl">Varian</h3>
-  <div class="demo"><button class="btn b-pri">Simpan</button><button class="btn b-sec">Sekunder</button><button class="btn b-out">Outline</button><button class="btn b-gho">Ghost</button><button class="btn b-des">Hapus</button><button class="btn b-pri" disabled>Nonaktif</button></div>
-  <h3 class="lbl">Ikon, grup, toggle, FAB, salin</h3>
-  <div class="demo">
-    <button class="btn b-out ico" aria-label="Edit"><re-icon icon="pen" size="18"></re-icon></button><button class="btn b-out ico" aria-label="Hapus"><re-icon icon="trash" size="18"></re-icon></button>
-    <div class="inline-flex rounded-full border p-1" role="group" id="grp"><button class="tab" aria-selected="true">Hari</button><button class="tab" aria-selected="false">Minggu</button><button class="tab" aria-selected="false">Bulan</button></div>
-    <button class="btn b-out" id="tgl" aria-pressed="false"><re-icon icon="star" size="16"></re-icon>Favorit</button>
-    <div class="relative"><button class="btn b-out" data-dd>Aksi <re-icon icon="chevron-down" size="16"></re-icon></button><div class="menu"><a href="#buttons"><re-icon icon="pen" size="16"></re-icon>Ubah</a><a href="#buttons"><re-icon icon="copy" size="16"></re-icon>Duplikat</a><a href="#buttons" class="text-destructive"><re-icon icon="trash" size="16"></re-icon>Hapus</a></div></div>
-    <button class="btn b-pri size-12 p-0 shadow-lg" aria-label="Tambah transaksi" data-toast="Form transaksi baru dibuka"><re-icon icon="plus" size="22"></re-icon></button>
-    <button class="btn b-out" data-copy="--primary: oklch(0.6723 0.1606 244.9955);"><re-icon icon="copy" size="16"></re-icon>Salin token</button>
-  </div>
-</section>
+<section id="layout" data-t="Breakpoints and Grid" data-i="sidebar" data-g="Foundations"><h2>Breakpoints, Container &amp; Grid</h2><div id="bp" class="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4"></div><h3 class="sh">12-column grid, container max-w-5xl</h3><div id="gr" class="grid grid-cols-6 gap-2 sm:grid-cols-12"></div></section>
 
-<section id="forms" data-t="Formulir" data-i="document" data-g="Komponen" class="mb-14 scroll-mt-20">
-  <h2 class="text-2xl font-semibold">Elemen Formulir</h2>
-  <div class="card mt-5 grid gap-5 sm:grid-cols-2">
-    <div><label class="fl" for="f1">Jumlah</label><input id="f1" class="inp" inputmode="numeric" placeholder="Rp0"><p class="hint">Harus lebih dari 0 (BR-07).</p></div>
-    <div><label class="fl" for="f2">Kategori</label><select id="f2" class="inp"><option>Makan &amp; Minum</option><option>Transportasi</option><option>Tagihan</option></select></div>
-    <div><label class="fl" for="f3">Kata sandi</label><div class="relative"><input id="f3" type="password" class="inp pr-11" value="HartakuDemo"><button type="button" id="pw" class="absolute right-2 top-1.5 grid size-7 place-items-center rounded-full text-muted-foreground hover:bg-accent" aria-label="Tampilkan kata sandi"><re-icon icon="eye" size="16"></re-icon></button></div></div>
-    <div><label class="fl" for="f4">Cari transaksi</label><div class="relative"><re-icon icon="search" size="16" class="pointer-events-none absolute left-4 top-3 text-muted-foreground/70"></re-icon><input id="f4" type="search" class="inp pl-10" placeholder="Catatan atau kategori"></div></div>
-    <div><label class="fl" for="f5">Tanggal</label><input id="f5" type="date" class="inp" value="2026-12-17"></div>
-    <div><label class="fl" for="f6">Email</label><input id="f6" class="inp border-destructive bg-destructive/5" value="demo@hartaku" aria-invalid="true"><p class="mt-1.5 flex items-center gap-1 text-xs text-destructive"><re-icon icon="alert-circle" size="14"></re-icon>Format email tidak valid.</p></div>
-    <div class="sm:col-span-2"><label class="fl" for="f7">Catatan</label><textarea id="f7" rows="2" class="inp h-auto rounded-lg py-3" placeholder="Opsional, maks. 255 karakter"></textarea></div>
-    <div class="space-y-2.5 text-sm"><label class="flex items-center gap-2.5"><input type="checkbox" class="size-4 accent-primary" checked>Ingatkan saya</label><label class="flex items-center gap-2.5"><input type="radio" name="r" class="size-4 accent-primary" checked>Pemasukan</label><label class="flex items-center gap-2.5"><input type="radio" name="r" class="size-4 accent-primary">Pengeluaran</label></div>
-    <div class="space-y-4 text-sm"><div class="flex items-center justify-between"><span id="swl">Mode hemat: aktif</span><button role="switch" aria-checked="true" id="sw1" class="h-6 w-11 rounded-full bg-primary p-0.5 transition aria-checked:bg-primary aria-[checked=false]:bg-input"><span class="block size-5 rounded-full bg-white shadow transition aria-checked:translate-x-5"></span></button></div><label class="block">Batas anggaran: <b id="rv">Rp600.000</b><input id="rg" type="range" min="100000" max="2000000" step="50000" value="600000" class="mt-2 w-full accent-primary"></label></div>
-    <label class="sm:col-span-2 flex cursor-pointer items-center gap-3 rounded-lg border border-dashed p-4 text-sm hover:bg-accent"><re-icon icon="upload" size="20"></re-icon><span id="fn">Unggah bukti transaksi (PNG, JPG)</span><input type="file" class="sr-only" id="fu"></label>
-  </div>
-</section>
+<section id="icons" data-t="Iconography" data-i="star" data-g="Foundations"><h2>Iconography</h2><p class="lead">ReIcon Vanilla only: <code class="font-mono">&lt;re-icon icon="name" size="20"&gt;</code>. Sizes 16 inline, 18–20 in buttons, 24 in headings. Click to copy.</p><div id="ic" class="mt-5 grid grid-cols-3 gap-2 sm:grid-cols-6"></div></section>
 
-<section id="data" data-t="Tampilan Data" data-i="chart-pie" data-g="Komponen" class="mb-14 scroll-mt-20">
-  <h2 class="text-2xl font-semibold">Tampilan Data</h2>
-  <h3 class="lbl">Kartu statistik — Desember 2026</h3>
-  <div id="stats" class="grid gap-3 sm:grid-cols-2"></div>
-  <h3 class="lbl">Anggaran &amp; progres (FR-16)</h3>
-  <div id="bud" class="card space-y-4"></div>
-  <h3 class="lbl">Grafik (warna --chart-1…5)</h3>
-  <div class="grid gap-3 sm:grid-cols-2">
-    <div class="card"><b class="text-sm">Arus kas Sep–Des</b><div id="bars" class="mt-4 flex h-40 items-end justify-around gap-3"></div><div class="mt-3 flex gap-4 text-xs text-muted-foreground/80"><span class="flex items-center gap-1.5"><i class="size-2.5 rounded-full bg-[var(--chart-2)]"></i>Pemasukan</span><span class="flex items-center gap-1.5"><i class="size-2.5 rounded-full bg-[var(--chart-5)]"></i>Pengeluaran</span></div></div>
-    <div class="card flex items-center gap-5"><div class="relative size-32 shrink-0 rounded-full" style="background:conic-gradient(var(--chart-1) 0 25.6%,var(--chart-2) 0 49.6%,var(--chart-3) 0 65%,var(--chart-4) 0 78.6%,var(--chart-5) 0 89.7%,var(--muted) 0)"><div class="absolute inset-4 grid place-items-center rounded-full bg-card text-center text-xs"><span><b class="block text-base">Rp2,9jt</b>keluar</span></div></div><ul class="space-y-1.5 text-xs"><li><i class="mr-2 inline-block size-2.5 rounded-full bg-[var(--chart-1)]"></i>Belanja Rumah</li><li><i class="mr-2 inline-block size-2.5 rounded-full bg-[var(--chart-2)]"></i>Tagihan</li><li><i class="mr-2 inline-block size-2.5 rounded-full bg-[var(--chart-3)]"></i>Kesehatan</li><li><i class="mr-2 inline-block size-2.5 rounded-full bg-[var(--chart-4)]"></i>Pendidikan</li><li><i class="mr-2 inline-block size-2.5 rounded-full bg-[var(--chart-5)]"></i>Makan &amp; Minum</li></ul></div>
-  </div>
-  <h3 class="lbl">Tabel transaksi</h3>
-  <div class="overflow-x-auto rounded-lg border bg-card"><table class="w-full min-w-[34rem] text-sm"><thead class="bg-muted/70 text-left text-xs text-muted-foreground/80"><tr><th class="px-4 py-3 font-medium">Tanggal</th><th class="px-4 py-3 font-medium">Catatan</th><th class="px-4 py-3 font-medium">Tipe</th><th class="px-4 py-3 text-right font-medium">Jumlah</th></tr></thead><tbody id="tb" class="divide-y"></tbody></table></div>
-  <h3 class="lbl">Avatar, skeleton, accordion, empty state</h3>
-  <div class="grid gap-3 sm:grid-cols-2">
-    <div class="card space-y-4"><div class="flex items-center gap-3"><span class="grid size-10 place-items-center rounded-full bg-gradient-to-br from-primary to-sky-300 text-sm font-semibold text-primary-foreground">PD</span><div><b class="block text-sm">Pengguna Demo</b><span class="text-xs text-muted-foreground/80">demo@hartaku.id</span></div></div><div class="space-y-2 animate-pulse"><div class="h-3 w-3/4 rounded-full bg-muted"></div><div class="h-3 w-1/2 rounded-full bg-muted"></div></div>
-      <details class="rounded-md border px-3 py-2 text-sm"><summary class="cursor-pointer font-medium">Apa itu arus kas bersih?</summary><p class="mt-2 text-muted-foreground/80">Total pemasukan dikurangi total pengeluaran (BR-08).</p></details></div>
-    <div class="grid place-items-center rounded-lg border border-dashed bg-gradient-to-b from-accent to-card p-6 text-center"><span class="grid size-12 place-items-center rounded-full bg-background text-primary shadow-sm"><re-icon icon="empty-wallet" size="22"></re-icon></span><b class="mt-3">Belum ada transaksi</b><p class="mt-1 text-sm text-muted-foreground/80">Catat pemasukan pertama Anda.</p><button class="btn b-pri mt-4" data-toast="Form transaksi dibuka"><re-icon icon="plus" size="16"></re-icon>Tambah transaksi</button></div>
-  </div>
-</section>
+<section id="motion" data-t="Motion" data-i="bolt" data-g="Foundations"><h2>Motion &amp; Transitions</h2><p class="lead">Motion answers an action. Hover the tiles; reduced-motion preferences are respected.</p><div id="mo" class="mt-5 grid grid-cols-3 gap-3"></div></section>
 
-<section id="nav-c" data-t="Navigasi" data-i="sidebar" data-g="Komponen" class="mb-14 scroll-mt-20">
-  <h2 class="text-2xl font-semibold">Navigasi</h2>
-  <h3 class="lbl">Tab (fungsional)</h3>
-  <div class="card" id="tabs"><div class="inline-flex rounded-full bg-muted p-1" role="tablist"><button class="tab" role="tab" aria-selected="true" data-n="0">Ringkasan</button><button class="tab" role="tab" aria-selected="false" data-n="1">Anggaran</button><button class="tab" role="tab" aria-selected="false" data-n="2">Target</button></div>
-    <div class="mt-4 text-sm" data-p="0">Pemasukan bulan ini Rp9.600.000, sisa 69,5%.</div><div class="mt-4 hidden text-sm" data-p="1">2 dari 7 kategori melebihi anggaran.</div><div class="mt-4 hidden text-sm" data-p="2">Dana Darurat terkumpul Rp2.250.000 dari Rp15.000.000.</div></div>
-  <h3 class="lbl">Breadcrumb, stepper, paginasi</h3>
-  <div class="demo flex-col items-start gap-5">
-    <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-sm text-muted-foreground/80"><a href="#nav-c" class="hover:text-foreground">Beranda</a><re-icon icon="chevron-right" size="14"></re-icon><a href="#nav-c" class="hover:text-foreground">Transaksi</a><re-icon icon="chevron-right" size="14"></re-icon><span class="font-medium text-foreground">Ubah</span></nav>
-    <ol class="flex w-full items-center gap-2 text-xs"><li class="flex items-center gap-2"><span class="grid size-7 place-items-center rounded-full bg-primary text-primary-foreground"><re-icon icon="check" size="14"></re-icon></span>Akun</li><li class="h-px flex-1 bg-primary"></li><li class="flex items-center gap-2"><span class="grid size-7 place-items-center rounded-full bg-accent font-semibold text-accent-foreground ring-2 ring-primary">2</span>Kategori</li><li class="h-px flex-1 bg-border"></li><li class="flex items-center gap-2 text-muted-foreground/80"><span class="grid size-7 place-items-center rounded-full bg-muted">3</span>Selesai</li></ol>
-    <div id="pg" class="flex gap-1.5"></div>
-  </div>
-</section>
+<section id="buttons" data-t="Buttons and Actions" data-i="bolt" data-g="Components"><h2>Buttons &amp; Actions</h2>
+<h3 class="sh">Variants</h3><div class="pv"><button class="btn b-pri">Primary</button><button class="btn b-sec">Secondary</button><button class="btn b-out">Outline</button><button class="btn b-gho">Ghost</button><button class="btn b-des">Destructive</button></div>
+<h3 class="sh">States (primary)</h3><div class="pv"><button class="btn b-pri">Default</button><button class="btn b-pri f-h">Hover</button><button class="btn b-pri f-a">Active</button><button class="btn b-pri f-f">Focus</button><button class="btn b-pri" aria-busy="true"><re-icon icon="loader" size="16" spin></re-icon>Loading</button><button class="btn b-pri" disabled>Disabled</button></div>
+<h3 class="sh">Icon, group, toggle, dropdown, FAB, copy</h3><div class="pv">
+<button class="btn b-out ico" aria-label="Edit"><re-icon icon="pen" size="18"></re-icon></button><button class="btn b-out ico" aria-label="Delete"><re-icon icon="trash" size="18"></re-icon></button>
+<div class="inline-flex rounded-lg bg-muted p-1" role="group"><button class="tab" aria-selected="true">Day</button><button class="tab" aria-selected="false">Week</button><button class="tab" aria-selected="false">Month</button></div>
+<button class="btn b-out" aria-pressed="false" id="tgl"><re-icon icon="star" size="16"></re-icon>Favorite</button>
+<div class="relative"><button class="btn b-out" data-dd>Actions<re-icon icon="chevron-down" size="16"></re-icon></button><div class="menu left-0 top-11" data-dm><a href="#buttons"><re-icon icon="pen" size="16"></re-icon>Edit</a><a href="#buttons"><re-icon icon="copy" size="16"></re-icon>Duplicate</a><a href="#buttons" class="text-destructive"><re-icon icon="trash" size="16"></re-icon>Delete</a></div></div>
+<button class="btn b-pri size-11 rounded-full p-0 shadow-lg" aria-label="Add transaction" data-toast="New transaction started"><re-icon icon="plus" size="20"></re-icon></button>
+<button class="btn b-out" data-copy="--primary: #0ea5e9;"><re-icon icon="copy" size="16"></re-icon>Copy token</button></div></section>
 
-<section id="feedback" data-t="Umpan Balik & Overlay" data-i="bell" data-g="Komponen" class="mb-14 scroll-mt-20">
-  <h2 class="text-2xl font-semibold">Umpan Balik &amp; Overlay</h2>
-  <div class="mt-5 space-y-2.5">
-    <div class="alert border-sky-200 bg-sky-50 text-sky-900 dark:border-sky-500/30 dark:bg-sky-500/10 dark:text-sky-200"><re-icon icon="info-circle" size="18"></re-icon>Anggaran Desember dapat diubah kapan saja.</div>
-    <div class="alert border-emerald-200 bg-emerald-50 text-emerald-900 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-200"><re-icon icon="check-circle" size="18"></re-icon>Transaksi berhasil disimpan.</div>
-    <div class="alert border-amber-200 bg-amber-50 text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200"><re-icon icon="danger" size="18"></re-icon>Kategori Kesehatan melebihi anggaran.</div>
-    <div class="alert border-rose-200 bg-rose-50 text-rose-900 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-200"><re-icon icon="close-circle" size="18"></re-icon>Kategori yang dipakai transaksi tidak dapat dihapus.</div>
-  </div>
-  <div class="demo mt-4">
-    <button class="btn b-out" data-toast="Transaksi berhasil disimpan"><re-icon icon="check-circle" size="16"></re-icon>Toast</button>
-    <button class="btn b-out" data-open="d1">Dialog</button><button class="btn b-des" data-open="d2"><re-icon icon="trash" size="16"></re-icon>Konfirmasi hapus</button>
-    <span class="group relative inline-flex"><button class="btn b-out ico" aria-describedby="tp"><re-icon icon="info-circle" size="18"></re-icon></button><span id="tp" role="tooltip" class="pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-foreground px-2.5 py-1 text-xs text-background opacity-0 transition group-hover:opacity-100 group-focus-within:opacity-100">Rasio = sisa ÷ pemasukan</span></span>
-    <re-icon icon="loader" size="22" spin class="text-primary"></re-icon><span class="flex items-center gap-2 text-sm"><i class="size-2.5 rounded-full bg-emerald-500 ring-4 ring-emerald-500/20"></i>Tersinkron</span>
-  </div>
-</section>
+<section id="forms" data-t="Form Elements" data-i="document" data-g="Components"><h2>Form Elements</h2>
+<div class="card mt-5 grid gap-5 sm:grid-cols-2">
+<div><label class="fl" for="f1">Amount</label><input id="f1" class="inp" inputmode="numeric" placeholder="Rp 0"><p class="hint">Must be greater than 0.</p></div>
+<div><label class="fl" for="f2">Category</label><select id="f2" class="inp"><option>Food &amp; Drink</option><option>Transport</option><option>Bills</option></select></div>
+<div><label class="fl" for="f3">Password</label><div class="relative"><input id="f3" type="password" class="inp pr-10" value="HartakuDemo"><button type="button" id="pw" class="absolute right-1.5 top-1.5 grid size-6 place-items-center rounded-md text-muted-foreground hover:bg-accent" aria-label="Show password"><re-icon icon="eye" size="16"></re-icon></button></div></div>
+<div><label class="fl" for="f4">Search</label><div class="relative"><re-icon icon="search" size="16" class="pointer-events-none absolute left-3 top-2.5 text-muted-foreground"></re-icon><input id="f4" type="search" class="inp pl-9" placeholder="Notes or category"></div></div>
+<div class="relative"><label class="fl" for="cb">Combobox</label><input id="cb" class="inp" placeholder="Pick a category" autocomplete="off"><ul id="cbl" class="menu left-0 top-[4.1rem] w-full"></ul></div>
+<div class="grid grid-cols-2 gap-3"><div><label class="fl" for="f5">Date</label><input id="f5" type="date" class="inp" value="2026-12-19"></div><div><label class="fl" for="f6">Time</label><input id="f6" type="time" class="inp" value="09:30"></div></div>
+<div class="sm:col-span-2"><label class="fl" for="f7">Note</label><textarea id="f7" rows="2" class="inp h-auto py-2" placeholder="Optional, up to 255 characters"></textarea></div>
+<div class="space-y-2.5 text-sm"><label class="flex items-center gap-2.5"><input type="checkbox" class="size-4 accent-primary" checked>Remind me monthly</label><label class="flex items-center gap-2.5"><input type="radio" name="r" class="size-4 accent-primary" checked>Income</label><label class="flex items-center gap-2.5"><input type="radio" name="r" class="size-4 accent-primary">Expense</label></div>
+<div class="space-y-4 text-sm"><div class="flex items-center justify-between"><span>Budget alerts</span><button role="switch" aria-checked="true" class="sw" aria-label="Budget alerts"><i></i></button></div><label class="block">Monthly limit: <b id="rv" class="font-mono">Rp 600,000</b><input id="rg" type="range" min="100000" max="2000000" step="50000" value="600000" class="mt-2 w-full accent-primary"></label></div>
+<label class="flex cursor-pointer items-center gap-3 rounded-xl p-4 text-sm hover:bg-accent sm:col-span-2" style="border:var(--bw) dashed var(--input)"><re-icon icon="upload" size="20"></re-icon><span id="fn">Upload a receipt (PNG or JPG)</span><input type="file" class="sr-only" id="fu"></label>
+<div><span class="fl">Verification code</span><div id="otp" class="flex gap-2"></div></div>
+<div><label class="fl" for="f8">Email</label><input id="f8" class="inp" value="demo@hartaku" aria-invalid="true" aria-describedby="e8"><p id="e8" class="mt-1.5 flex items-center gap-1 text-xs text-destructive"><re-icon icon="alert-circle" size="14"></re-icon>Enter a valid email address.</p></div>
+</div></section>
 
-<!-- PATTERNS -->
-<section id="patterns" data-t="Pola & Template" data-i="layers" data-g="Pola" class="mb-14 scroll-mt-20">
-  <h2 class="text-2xl font-semibold">Pola &amp; Template</h2>
-  <h3 class="lbl">Page header + filter</h3>
-  <div class="card flex flex-wrap items-center justify-between gap-3"><div><h3 class="text-xl font-semibold">Transaksi</h3><p class="text-sm text-muted-foreground/80">Kelola pemasukan dan pengeluaran Anda</p></div><div class="flex gap-2"><button class="btn b-out"><re-icon icon="filter" size="16"></re-icon>Filter</button><button class="btn b-pri"><re-icon icon="plus" size="16"></re-icon>Tambah</button></div></div>
-  <h3 class="lbl">Template halaman</h3>
-  <div class="grid grid-cols-2 gap-3 sm:grid-cols-4" id="tpl"></div>
-</section>
+<section id="data" data-t="Data Display" data-i="chart-pie" data-g="Components"><h2>Data Display</h2>
+<h3 class="sh">Stat cards</h3><div id="stats" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4"></div>
+<div class="mt-3 grid gap-3 sm:grid-cols-2">
+<div class="card"><div class="flex items-start justify-between"><div><h4 class="font-semibold">Emergency fund</h4><p class="text-sm text-muted-foreground">Target: June 2027</p></div><span class="bdg bd-p">Goal</span></div><p class="mt-4 font-mono text-2xl font-semibold tabular-nums">Rp 2,250,000</p><div class="pg mt-3" role="progressbar" aria-valuenow="15" aria-valuemin="0" aria-valuemax="100"><i class="w-[15%] bg-sky-500"></i></div><p class="hint">15% of Rp 15,000,000</p><div class="mt-4 flex gap-2"><button class="btn b-out">Details</button><button class="btn b-pri">Add savings</button></div></div>
+<div class="card" id="bud"></div></div>
+<h3 class="sh">Badges</h3><div class="pv"><span class="bdg bd-d">Default</span><span class="bdg bd-p">Primary</span><span class="bdg bd-s">Secondary</span><span class="bdg bd-ok">Success</span><span class="bdg bd-wa">Warning</span><span class="bdg bd-er">Destructive</span><span class="bdg bd-in">Info</span></div>
+<h3 class="sh">Data table (sortable, selectable)</h3><div class="overflow-x-auto rounded-xl bg-card ln"><table class="w-full min-w-[34rem] text-sm"><thead class="bg-muted/60 text-left text-xs text-muted-foreground"><tr><th class="w-10 px-4 py-3"><input id="all" type="checkbox" class="size-4 accent-primary" aria-label="Select all"></th><th class="px-4 py-3"><button data-s="0" class="font-medium">Date</button></th><th class="px-4 py-3"><button data-s="1" class="font-medium">Note</button></th><th class="px-4 py-3 font-medium">Type</th><th class="px-4 py-3 text-right"><button data-s="4" class="font-medium">Amount</button></th></tr></thead><tbody id="tb" class="divide-y"></tbody></table></div>
+<div class="mt-3 grid gap-3 sm:grid-cols-2">
+<div><h3 class="sh mt-0">List, avatar, separator</h3><ul class="card divide-y p-0"><li class="flex items-center gap-3 p-3"><span class="grid size-9 place-items-center rounded-full bg-sky-100 text-sm font-semibold text-sky-600 dark:bg-sky-500/15 dark:text-sky-300">JD</span><div class="min-w-0 flex-1"><b class="block text-sm">Jane Doe</b><span class="text-xs text-muted-foreground">jane@hartaku.id</span></div><span class="bdg bd-ok">Active</span></li><li class="flex items-center gap-3 p-3"><span class="grid size-9 place-items-center rounded-full bg-muted text-sm font-semibold">AK</span><div class="min-w-0 flex-1"><b class="block text-sm">Arif K.</b><span class="text-xs text-muted-foreground">arif@hartaku.id</span></div><span class="bdg bd-d">Invited</span></li></ul><div class="my-4 flex items-center gap-3 text-xs text-muted-foreground"><hr class="flex-1">or<hr class="flex-1"></div>
+<div class="flex animate-pulse items-center gap-3"><div class="size-9 rounded-full bg-muted"></div><div class="flex-1 space-y-2"><div class="h-3 w-3/4 rounded-full bg-muted"></div><div class="h-3 w-1/2 rounded-full bg-muted"></div></div></div></div>
+<div><h3 class="sh mt-0">Accordion, tooltip, empty state</h3><div class="card space-y-2 p-3"><details class="rounded-lg p-2 text-sm" open><summary class="cursor-pointer font-medium">What is net cash flow?</summary><p class="mt-2 text-muted-foreground">Total income minus total expenses for the month.</p></details><details class="rounded-lg p-2 text-sm"><summary class="cursor-pointer font-medium">Do savings affect it?</summary><p class="mt-2 text-muted-foreground">No. Goal deposits are tracked separately.</p></details></div>
+<div class="mt-3 grid place-items-center rounded-xl bg-gradient-to-b from-muted/70 to-card p-6 text-center ln"><span class="grid size-11 place-items-center rounded-full bg-background shadow-sm"><re-icon icon="empty-wallet" size="22"></re-icon></span><b class="mt-3">No transactions yet</b><p class="mt-1 text-sm text-muted-foreground">Record your first income to see your overview.</p><div class="mt-4 flex items-center gap-2"><button class="btn b-pri" data-toast="Transaction form opened"><re-icon icon="plus" size="16"></re-icon>Add transaction</button><span class="group relative inline-flex"><button class="btn b-out ico" aria-label="Help"><re-icon icon="info-circle" size="18"></re-icon></button><span role="tooltip" class="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-lg bg-foreground px-2.5 py-1 text-xs text-background opacity-0 transition group-focus-within:opacity-100 group-hover:opacity-100">Ratio = remaining ÷ income</span></span></div></div></div></div>
+<h3 class="sh">Charts (chart tokens)</h3><div class="grid gap-3 sm:grid-cols-2"><div class="card"><b class="text-sm">Cash flow, Sep–Dec</b><div id="bars" class="mt-4 flex h-40 items-end justify-around gap-3"></div><div class="mt-3 flex gap-4 text-xs text-muted-foreground"><span class="flex items-center gap-1.5"><i class="size-2.5 rounded-full" style="background:var(--chart-1)"></i>Income</span><span class="flex items-center gap-1.5"><i class="size-2.5 rounded-full" style="background:var(--chart-4)"></i>Expense</span></div></div>
+<div class="card flex items-center gap-5"><div class="relative size-32 shrink-0 rounded-full" style="background:conic-gradient(var(--chart-1) 0 30%,var(--chart-2) 0 55%,var(--chart-3) 0 75%,var(--chart-4) 0 90%,var(--chart-5) 0)"><div class="absolute inset-5 grid place-items-center rounded-full bg-card text-center text-xs"><span><b class="block font-mono text-sm">Rp 2.9M</b>spent</span></div></div><ul id="lg" class="space-y-1.5 text-xs"></ul></div></div></section>
 
-<section id="guide" data-t="Panduan" data-i="shield-check" data-g="Pedoman" class="mb-14 scroll-mt-20">
-  <h2 class="text-2xl font-semibold">Panduan</h2>
-  <div class="mt-5 grid gap-3 sm:grid-cols-2">
-    <div class="card"><b>Prinsip</b><ul class="mt-2 list-disc space-y-1 pl-5 text-sm text-foreground/75"><li>Angka adalah tokoh utama — besar, jelas, rata kanan.</li><li>Warna membawa arti: hijau masuk, merah keluar.</li><li>Primer hanya untuk aksi utama dan penanda aktif.</li></ul></div>
-    <div class="card"><b>Aksesibilitas</b><ul class="mt-2 list-disc space-y-1 pl-5 text-sm text-foreground/75"><li>Semua kontrol dapat dioperasikan dengan keyboard; fokus selalu terlihat.</li><li>Ikon tombol wajib punya <code class="font-mono">aria-label</code>.</li><li>Status tidak hanya dibedakan lewat warna — sertakan teks atau ikon.</li></ul></div>
-    <div class="card"><b>Penamaan &amp; kode</b><ul class="mt-2 list-disc space-y-1 pl-5 text-sm text-foreground/75"><li>File, variabel, dan fungsi berbahasa Inggris; teks antarmuka berbahasa Indonesia.</li><li>Gunakan token (<code class="font-mono">bg-primary</code>), bukan warna mentah, kecuali palet semantik badge/alert.</li></ul></div>
-    <div class="card"><b>Riwayat versi</b><table class="mt-2 w-full text-sm"><tr><td class="py-1 font-mono">1.0.0</td><td>17 Des 2026</td><td class="text-right text-foreground/75">Rilis awal</td></tr></table></div>
+<section id="charts" data-t="Charts & Widgets" data-i="chart-pie" data-g="Components">
+  <h2>Charts &amp; Widgets</h2>
+  <p class="lead">Interactive SVG charts. Hover for details, click legends to filter, drag the gauge.</p>
+  <div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+<div class="card cx" id="cxGauge" data-value="72" data-goal="15000000">
+  <span class="text-sm">Left to goal</span>
+  <b class="mt-1 block text-3xl font-semibold tabular-nums" data-left>$9,520</b>
+  <div class="relative mt-4">
+    <div data-plot></div>
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 text-center">
+      <b class="block text-3xl font-semibold tabular-nums" data-pct>72%</b>
+      <span class="text-xs text-muted-foreground" data-recv>Received $24,480</span>
+    </div>
   </div>
-</section>
-
+  <p class="hint">Drag the handle or press the arrow keys.</p>
 </div>
-</main>
+<div class="card cx" id="cxLine">
+  <div class="flex items-start justify-between">
+    <span class="text-sm">Active users</span>
+    <span class="text-right"><span class="bdg bd-ok">+4.2%</span><span class="block text-[10px] text-muted-foreground">vs last week</span></span>
+  </div>
+  <b class="mt-1 block text-3xl font-semibold tabular-nums">2,345</b>
+  <div class="mt-4" data-plot></div>
+</div>
+<!-- Compact preset (no axis, no legend) -->
+<div class="card cx" id="cxRevenue">
+  <div class="flex items-start justify-between">
+    <span class="text-sm">Revenue</span>
+    <span class="text-right"><span class="bdg bd-ok">+19.8%</span><span class="block text-[10px] text-muted-foreground">vs last week</span></span>
+  </div>
+  <b class="mt-1 block text-3xl font-semibold tabular-nums">Rp 19.100.000</b>
+  <div class="mt-4" data-plot></div>
+</div>
+
+<!-- Axis + legend preset -->
+<div class="card cx sm:col-span-2" id="cxVisits">
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <h3 class="text-xl font-semibold">Daily visits</h3>
+    <div class="cx-leg" data-legend></div>
+  </div>
+  <div class="mt-4" data-plot></div>
+</div>
+<div class="card cx" id="cxDonut">
+  <div class="flex items-start justify-between">
+    <span class="text-sm">Visits</span>
+    <span class="text-right"><span class="bdg bd-ok">+4.2%</span><span class="block text-[10px] text-muted-foreground">vs last week</span></span>
+  </div>
+  <b class="mt-1 block text-3xl font-semibold tabular-nums" data-total>12,563</b>
+  <div class="cx-leg mt-2" data-legend></div>
+  <div class="mt-3" data-plot></div>
+</div>
+<div class="card cx" id="cxSplit">
+  <div class="flex items-start justify-between gap-2">
+    <span class="text-sm">Visits</span>
+    <div class="inline-flex rounded-lg bg-muted p-1" role="group" aria-label="Period">
+      <button class="tab" aria-selected="true" data-k="week">This week</button>
+      <button class="tab" aria-selected="false" data-k="prev">Last week</button>
+    </div>
+  </div>
+  <b class="mt-1 block text-3xl font-semibold tabular-nums" data-total>2,345</b>
+  <div class="mt-5 grid grid-cols-[1fr_auto_1fr] items-end gap-3">
+    <button type="button" class="text-left" data-s="0"><span class="text-sm">Mobile</span><b class="block text-3xl font-semibold tabular-nums" data-p>28%</b><span class="text-xs text-muted-foreground" data-n>657</span></button>
+    <span class="grid size-8 place-items-center rounded-full bg-card text-[10px] ln">VS</span>
+    <button type="button" class="text-right" data-s="1"><span class="text-sm">Desktop</span><b class="block text-3xl font-semibold tabular-nums" data-p>72%</b><span class="text-xs text-muted-foreground" data-n>1,688</span></button>
+  </div>
+  <div class="cx-split mt-4"><i data-b="0"></i><i data-b="1"></i></div>
+</div>
+<div class="card cx" id="cxRange">
+  <div class="flex items-start justify-between">
+    <span class="text-sm">Today productivity</span>
+    <span class="text-right"><span class="bdg bd-d">0%</span><span class="block text-[10px] text-muted-foreground">vs last week</span></span>
+  </div>
+  <b class="mt-1 block text-3xl font-semibold tabular-nums" data-total>5 hr 24 m</b>
+  <div class="cx-days mt-4"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+  <div class="cx-lanes" data-plot></div>
+  <div class="cx-leg mt-3" data-legend></div>
+</div>
+<div class="card cx sm:col-span-2 lg:col-span-3" id="cxHeat">
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <h3 class="text-xl font-semibold">Sales heatmap</h3>
+    <select class="inp w-auto" data-range aria-label="Date range">
+      <option value="a">Dec 20 – Dec 27</option>
+      <option value="b">Dec 12 – Dec 19</option>
+    </select>
+  </div>
+  <div class="mt-4 overflow-x-auto"><div class="cx-heat" data-plot></div></div>
+  <div class="mt-3 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">Low<span class="cx-scale"></span>High
+    <span class="ml-3 flex items-center gap-1.5"><i class="size-2.5 rounded-sm" style="background:var(--cx-4)"></i>Top 10%</span></div>
+</div>
+<div class="card cx sm:col-span-2" id="cxRadar">
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <h3 class="text-xl font-semibold">Avg. salary</h3>
+    <div class="cx-leg" data-legend></div>
+  </div>
+  <div class="mt-2" data-plot></div>
+</div>
+  </div>
+</section>
+
+<section id="nav-c" data-t="Navigation" data-i="menu" data-g="Components"><h2>Navigation</h2>
+<h3 class="sh">Navbar</h3><div class="flex items-center justify-between gap-3 rounded-2xl bg-card p-2 shadow-xs ln"><strong class="flex items-center gap-2 px-2"><span class="b-pri grid size-8 place-items-center rounded-lg"><re-icon icon="wallet" size="16"></re-icon></span>HartaKu</strong><div class="hidden rounded-xl bg-muted p-1 sm:flex" role="group"><button class="tab" aria-selected="true">Dashboard</button><button class="tab" aria-selected="false">Budgets</button><button class="tab" aria-selected="false">Goals</button><button class="tab" aria-selected="false">Analytics</button></div><div class="flex items-center gap-1"><button class="btn b-gho ico" aria-label="Notifications"><re-icon icon="bell" size="18"></re-icon></button><span class="grid size-9 place-items-center rounded-full bg-sky-100 text-sm font-semibold text-sky-600 dark:bg-sky-500/15 dark:text-sky-300">JD</span></div></div>
+<div class="mt-3 grid gap-3 sm:grid-cols-2"><div><h3 class="sh mt-4">Sidebar</h3><div class="card p-3"><ul id="sbm" class="space-y-0.5 text-sm"></ul></div></div>
+<div><h3 class="sh mt-4">Tabs</h3><div class="card" data-tabs><div class="inline-flex rounded-lg bg-muted p-1" role="tablist"><button class="tab" role="tab" aria-selected="true" data-n="0">Overview</button><button class="tab" role="tab" aria-selected="false" data-n="1">Budgets</button><button class="tab" role="tab" aria-selected="false" data-n="2">Goals</button></div><p class="mt-4 text-sm" data-p="0">Income is Rp 9,600,000 and 69.5% remains.</p><p class="mt-4 hidden text-sm" data-p="1">2 of 7 categories are over budget.</p><p class="mt-4 hidden text-sm" data-p="2">Emergency fund is at 15% of target.</p></div>
+<h3 class="sh">Breadcrumb and pagination</h3><div class="card space-y-4"><nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-sm text-muted-foreground"><a href="#nav-c" class="hover:text-foreground">Home</a><re-icon icon="chevron-right" size="14"></re-icon><a href="#nav-c" class="hover:text-foreground">Transactions</a><re-icon icon="chevron-right" size="14"></re-icon><span class="font-medium text-foreground">Edit</span></nav><div id="pg" class="flex gap-1.5"></div></div></div></div>
+<div class="mt-3 grid gap-3 sm:grid-cols-2"><div><h3 class="sh">Navigation menu and command menu</h3><div class="pv"><div class="group relative"><button class="btn b-gho">Reports<re-icon icon="chevron-down" size="16"></re-icon></button><div class="menu left-0 top-10 hidden group-focus-within:block group-hover:block"><a href="#nav-c">Monthly summary</a><a href="#nav-c">Spending analysis</a><a href="#nav-c">Export data</a></div></div><button class="btn b-out" data-open="cmd"><re-icon icon="search" size="16"></re-icon>Command menu<kbd class="rounded-md bg-muted px-1.5 font-mono text-xs">Ctrl K</kbd></button></div></div>
+<div><h3 class="sh">Stepper</h3><ol class="card flex items-center gap-2 text-xs"><li class="flex items-center gap-2"><span class="b-pri grid size-7 place-items-center rounded-full"><re-icon icon="check" size="14"></re-icon></span>Account</li><li class="h-px flex-1 bg-primary"></li><li class="flex items-center gap-2"><span class="grid size-7 place-items-center rounded-full bg-sky-100 font-semibold text-sky-600 dark:bg-sky-500/15 dark:text-sky-300" style="box-shadow:0 0 0 var(--bw) var(--primary)">2</span>Categories</li><li class="h-px flex-1 bg-border"></li><li class="flex items-center gap-2 text-muted-foreground"><span class="grid size-7 place-items-center rounded-full bg-muted">3</span>Done</li></ol></div></div>
+<h3 class="sh">Bottom navigation (mobile)</h3><div class="mx-auto flex max-w-xs justify-around rounded-2xl bg-card p-2 shadow-sm ln" id="bn"></div></section>
+
+<section id="feedback" data-t="Feedback" data-i="bell" data-g="Components"><h2>Feedback</h2><div id="al" class="mt-5 space-y-2.5"></div>
+<h3 class="sh">Toast, spinner, progress, status</h3><div class="pv"><button class="btn b-out" data-toast="Transaction saved" data-k="ok">Success toast</button><button class="btn b-out" data-toast="Budget limit reached" data-k="wa">Warning toast</button><button class="btn b-out" data-toast="Could not save changes" data-k="er">Error toast</button><re-icon icon="loader" size="22" spin class="text-sky-500"></re-icon>
+<div class="grid size-12 place-items-center rounded-full text-xs font-semibold" style="background:conic-gradient(var(--chart-2) 0 68%,var(--muted) 0)"><span class="grid size-9 place-items-center rounded-full bg-card">68%</span></div><span class="flex items-center gap-2 text-sm"><i class="size-2.5 rounded-full bg-emerald-500 ring-4 ring-emerald-500/20"></i>Synced</span><span class="flex items-center gap-2 text-sm"><i class="size-2.5 rounded-full bg-amber-500 ring-4 ring-amber-500/20"></i>Syncing</span><span class="flex items-center gap-2 text-sm"><i class="size-2.5 rounded-full bg-rose-500 ring-4 ring-rose-500/20"></i>Offline</span></div>
+<div class="mt-3 grid gap-3 sm:grid-cols-2"><div><h3 class="sh mt-4">Notification</h3><ul class="card divide-y p-0" id="nt"></ul></div><div><h3 class="sh mt-4">Inline messages</h3><div class="card space-y-3 text-sm"><p class="flex items-center gap-2 text-rose-500"><re-icon icon="close-circle" size="16"></re-icon>This category is in use and cannot be deleted.</p><p class="flex items-center gap-2 text-emerald-500"><re-icon icon="check-circle" size="16"></re-icon>Password updated successfully.</p></div></div></div></section>
+
+<section id="overlays" data-t="Overlays" data-i="layers" data-g="Components"><h2>Overlays</h2><div class="pv mt-5">
+<button class="btn b-out" data-open="d1">Dialog</button><button class="btn b-out" data-open="d2">Modal form</button><button class="btn b-des" data-open="d3"><re-icon icon="trash" size="16"></re-icon>Alert dialog</button><button class="btn b-out" data-open="dr">Drawer</button><button class="btn b-out" data-open="shs">Sheet</button>
+<div class="relative"><button class="btn b-out" data-dd>Popover</button><div class="menu left-0 top-11 w-64 p-4 text-sm" data-dm><b>Budget tip</b><p class="mt-1 text-muted-foreground">Set limits per category to see overspending early.</p></div></div>
+<div class="group relative"><button class="btn b-gho underline decoration-dotted">@jane</button><div class="absolute left-0 top-10 z-30 hidden w-60 rounded-xl bg-popover p-4 text-sm shadow-lg ln group-focus-within:block group-hover:block"><b>Jane Doe</b><p class="mt-1 text-muted-foreground">Joined Sep 2026 · 60 transactions</p></div></div>
+<div id="ctx" class="grid h-16 w-48 place-items-center rounded-xl text-xs text-muted-foreground" style="border:var(--bw) dashed var(--input)">Right-click here</div></div>
+<div id="cm" class="menu fixed" data-dm><a href="#overlays"><re-icon icon="pen" size="16"></re-icon>Edit</a><a href="#overlays"><re-icon icon="copy" size="16"></re-icon>Duplicate</a><a href="#overlays" class="text-destructive"><re-icon icon="trash" size="16"></re-icon>Delete</a></div></section>
+
+<section id="patterns" data-t="Patterns" data-i="layers" data-g="Patterns"><h2>Patterns</h2><p class="lead">Recurring compositions built from the components above.</p><div id="pt" class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3"></div></section>
+<section id="templates" data-t="Page Templates" data-i="sidebar" data-g="Templates"><h2>Page Templates</h2><p class="lead">Wireframes of the eight base layouts.</p><div id="tp" class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4"></div></section>
+<section id="guide" data-t="Guidelines" data-i="shield-check" data-g="Guidelines"><h2>Guidelines</h2><div id="gd" class="mt-5 grid gap-3 sm:grid-cols-2"></div>
+<h3 class="sh">Version history</h3><div class="overflow-x-auto rounded-xl bg-card ln"><table class="w-full min-w-[28rem] text-sm"><tr class="border-b"><td class="p-3 font-mono">1.1.0</td><td>Dec 19, 2026</td><td>English copy, new tokens, 1.4px border and ring</td></tr><tr><td class="p-3 font-mono">1.0.0</td><td>Dec 17, 2026</td><td>Initial release</td></tr></table></div></section>
+</div></main>
 
 <div id="toasts" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2" aria-live="polite"></div>
-<dialog id="d1"><h3 class="text-lg font-semibold">Ubah anggaran</h3><p class="mt-1 text-sm text-muted-foreground/80">Atur batas bulanan untuk kategori Makan &amp; Minum.</p><input class="inp mt-4" value="600000" aria-label="Batas"><form method="dialog" class="mt-5 flex justify-end gap-2"><button class="btn b-gho">Batal</button><button class="btn b-pri" data-toast="Anggaran diperbarui">Simpan</button></form></dialog>
-<dialog id="d2"><span class="grid size-11 place-items-center rounded-full bg-rose-100 text-rose-500 dark:bg-rose-500/15 dark:text-rose-300"><re-icon icon="trash" size="20"></re-icon></span><h3 class="mt-4 text-lg font-semibold">Hapus transaksi?</h3><p class="mt-1 text-sm text-muted-foreground/80">Tindakan ini tidak dapat dibatalkan.</p><form method="dialog" class="mt-5 flex justify-end gap-2"><button class="btn b-out">Batal</button><button class="btn b-des" data-toast="Transaksi dihapus">Hapus</button></form></dialog>
+<dialog id="d1"><h3 class="text-lg font-semibold">Change budget</h3><p class="mt-1 text-sm text-muted-foreground">Set the monthly limit for Food &amp; Drink.</p><input class="inp mt-4" value="600000" aria-label="Limit"><form method="dialog" class="mt-5 flex justify-end gap-2"><button class="btn b-gho">Cancel</button><button class="btn b-pri" data-toast="Budget updated">Save changes</button></form></dialog>
+<dialog id="d2"><h3 class="text-lg font-semibold">New category</h3><label class="fl mt-4" for="m1">Name</label><input id="m1" class="inp" placeholder="e.g. Subscriptions"><label class="fl mt-3" for="m2">Type</label><select id="m2" class="inp"><option>Expense</option><option>Income</option></select><form method="dialog" class="mt-5 flex justify-end gap-2"><button class="btn b-gho">Cancel</button><button class="btn b-pri" data-toast="Category created">Create category</button></form></dialog>
+<dialog id="d3"><span class="grid size-11 place-items-center rounded-full bg-rose-100 text-rose-500 dark:bg-rose-500/15 dark:text-rose-300"><re-icon icon="trash" size="20"></re-icon></span><h3 class="mt-4 text-lg font-semibold">Delete transaction?</h3><p class="mt-1 text-sm text-muted-foreground">This action cannot be undone.</p><form method="dialog" class="mt-5 flex justify-end gap-2"><button class="btn b-out">Keep it</button><button class="btn b-des" data-toast="Transaction deleted" data-k="er">Delete</button></form></dialog>
+<dialog id="dr" class="drawer"><h3 class="text-lg font-semibold">Filters</h3><p class="mt-1 text-sm text-muted-foreground">Narrow the list by type and date.</p><div class="mt-4 grid gap-3 sm:grid-cols-2"><select class="inp" aria-label="Type"><option>All types</option><option>Income</option><option>Expense</option></select><input type="date" class="inp" aria-label="From"></div><form method="dialog" class="mt-5 flex justify-end gap-2"><button class="btn b-gho">Reset</button><button class="btn b-pri">Apply filters</button></form></dialog>
+<dialog id="shs" class="sheet"><h3 class="text-lg font-semibold">Transaction details</h3><dl class="mt-4 space-y-3 text-sm"><div class="flex justify-between"><dt class="text-muted-foreground">Category</dt><dd>Education</dd></div><div class="flex justify-between"><dt class="text-muted-foreground">Date</dt><dd>Dec 13, 2026</dd></div><div class="flex justify-between"><dt class="text-muted-foreground">Amount</dt><dd class="font-mono">Rp 400,000</dd></div></dl><form method="dialog" class="mt-6"><button class="btn b-out w-full">Close</button></form></dialog>
+<dialog id="cmd"><div class="relative"><re-icon icon="search" size="16" class="absolute left-3 top-2.5 text-muted-foreground"></re-icon><input id="cq" class="inp pl-9" placeholder="Type a command" aria-label="Command"></div><ul id="cl" class="mt-3 space-y-0.5 text-sm"></ul></dialog>
 
 <script>
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const rp=n=>'Rp'+new Intl.NumberFormat('id-ID').format(n);
-function toast(m){const t=document.createElement('div');t.className='flex items-center gap-2 rounded-full border bg-popover px-4 py-2.5 text-sm shadow-lg';t.innerHTML='<re-icon icon="check-circle" size="16" class="text-emerald-500"></re-icon>'+m;$('#toasts').append(t);setTimeout(()=>t.remove(),2600)}
-function copy(v){(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>toast('Tersalin'),()=>toast('Salin manual: '+v))}
-// Tema
-$('#theme').onclick=()=>{const d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('hk-theme',d?'dark':'light')}catch(e){}drawSw()};
-// Navigasi
-const secs=$$('section[id]');let g='';
-$('#nav').innerHTML=secs.map(s=>{let h='';if(s.dataset.g!==g){g=s.dataset.g;h=`<p class="mb-1 mt-4 px-3.5 text-xs font-medium uppercase tracking-wider text-muted-foreground/80">${g}</p>`}return h+`<a href="#${s.id}"><re-icon icon="${s.dataset.i}" size="16"></re-icon>${s.dataset.t}</a>`}).join('');
+const ic=(n,s=16,x='')=>`<re-icon icon="${n}" size="${s}" ${x}></re-icon>`,rp=n=>'Rp '+n.toLocaleString('en-US');
+function toast(m,k='ok'){const c={ok:['check-circle','text-emerald-500'],er:['close-circle','text-rose-500'],wa:['danger','text-amber-500'],in:['info-circle','text-sky-500']}[k]||['check-circle','text-emerald-500'];const e=document.createElement('div');e.className='flex items-center gap-2 rounded-xl bg-popover px-4 py-2.5 text-sm shadow-lg ln';e.innerHTML=ic(c[0],16,`class="${c[1]}"`)+m;$('#toasts').append(e);setTimeout(()=>e.remove(),2800)}
+const copy=v=>(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>toast('Copied to clipboard'),()=>toast('Copy manually: '+v,'in'));
+// Navigation
+const secs=$$('main section[id]');let g='';
+$('#nav').innerHTML=secs.map(s=>{let h='';if(s.dataset.g!==g){g=s.dataset.g;h=`<p class="mb-1 mt-4 px-3 text-xs font-medium text-muted-foreground">${g}</p>`}return h+`<a href="#${s.id}">${ic(s.dataset.i)}${s.dataset.t}</a>`}).join('');
 $('#menuBtn').onclick=()=>$('#side').dataset.open=$('#side').dataset.open!=='true';
 $('#nav').onclick=e=>{if(e.target.closest('a'))$('#side').dataset.open='false'};
-secs.forEach(s=>new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('#nav a').forEach(a=>a.setAttribute('aria-current',a.hash==='#'+s.id))}),{rootMargin:'-20% 0px -70% 0px'}).observe(s));
-// Warna
-const groups={Inti:['background','foreground','card','popover','primary','primary-foreground','secondary','muted','muted-foreground','accent','accent-foreground','destructive','border','input','ring'],Grafik:['chart-1','chart-2','chart-3','chart-4','chart-5'],Sidebar:['sidebar','sidebar-primary','sidebar-accent','sidebar-border']};
-function drawSw(){const cs=getComputedStyle(document.documentElement);$('#sw').innerHTML=Object.entries(groups).map(([k,v])=>`<h3 class="lbl">${k}</h3><div class="grid grid-cols-2 gap-2 sm:grid-cols-3">`+v.map(n=>{const val=cs.getPropertyValue('--'+n).trim();return `<button class="flex items-center gap-3 rounded-lg border bg-card p-2.5 text-left transition hover:-translate-y-0.5 hover:shadow-md" data-copy="--${n}: ${val};"><span class="size-10 shrink-0 rounded-md border" style="background:var(--${n})"></span><span class="min-w-0"><b class="block truncate font-mono text-xs">--${n}</b><span class="block truncate font-mono text-[11px] text-muted-foreground/80">${val}</span></span></button>`}).join('')+'</div>').join('')}
+secs.forEach(s=>new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('#nav a').forEach(a=>a.setAttribute('aria-current',a.hash==='#'+s.id))}),{rootMargin:'-15% 0px -75% 0px'}).observe(s));
+// Theme and tokens
+const G={Core:['background','foreground','card','popover','primary','primary-foreground','secondary','muted','muted-foreground','accent','destructive','border','input','ring'],Chart:['chart-1','chart-2','chart-3','chart-4','chart-5'],Sidebar:['sidebar','sidebar-foreground','sidebar-primary','sidebar-accent','sidebar-border','sidebar-ring']};
+function drawSw(){const cs=getComputedStyle(document.documentElement);$('#sw').innerHTML=Object.entries(G).map(([k,v])=>`<h3 class="sh">${k}</h3><div class="grid grid-cols-2 gap-2 sm:grid-cols-3">`+v.map(n=>{const x=cs.getPropertyValue('--'+n).trim();return `<button class="flex items-center gap-3 rounded-xl bg-card p-2.5 text-left ln transition hover:bg-accent" data-copy="--${n}: ${x};"><span class="size-10 shrink-0 rounded-lg ln" style="background:var(--${n})"></span><span class="min-w-0"><b class="block truncate font-mono text-xs font-medium">--${n}</b><span class="block truncate font-mono text-[11px] text-muted-foreground">${x}</span></span></button>`}).join('')+'</div>').join('')}
 drawSw();
-// Ikon
-$('#ic').innerHTML=['home','wallet','empty-wallet','money-bag','chart-pie','graph-up','graph-down','receipt-text','target','calendar','search','filter','plus','pen','trash','copy','download','upload','bell','settings','user','lock','eye','check-circle','info-circle','danger','arrow-right-up','arrow-right-down','sun','moon'].map(n=>`<button class="flex flex-col items-center gap-1.5 rounded-lg border bg-card p-3 text-xs transition hover:bg-accent hover:text-accent-foreground" data-copy='<re-icon icon="${n}" size="20"></re-icon>'><re-icon icon="${n}" size="22"></re-icon>${n}</button>`).join('');
-// Statistik (seed Des 2026)
-const st=[['Pemasukan',9600000,'arrow-right-up','+12,1%','bd-ok'],['Pengeluaran',2925000,'arrow-right-down','−16,6%','bd-er'],['Arus kas bersih',6675000,'wallet','',''],['Rasio sisa','69,5%','chart-pie','',''] ];
-$('#stats').innerHTML=st.map((s,i)=>`<div class="rounded-lg p-5 ${i?'card':'bg-gradient-to-br from-primary to-sky-300 text-primary-foreground shadow-md'}"><div class="flex items-center justify-between text-sm ${i?'text-muted-foreground/80':'opacity-90'}">${s[0]}<span class="grid size-9 place-items-center rounded-full ${i?'bg-accent text-accent-foreground':'bg-white/90 text-primary'}"><re-icon icon="${s[2]}" size="16"></re-icon></span></div><div class="mt-2 flex items-end gap-2"><b class="text-2xl tracking-tight">${typeof s[1]=='number'?rp(s[1]):s[1]}</b>${s[3]?`<span class="bdg ${i?s[4]:'bg-white/25'} mb-1">${s[3]}</span>`:''}</div></div>`).join('');
-// Anggaran (seed Des 2026)
-$('#bud').innerHTML=[['Makan & Minum',325000,600000],['Tagihan',700000,850000],['Belanja Rumah',750000,650000],['Kesehatan',450000,400000]].map(([n,r,b])=>{const o=r>b,p=Math.min(r/b*100,100),c=o?'bg-rose-500':p>80?'bg-amber-500':'bg-emerald-500';return `<div><div class="mb-1.5 flex items-center justify-between text-sm"><span class="font-medium">${n}</span><span class="flex items-center gap-2 text-muted-foreground/80"><span class="font-mono text-xs tabular-nums">${rp(r)} / ${rp(b)}</span><span class="bdg ${o?'bd-er':p>80?'bd-wa':'bd-ok'}">${o?'Melebihi':Math.round(p)+'%'}</span></span></div><div class="h-2.5 overflow-hidden rounded-full bg-muted" role="progressbar" aria-valuenow="${Math.round(p)}" aria-valuemin="0" aria-valuemax="100"><div class="h-full rounded-full ${c}" style="width:${p}%"></div></div></div>`}).join('');
-// Bar
-$('#bars').innerHTML=[['Sep',9.7,2.1],['Okt',11.85,3.5],['Nov',12.15,3.5],['Des',9.6,2.9]].map(([m,a,b])=>`<div class="flex h-full flex-1 flex-col items-center justify-end gap-1.5 text-xs text-muted-foreground/80"><div class="flex h-full w-full items-end justify-center gap-1"><div title="${m} pemasukan Rp${a}jt" class="w-1/2 max-w-5 rounded-t-md bg-[var(--chart-2)]" style="height:${a/12.15*100}%"></div><div title="${m} pengeluaran Rp${b}jt" class="w-1/2 max-w-5 rounded-t-md bg-[var(--chart-5)]" style="height:${b/12.15*100}%"></div></div>${m}</div>`).join('');
-// Tabel
-$('#tb').innerHTML=[['17 Des','Makan dan minum',0,105000],['13 Des','Biaya pelatihan',0,400000],['08 Des','Proyek freelance',1,1100000],['01 Des','Gaji Desember',1,8500000]].map(r=>`<tr class="hover:bg-accent/50"><td class="px-4 py-3 text-muted-foreground/80">${r[0]}</td><td class="px-4 py-3">${r[1]}</td><td class="px-4 py-3"><span class="bdg ${r[2]?'bd-ok':'bd-er'}">${r[2]?'Pemasukan':'Pengeluaran'}</span></td><td class="px-4 py-3 text-right font-mono tabular-nums ${r[2]?'text-emerald-500':''}">${r[2]?'+':'−'}${rp(r[3])}</td></tr>`).join('');
-// Paginasi
-function pg(a=1){$('#pg').innerHTML=[1,2,3,4].map(n=>`<button class="btn ico h-9 w-9 ${n==a?'b-pri':'b-out'}" data-pg="${n}" aria-label="Halaman ${n}">${n}</button>`).join('')}pg();
+$$('[data-theme]').forEach(b=>b.onclick=()=>{const d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('hk-theme',d?'dark':'light')}catch(e){}drawSw()});
+$('#copyAll').onclick=()=>{const cs=getComputedStyle(document.documentElement);copy(':root{\n'+Object.values(G).flat().map(n=>`  --${n}: ${cs.getPropertyValue('--'+n).trim()};`).join('\n')+'\n  --radius: 0.625rem;\n  --bw: 1.4px;\n}')};
+// Foundations
+$('#ty').innerHTML=[['text-4xl font-bold tracking-tight','Rp 9,600,000','Display · 36 / 700'],['text-2xl font-semibold','Monthly overview','Heading 1 · 24 / 600'],['text-lg font-semibold','Budget progress','Heading 2 · 18 / 600'],['text-sm','Record every transaction so your reports stay accurate.','Body · 14 / 400'],['text-sm font-medium','Label and button text','Label · 14 / 500'],['text-xs text-muted-foreground','Helper text and captions','Caption · 12 / 400'],['font-mono tabular-nums','1,250,000.00','Mono · tabular figures']].map(t=>`<div class="flex flex-wrap items-baseline justify-between gap-x-4"><span class="${t[0]}">${t[1]}</span><code class="font-mono text-xs text-muted-foreground">${t[2]}</code></div>`).join('');
+$('#sp').innerHTML=[1,2,3,4,6,8,12,16].map(n=>`<div class="text-center"><div class="mx-auto rounded-sm bg-sky-500/60" style="width:${n*4}px;height:${n*4}px"></div><code class="mt-2 block font-mono text-xs text-muted-foreground">${n*4}px<br>${n}</code></div>`).join('');
+$('#rd').innerHTML=[['sm','6px'],['md','8px'],['lg','10px'],['xl','14px'],['2xl','18px'],['full','pill']].map(r=>`<div class="rounded-${r[0]} bg-card p-4 text-center text-sm ln">${r[0]}<br><code class="font-mono text-xs text-muted-foreground">${r[1]}</code></div>`).join('');
+$('#sd').innerHTML=['xs','sm','md','lg'].map(s=>`<div class="rounded-xl bg-card p-5 text-center text-sm shadow-${s}">shadow-${s}</div>`).join('');
+$('#op').innerHTML=[10,20,40,60,80,100].map(o=>`<div class="grid h-12 flex-1 place-items-center rounded-lg bg-sky-500 text-xs font-medium text-white" style="opacity:${o/100}">${o}</div>`).join('');
+$('#zi').innerHTML=[['base','0'],['menu','30'],['sticky','40'],['sidebar','50'],['toast','60'],['dialog','top layer']].map(z=>`<span class="flex justify-between"><span>${z[0]}</span><b>${z[1]}</b></span>`).join('');
+$('#bp').innerHTML=[['sm','640px'],['md','768px'],['lg','1024px'],['xl','1280px']].map(b=>`<div class="card p-4 text-center"><b>${b[0]}</b><code class="block font-mono text-xs text-muted-foreground">${b[1]}</code></div>`).join('');
+$('#gr').innerHTML=Array.from({length:12},(_,i)=>`<div class="grid h-12 place-items-center rounded-md bg-sky-500/15 font-mono text-xs text-sky-600 dark:text-sky-300">${i+1}</div>`).join('');
+$('#ic').innerHTML=['home','wallet','empty-wallet','chart-pie','graph-up','graph-down','receipt-text','target','calendar','search','filter','plus','pen','trash','copy','download','upload','bell','settings','user','lock','eye','check-circle','info-circle','danger','arrow-right-up','arrow-right-down','sun','moon','menu'].map(n=>`<button class="flex flex-col items-center gap-1.5 rounded-xl bg-card p-3 text-xs ln transition hover:bg-accent" data-copy='<re-icon icon="${n}" size="20"></re-icon>'>${ic(n,22)}${n}</button>`).join('');
+$('#mo').innerHTML=[150,200,300].map(d=>`<div class="grid h-20 cursor-pointer place-items-center rounded-xl bg-card text-sm ln transition ease-out hover:-translate-y-1 hover:shadow-md" style="transition-duration:${d}ms">${d}ms<br><span class="text-xs text-muted-foreground">${d==150?'hover':d==200?'toggle':'panel'}</span></div>`).join('');
+// Forms
+$('#pw').onclick=()=>{const i=$('#f3'),s=i.type==='password';i.type=s?'text':'password';$('#pw').innerHTML=ic(s?'eye-off':'eye')};
+$('#rg').oninput=e=>$('#rv').textContent=rp(+e.target.value);
+$('#fu').onchange=e=>$('#fn').textContent=e.target.files[0]?.name||'Upload a receipt (PNG or JPG)';
+$$('[role=switch]').forEach(b=>b.onclick=()=>b.setAttribute('aria-checked',b.getAttribute('aria-checked')!=='true'));
+$('#tgl').onclick=e=>e.currentTarget.setAttribute('aria-pressed',e.currentTarget.getAttribute('aria-pressed')!=='true');
+$('#otp').innerHTML=Array.from({length:6},(_,i)=>`<input class="inp w-9 px-0 text-center font-mono" maxlength="1" inputmode="numeric" aria-label="Digit ${i+1}">`).join('');
+$$('#otp input').forEach((x,i,a)=>{x.oninput=()=>{if(x.value&&a[i+1])a[i+1].focus()};x.onkeydown=e=>{if(e.key==='Backspace'&&!x.value&&a[i-1])a[i-1].focus()}});
+const cats=['Food & Drink','Transport','Bills','Home','Health','Entertainment','Education'];
+function cbDraw(q=''){$('#cbl').innerHTML=cats.filter(c=>c.toLowerCase().includes(q.toLowerCase())).map(c=>`<li><button type="button">${c}</button></li>`).join('')||'<li class="p-2 text-sm text-muted-foreground">No results</li>';$('#cbl').classList.add('show')}
+$('#cb').onfocus=()=>cbDraw($('#cb').value);$('#cb').oninput=e=>cbDraw(e.target.value);
+$('#cbl').onclick=e=>{const b=e.target.closest('button');if(b){$('#cb').value=b.textContent;$('#cbl').classList.remove('show')}};
+// Data display
+$('#stats').innerHTML=[['Total income',rp(9600000),'arrow-right-up','+12.1%','bd-ok'],['Total expense',rp(2925000),'arrow-right-down','-16.6%','bd-er'],['Net cash flow',rp(6675000),'wallet','',''],['Savings ratio','69.5%','chart-pie','+4.4%','bd-in']].map((s,i)=>`<div class="rounded-xl p-5 ${i?'card':'text-white shadow-md'}" ${i?'':'style="background:linear-gradient(to top,#0369a1,#0ea5e9)"'}><div class="flex items-center justify-between text-sm ${i?'text-muted-foreground':'opacity-90'}">${s[0]}<span class="grid size-8 place-items-center rounded-full ${i?'bg-muted text-foreground':'bg-white/90 text-sky-600'}">${ic(s[2])}</span></div><div class="mt-2 flex flex-wrap items-end gap-2"><b class="font-mono text-xl tabular-nums">${s[1]}</b>${s[3]?`<span class="bdg ${i?s[4]:'bg-white/25'}">${s[3]}</span>`:''}</div></div>`).join('');
+$('#bud').innerHTML='<b class="text-sm">Budgets, December</b><div class="mt-4 space-y-4">'+[['Food & Drink',325000,600000],['Bills',700000,850000],['Health',450000,400000]].map(([n,r,b])=>{const o=r>b,p=Math.min(r/b*100,100),w=p>80;return `<div><div class="mb-1.5 flex items-center justify-between text-sm"><span class="font-medium">${n}</span><span class="bdg ${o?'bd-er':w?'bd-wa':'bd-ok'}">${o?'Over budget':Math.round(p)+'%'}</span></div><div class="pg" role="progressbar" aria-valuenow="${Math.round(p)}" aria-valuemin="0" aria-valuemax="100"><i class="${o?'bg-rose-500':w?'bg-amber-500':'bg-emerald-500'}" style="width:${p}%"></i></div><p class="hint font-mono">${rp(r)} / ${rp(b)}</p></div>`}).join('')+'</div>';
+const R=[['Dec 17','Lunch and coffee','Food','out',105000],['Dec 13','Training fee','Education','out',400000],['Dec 08','Freelance project','Freelance','in',1100000],['Dec 05','Home supplies','Home','out',750000],['Dec 01','December salary','Salary','in',8500000]];let sk=null,sd=1;
+function drawTb(){const r=[...R];if(sk!==null)r.sort((a,b)=>(a[sk]>b[sk]?1:-1)*sd);$('#tb').innerHTML=r.map(x=>`<tr class="hover:bg-accent/60"><td class="px-4 py-3"><input type="checkbox" class="rc size-4 accent-primary" aria-label="Select row"></td><td class="px-4 py-3 text-muted-foreground">${x[0]}</td><td class="px-4 py-3">${x[1]}</td><td class="px-4 py-3"><span class="bdg ${x[3]=='in'?'bd-ok':'bd-er'}">${x[3]=='in'?'Income':'Expense'}</span></td><td class="px-4 py-3 text-right font-mono tabular-nums ${x[3]=='in'?'text-emerald-500':''}">${x[3]=='in'?'+':'−'}${rp(x[4])}</td></tr>`).join('')}
+drawTb();
+$$('[data-s]').forEach(b=>b.onclick=()=>{const k=+b.dataset.s;sd=sk===k?-sd:1;sk=k;drawTb()});
+$('#all').onchange=e=>$$('.rc').forEach(c=>c.checked=e.target.checked);
+$('#bars').innerHTML=[['Sep',9.7,2.1],['Oct',11.9,3.5],['Nov',12.2,3.5],['Dec',9.6,2.9]].map(([m,a,b])=>`<div class="flex h-full flex-1 flex-col items-center justify-end gap-1.5 text-xs text-muted-foreground"><div class="flex h-full w-full items-end justify-center gap-1"><div title="${m} income Rp ${a}M" class="w-1/2 max-w-5 rounded-t-md" style="height:${a/12.2*100}%;background:var(--chart-1)"></div><div title="${m} expense Rp ${b}M" class="w-1/2 max-w-5 rounded-t-md" style="height:${b/12.2*100}%;background:var(--chart-4)"></div></div>${m}</div>`).join('');
+$('#lg').innerHTML=['Home','Bills','Health','Education','Food'].map((n,i)=>`<li><i class="mr-2 inline-block size-2.5 rounded-full" style="background:var(--chart-${i+1})"></i>${n}</li>`).join('');
+// Navigation
+$('#sbm').innerHTML=[['Dashboard','home',1,''],['Transactions','receipt-text',0,'46'],['Budgets','wallet',0,''],['Goals','target',0,''],['Analytics','chart-pie',0,''],['Settings','settings',0,'']].map(i=>`<li><a href="#nav-c" class="flex items-center gap-2.5 rounded-lg px-3 py-2 ${i[2]?'bg-sky-100 font-medium text-sky-600 dark:bg-sky-500/15 dark:text-sky-300':'text-muted-foreground hover:bg-accent'}">${ic(i[1])}${i[0]}${i[3]?`<span class="bdg bd-ok ml-auto">${i[3]}</span>`:''}</a></li>`).join('');
+function pg(a=1){$('#pg').innerHTML=[1,2,3,4].map(n=>`<button class="btn ico ${n==a?'b-pri':'b-out'}" data-pg="${n}" aria-label="Page ${n}">${n}</button>`).join('')}pg();
 $('#pg').onclick=e=>{const b=e.target.closest('[data-pg]');if(b)pg(+b.dataset.pg)};
-// Template
-$('#tpl').innerHTML=[['Dasbor','Sidebar + kartu statistik + grafik'],['Autentikasi','Form tengah, latar gradien'],['Manajemen','Header, filter, tabel'],['Formulir','Satu kolom, maks. 36rem']].map(t=>`<div class="rounded-lg border bg-card p-3"><div class="mb-3 grid h-16 grid-cols-[1fr_3fr] gap-1.5"><i class="rounded-sm bg-accent"></i><i class="rounded-sm bg-muted"></i></div><b class="text-sm">${t[0]}</b><p class="mt-0.5 text-xs text-muted-foreground/80">${t[1]}</p></div>`).join('');
-// Interaksi umum
+$('#bn').innerHTML=[['Home','home'],['Budgets','wallet'],['Add','plus'],['Goals','target'],['Profile','user']].map((b,i)=>`<button class="flex flex-col items-center gap-0.5 rounded-xl px-3 py-1.5 text-xs ${i==0?'bg-sky-100 text-sky-600 dark:bg-sky-500/15 dark:text-sky-300':'text-muted-foreground'}">${ic(b[1],20)}${b[0]}</button>`).join('');
+// Feedback
+$('#al').innerHTML=[['sky','info-circle','Heads up. Budgets can be changed at any time.'],['emerald','check-circle','Saved. Your transaction was added.'],['amber','danger','Health has used 90% of its budget this month.'],['rose','close-circle','This category is used by transactions and cannot be deleted.']].map(a=>`<div class="flex gap-3 rounded-xl p-4 text-sm border-${a[0]}-200 bg-${a[0]}-50 text-${a[0]}-900 dark:border-${a[0]}-500/30 dark:bg-${a[0]}-500/10 dark:text-${a[0]}-200" style="border-width:var(--bw);border-style:solid">${ic(a[1],18)}${a[2]}</div>`).join('');
+$('#nt').innerHTML=[['arrow-right-up','Salary received','Rp 8,500,000 · 2h ago'],['danger','Health is over budget','Rp 450,000 of Rp 400,000 · 1d ago'],['target','Goal milestone','Laptop fund reached 50% · 3d ago']].map(n=>`<li class="flex items-start gap-3 p-3"><span class="mt-0.5 grid size-8 shrink-0 place-items-center rounded-full bg-muted">${ic(n[0])}</span><div class="text-sm"><b class="block">${n[1]}</b><span class="text-xs text-muted-foreground">${n[2]}</span></div></li>`).join('');
+// Overlays
+const cmds=[['Add transaction','plus'],['Open budgets','wallet'],['Open goals','target'],['Toggle theme','moon'],['Go to profile','user']];
+function cmDraw(q=''){$('#cl').innerHTML=cmds.filter(c=>c[0].toLowerCase().includes(q.toLowerCase())).map(c=>`<li><button class="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 hover:bg-accent" data-toast="${c[0]}">${ic(c[1])}${c[0]}</button></li>`).join('')||'<li class="p-2 text-muted-foreground">No commands found</li>'}cmDraw();
+$('#cq').oninput=e=>cmDraw(e.target.value);
+$('#ctx').oncontextmenu=e=>{e.preventDefault();const m=$('#cm');m.classList.add('show');m.style.left=e.clientX+'px';m.style.top=e.clientY+'px'};
+// Patterns, templates, guidelines
+$('#pt').innerHTML=[['Dashboard Header','home','Greeting, date range, export and one primary action.'],['Dashboard Sidebar','sidebar','Grouped links, active state, upgrade or help card.'],['Statistics Overview','graph-up','Four stat cards with one highlighted metric.'],['Search and Filter','search','Search input, filter drawer, active filter chips.'],['Data Management','layers','Sortable table with row actions and pagination.'],['Create Form','plus','Single column, inline validation, one primary action.'],['Edit Form','pen','Prefilled fields with Save changes and Cancel.'],['Delete Confirmation','trash','Alert dialog naming the item and the consequence.'],['Authentication Form','lock','Centered card with email, password and a clear error line.'],['Profile Section','user','Avatar, details form and separate password form.'],['Notification Center','bell','Grouped list with icons, time and read state.'],['Empty State','empty-wallet','Icon, one sentence, one action to begin.'],['Error Page','danger','Plain cause, next step and a way back home.'],['Page Header','document','Title, supporting line, filters and primary action.']].map(p=>`<div class="card flex gap-3 p-4"><span class="grid size-9 shrink-0 place-items-center rounded-lg bg-muted">${ic(p[1],18)}</span><div><b class="text-sm">${p[0]}</b><p class="mt-0.5 text-xs text-muted-foreground">${p[2]}</p></div></div>`).join('');
+$('#tp').innerHTML=[['Dashboard','grid-cols-[1fr_4fr] grid-rows-3','<i class="a row-span-3"></i><i></i><i class="row-span-2"></i>'],['Authentication','place-items-center','<i class="a h-full w-1/2"></i>'],['Management','grid-rows-[.75rem_1fr]','<i class="a"></i><i></i>'],['Form','grid-rows-3','<i class="w-2/3 justify-self-center"></i><i class="w-2/3 justify-self-center"></i><i class="a w-2/3 justify-self-center"></i>'],['Detail','grid-cols-[2fr_1fr]','<i></i><i class="a"></i>'],['Profile','grid-cols-3 grid-rows-2','<i class="a row-span-2"></i><i class="col-span-2"></i><i class="col-span-2"></i>'],['Settings','grid-cols-[1fr_3fr]','<i class="a"></i><i></i>'],['Error','place-items-center','<i class="a size-10 rounded-full"></i>']].map(t=>`<div><div class="wf ${t[1]}">${t[2]}</div><p class="mt-1.5 text-center text-sm font-medium">${t[0]}</p></div>`).join('');
+$('#gd').innerHTML=[['Design Principles','Numbers lead. Surfaces stay soft. Color carries meaning, never decoration.'],['Color Usage','Primary marks the main action and active state. Green is income, rose is expense, amber is caution.'],['Typography Usage','Geist for the interface, JetBrains Mono for tokens and amounts. Keep body text at 14–16px.'],['Spacing Guidelines','Use a 4px base. Cards pad 20px, related controls gap 8–12px, sections gap 56px.'],['Component Usage','Reuse before inventing. One primary button per view, and confirm every destructive action.'],['Icon Guidelines','ReIcon Vanilla only. Pair icons with text whenever they carry status.'],['Accessibility','Keyboard reachable, visible 1.4px focus ring, labelled controls, never color-only status. Primary button labels stay at 14px medium or larger.'],['Responsive Design','Mobile first. The sidebar collapses below 1024px and tables scroll inside their container.'],['Naming Convention','Code in English. Tokens use kebab-case semantic names such as --muted-foreground. Utility classes: .btn, .b-pri, .bdg.']].map(x=>`<div class="card"><b>${x[0]}</b><p class="mt-1.5 text-sm text-muted-foreground">${x[1]}</p></div>`).join('');
+// Global interactions
 document.addEventListener('click',e=>{
-  const c=e.target.closest('[data-copy]');if(c)copy(c.dataset.copy);
-  const t=e.target.closest('[data-toast]');if(t)toast(t.dataset.toast);
-  const o=e.target.closest('[data-open]');if(o)$('#'+o.dataset.open).showModal();
-  const d=e.target.closest('[data-dd]');$$('.menu').forEach(m=>{if(d&&m===d.nextElementSibling)m.classList.toggle('show');else m.classList.remove('show')});
-  const tb=e.target.closest('#tabs [data-n]');if(tb){$$('#tabs [data-n]').forEach(b=>b.setAttribute('aria-selected',b===tb));$$('#tabs [data-p]').forEach(p=>p.classList.toggle('hidden',p.dataset.p!==tb.dataset.n))}
-  const gb=e.target.closest('#grp .tab');if(gb)$$('#grp .tab').forEach(b=>b.setAttribute('aria-selected',b===gb));
+const c=e.target.closest('[data-copy]');if(c)copy(c.dataset.copy);
+const t=e.target.closest('[data-toast]');if(t)toast(t.dataset.toast,t.dataset.k);
+const o=e.target.closest('[data-open]');if(o)$('#'+o.dataset.open).showModal();
+const d=e.target.closest('[data-dd]');$$('[data-dm].show').forEach(m=>{if(!(d&&m===d.nextElementSibling))m.classList.remove('show')});if(d)d.nextElementSibling.classList.toggle('show');
+if(!e.target.closest('#cb,#cbl'))$('#cbl').classList.remove('show');
+const tb=e.target.closest('[data-tabs] [data-n]');if(tb){const w=tb.closest('[data-tabs]');$$('[data-n]',w).forEach(b=>b.setAttribute('aria-selected',b===tb));$$('[data-p]',w).forEach(p=>p.classList.toggle('hidden',p.dataset.p!==tb.dataset.n))}
+const gb=e.target.closest('[role=group] .tab');if(gb)$$('.tab',gb.parentElement).forEach(b=>b.setAttribute('aria-selected',b===gb));
 });
 $$('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
-$('#tgl').onclick=e=>{const b=e.currentTarget,on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.classList.toggle('bg-accent',on);b.classList.toggle('text-accent-foreground',on)};
-$('#pw').onclick=()=>{const i=$('#f3'),s=i.type==='password';i.type=s?'text':'password';$('#pw').innerHTML=`<re-icon icon="${s?'eye-off':'eye'}" size="16"></re-icon>`};
-$('#sw1').onclick=e=>{const b=e.currentTarget,on=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',on);b.firstElementChild.setAttribute('aria-checked',on);$('#swl').textContent='Mode hemat: '+(on?'aktif':'nonaktif')};
-$('#sw1').firstElementChild.setAttribute('aria-checked','true');
-$('#rg').oninput=e=>$('#rv').textContent=rp(e.target.value);
-$('#fu').onchange=e=>$('#fn').textContent=e.target.files[0]?.name||'Unggah bukti transaksi (PNG, JPG)';
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#cmd').showModal()}});
+</script>
+
+<script id="cx-core-and-charts">
+/* HartaKu chart core. Install once; exposes window.CX. No dependencies. */
+window.CX=window.CX||(()=>{
+  const NS='http://www.w3.org/2000/svg',tip=document.createElement('div');
+  tip.className='cx-tip';tip.setAttribute('role','tooltip');document.body.append(tip);
+  const svg=(name,attrs={},parent)=>{const e=document.createElementNS(NS,name);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.append(e);return e};
+  const show=(html,x,y)=>{tip.innerHTML=html;tip.style.left=Math.min(Math.max(x,64),innerWidth-64)+'px';tip.style.top=y+'px';tip.classList.add('on')};
+  const hide=()=>tip.classList.remove('on');
+  const fmt=n=>Math.round(n).toLocaleString('en-US');
+  const tt=(a,b)=>`<b>${a}</b><small>${b}</small>`;
+  // Calls draw(width) now and whenever the container width changes.
+  const mount=(root,draw)=>{let w=0,t;const run=()=>{const n=Math.round(root.clientWidth);if(n&&n!==w){w=n;draw(n)}};run();new ResizeObserver(()=>{clearTimeout(t);t=setTimeout(run,60)}).observe(root)};
+  // Clickable legend. items: [{name,color}], off: Set of hidden indexes, cb: re-render callback. Keeps one series visible.
+  const legend=(el,items,off,cb)=>{const r=()=>{el.innerHTML=items.map((s,i)=>`<button type="button" data-i="${i}" aria-pressed="${!off.has(i)}" style="--c:${s.color}"><i class="cx-dot"></i>${s.name}</button>`).join('')};
+    el.onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;if(off.has(i))off.delete(i);else if(off.size<items.length-1)off.add(i);r();cb()};r()};
+  return{svg,show,hide,fmt,tt,mount,legend}
+})();
+
+(()=>{
+  const root=document.getElementById('cxGauge'),plot=root.querySelector('[data-plot]'),goal=+root.dataset.goal,
+    q=s=>root.querySelector(s),money=n=>'$'+CX.fmt(n);
+  let v=+root.dataset.value,cur=0,id=0,drawn=false,svg,prog,knob,cx,cy,r;
+  const at=p=>{const a=p/100*Math.PI;return[cx-r*Math.cos(a),cy-r*Math.sin(a)]};
+  function paint(p){
+    prog.style.strokeDasharray=p+' 100';const[x,y]=at(p);knob.setAttribute('cx',x);knob.setAttribute('cy',y);
+    const n=Math.round(p);svg.setAttribute('aria-valuenow',n);q('[data-pct]').textContent=n+'%';
+    q('[data-left]').textContent=money(goal*(100-n)/100);q('[data-recv]').textContent='Received '+money(goal*n/100);
+  }
+  function go(to){const from=cur,t0=performance.now(),my=++id,f=t=>{if(my!==id)return;const k=Math.min(1,(t-t0)/450);cur=from+(to-from)*(1-Math.pow(1-k,3));paint(cur);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+  function draw(W){
+    const sw=Math.max(18,W*.1);r=(W-sw)/2;cx=W/2;cy=r+sw/2;
+    const H=cy+sw/2,d=`M${cx-r} ${cy}A${r} ${r} 0 0 1 ${cx+r} ${cy}`;
+    svg=CX.svg('svg',{viewBox:`0 0 ${W} ${H}`,height:H,tabindex:0,role:'slider','aria-label':'Goal progress','aria-valuemin':0,'aria-valuemax':100,style:'touch-action:none;cursor:pointer'});
+    CX.svg('path',{d,fill:'none','stroke-width':sw,'stroke-linecap':'round',style:'stroke:var(--cx-3-soft)'},svg);
+    prog=CX.svg('path',{d,fill:'none','stroke-width':sw,'stroke-linecap':'round',pathLength:100,style:'stroke:var(--cx-3)'},svg);
+    knob=CX.svg('circle',{r:sw*.42,style:'fill:var(--cx-3);stroke:var(--card);stroke-width:3;filter:drop-shadow(0 1px 3px #0003)'},svg);
+    const set=e=>{const b=svg.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let a=Math.atan2(cy-y,cx-x);if(y>cy)a=x<cx?0:Math.PI;id++;v=Math.round(a/Math.PI*100);cur=v;paint(v)};
+    svg.onpointerdown=e=>{svg.setPointerCapture(e.pointerId);set(e);svg.onpointermove=set};
+    svg.onpointerup=svg.onpointercancel=()=>{svg.onpointermove=null};
+    svg.onkeydown=e=>{const s={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(!s)return;e.preventDefault();id++;v=Math.max(0,Math.min(100,v+s*(e.shiftKey?10:1)));cur=v;paint(v)};
+    plot.replaceChildren(svg);
+    if(drawn){cur=v;paint(v)}else{drawn=true;cur=0;paint(0);go(v)}
+  }
+  CX.mount(plot,draw);
+})();
+
+(()=>{
+  const plot=document.querySelector('#cxLine [data-plot]');
+  const data=[12,18,9,22,14,26,17,10,19,24,15,21].map((v,i)=>({l:'Mar '+(i+10),v:v*40}));
+  function draw(W){
+    const H=120,p=6,n=data.length,vs=data.map(d=>d.v),max=Math.max(...vs),min=Math.min(...vs),st=(W-p*2)/(n-1);
+    const X=i=>p+i*st,Y=v=>H-p-(v-min)/(max-min)*(H-p*2-10),pts=data.map((d,i)=>[X(i),Y(d.v)]);
+    const line=pts.map((q,i)=>(i?'L':'M')+q[0]+' '+q[1]).join(''),s=CX.svg('svg',{viewBox:`0 0 ${W} ${H}`,height:H});
+    CX.svg('path',{d:line+`L${X(n-1)} ${H}L${X(0)} ${H}Z`,style:'fill:var(--cx-1-soft)'},s);
+    const hl=CX.svg('path',{style:'fill:var(--cx-1);fill-opacity:.28;opacity:0;transition:opacity .15s'},s);
+    CX.svg('path',{d:line,style:'fill:none;stroke:var(--cx-1);stroke-width:1.5;stroke-linejoin:round'},s);
+    const gd=CX.svg('line',{y1:0,y2:H,style:'stroke:var(--cx-1);stroke-dasharray:3 3;opacity:0;transition:opacity .15s'},s);
+    const dot=CX.svg('circle',{r:4,style:'fill:var(--cx-1);stroke:var(--card);stroke-width:2;opacity:0;transition:opacity .15s'},s);
+    const ov=CX.svg('rect',{width:W,height:H,fill:'transparent'},s);
+    ov.onpointermove=e=>{
+      const b=s.getBoundingClientRect(),i=Math.max(0,Math.min(n-1,Math.round((e.clientX-b.left-p)/st))),[x,y]=pts[i];
+      const xl=Math.max(0,x-st/2),xr=Math.min(W,x+st/2),yl=i?(pts[i-1][1]+y)/2:y,yr=i<n-1?(pts[i+1][1]+y)/2:y;
+      hl.setAttribute('d',`M${xl} ${H}L${xl} ${yl}L${x} ${y}L${xr} ${yr}L${xr} ${H}Z`);
+      gd.setAttribute('x1',x);gd.setAttribute('x2',x);dot.setAttribute('cx',x);dot.setAttribute('cy',y);
+      [hl,gd,dot].forEach(q=>q.style.opacity=1);CX.show(CX.tt(CX.fmt(data[i].v),data[i].l),b.left+x,b.top+y);
+    };
+    ov.onpointerleave=()=>{[hl,gd,dot].forEach(q=>q.style.opacity=0);CX.hide()};
+    plot.replaceChildren(s);
+  }
+  CX.mount(plot,draw);
+})();
+
+// Reusable grouped bar chart: CX.bar(selector,{labels,series:[{name,color,data}],axis,step,h,unit})
+CX.bar=(sel,cfg)=>{
+  const root=document.querySelector(sel),plot=root.querySelector('[data-plot]'),leg=root.querySelector('[data-legend]'),
+    off=new Set(),S=cfg.series,L=cfg.labels,H=cfg.h||150,ax=!!cfg.axis,PX=ax?36:0,PB=ax?22:0;let W=0;
+  function draw(w){
+    W=w;const vis=S.map((s,i)=>i).filter(i=>!off.has(i)),k=vis.length,max=Math.max(1,...vis.flatMap(i=>S[i].data));
+    const top=cfg.step?Math.ceil(max/cfg.step)*cfg.step:max*1.08,gw=(W-PX)/L.length,gap=3,bw=Math.min(24,(gw*.74-gap*(k-1))/k);
+    const Y=v=>H-PB-v/top*(H-PB-6),s=CX.svg('svg',{viewBox:`0 0 ${W} ${H}`,height:H}),bands=[],bars=[];
+    if(ax)for(let t=0;t<=top;t+=cfg.step){CX.svg('line',{x1:PX,x2:W,y1:Y(t),y2:Y(t),style:'stroke:var(--cx-grid);stroke-dasharray:3 4'},s);CX.svg('text',{x:PX-10,y:Y(t)+4,'text-anchor':'end'},s).textContent=t}
+    L.forEach((lb,g)=>{
+      const x0=PX+g*gw,vals=vis.map(i=>S[i].data[g]),row=[];
+      bands.push(CX.svg('rect',{x:x0+2,y:0,width:gw-4,height:H-PB,rx:8,style:'fill:var(--cx-track);opacity:0;transition:opacity .15s'},s));
+      if(ax)CX.svg('text',{x:x0+gw/2,y:H-5,'text-anchor':'middle'},s).textContent=lb;
+      vis.forEach((si,j)=>{
+        const v=S[si].data[g],x=x0+(gw-(k*bw+(k-1)*gap))/2+j*(bw+gap);
+        row.push(CX.svg('rect',{x,y:Y(v),width:bw,height:H-PB-Y(v),rx:Math.min(5,bw/2),style:`fill:${S[si].color};transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);transition:transform .5s cubic-bezier(.2,.8,.2,1) ${g*40}ms,opacity .15s`},s));
+      });
+      bars.push(row);
+      const ov=CX.svg('rect',{x:x0,y:0,width:gw,height:H,fill:'transparent'},s);
+      ov.onpointermove=()=>{
+        bands.forEach((b,i)=>b.style.opacity=i===g?.6:0);bars.forEach((r,i)=>r.forEach(el=>el.style.opacity=i===g?1:.35));
+        const b=s.getBoundingClientRect(),rows=vis.map(i=>`<small class="cx-kv"><span><i class="cx-dot" style="--c:${S[i].color}"></i> ${S[i].name}</span><b>${cfg.unit||''}${CX.fmt(S[i].data[g])}</b></small>`).join('');
+        CX.show(`<b>${lb}</b>${rows}`,b.left+x0+gw/2,b.top+Y(Math.max(...vals)));
+      };
+      ov.onpointerleave=()=>{bands.forEach(b=>b.style.opacity=0);bars.flat().forEach(el=>el.style.opacity=1);CX.hide()};
+    });
+    plot.replaceChildren(s);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>bars.flat().forEach(el=>el.style.transform='scaleY(1)')));
+  }
+  if(leg)CX.legend(leg,S,off,()=>draw(W));
+  CX.mount(plot,draw);
+};
+
+CX.bar('#cxRevenue',{unit:'$',h:130,labels:['Mon','Tue','Wed','Thu','Fri','Sat','Sun','Today'],series:[
+  {name:'Last week',color:'color-mix(in oklab,var(--cx-2) 28%,transparent)',data:[1450,2200,1200,3100,1000,2400,1900,2700]},
+  {name:'This week',color:'var(--cx-2)',data:[2050,1500,3350,1700,3450,900,2850,3300]}]});
+CX.bar('#cxVisits',{axis:true,step:250,h:210,labels:['9:00','11:00','13:00','15:00','17:00'],series:[
+  {name:'Mobile browsers',color:'var(--cx-1)',data:[480,410,510,750,660]},
+  {name:'Desktop',color:'var(--cx-2)',data:[350,200,330,580,160]}]});
+
+(()=>{
+  const root=document.getElementById('cxDonut'),plot=root.querySelector('[data-plot]'),leg=root.querySelector('[data-legend]'),tot=root.querySelector('[data-total]');
+  const S=[{name:'OSX',v:4120,color:'var(--cx-4)'},{name:'Windows',v:3260,color:'var(--cx-5)'},{name:'Android',v:2740,color:'var(--cx-3)'},{name:'iOS',v:2443,color:'var(--cx-2)'}],off=new Set();let W=0;
+  const pt=(cx,cy,r,a)=>[cx-r*Math.cos(a),cy-r*Math.sin(a)];
+  const ring=(cx,cy,ro,ri,a,b)=>{const[x0,y0]=pt(cx,cy,ro,a),[x1,y1]=pt(cx,cy,ro,b),[x2,y2]=pt(cx,cy,ri,b),[x3,y3]=pt(cx,cy,ri,a),f=b-a>Math.PI?1:0;return`M${x0} ${y0}A${ro} ${ro} 0 ${f} 1 ${x1} ${y1}L${x2} ${y2}A${ri} ${ri} 0 ${f} 0 ${x3} ${y3}Z`};
+  function draw(w){
+    W=w;const vis=S.filter((s,i)=>!off.has(i)),sum=vis.reduce((a,s)=>a+s.v,0);tot.textContent=CX.fmt(sum);
+    const ro=Math.min(w/2-8,150),ri=ro*.56,cx=w/2,cy=ro+8,H=cy+4,svg=CX.svg('svg',{viewBox:`0 0 ${w} ${H}`,height:H}),paths=[];let a=0;
+    const c1=CX.svg('text',{x:cx,y:cy-8,'text-anchor':'middle',style:'font-size:22px;font-weight:600;fill:var(--foreground)'},svg),c2=CX.svg('text',{x:cx,y:cy+8,'text-anchor':'middle'},svg);
+    const idle=()=>{c1.textContent=CX.fmt(sum);c2.textContent='total visits'};idle();
+    vis.forEach(s=>{
+      const b=a+Math.PI*s.v/sum,m=(a+b)/2,p=CX.svg('path',{d:ring(cx,cy,ro,ri,a+.012,b-.012),style:`fill:${s.color};transition:transform .18s,opacity .18s`},svg);paths.push(p);
+      p.onpointermove=e=>{paths.forEach(q=>q.style.opacity=q===p?1:.3);p.style.transform=`translate(${-7*Math.cos(m)}px,${-7*Math.sin(m)}px)`;
+        c1.textContent=Math.round(s.v/sum*100)+'%';c2.textContent=s.name;CX.show(CX.tt(CX.fmt(s.v),s.name),e.clientX,e.clientY)};
+      p.onpointerleave=()=>{paths.forEach(q=>{q.style.opacity=1;q.style.transform=''});idle();CX.hide()};
+      a=b;
+    });
+    plot.replaceChildren(svg);
+  }
+  CX.legend(leg,S,off,()=>draw(W));
+  CX.mount(plot,draw);
+})();
+
+(()=>{
+  const root=document.getElementById('cxSplit'),q=s=>root.querySelector(s),Q=s=>[...root.querySelectorAll(s)];
+  const D={week:[657,1688],prev:[710,1190]},N=['Mobile','Desktop'];let k='week';
+  function paint(){
+    const d=D[k],t=d[0]+d[1],p=Math.round(d[0]/t*100),P=[p,100-p];
+    q('[data-total]').textContent=CX.fmt(t);
+    Q('[data-p]').forEach((el,i)=>el.textContent=P[i]+'%');Q('[data-n]').forEach((el,i)=>el.textContent=CX.fmt(d[i]));
+    Q('[data-b]').forEach((el,i)=>el.style.flexGrow=d[i]);
+  }
+  Q('[data-k]').forEach(b=>b.onclick=()=>{k=b.dataset.k;Q('[data-k]').forEach(x=>x.setAttribute('aria-selected',x===b));paint()});
+  Q('[data-b],[data-s]').forEach(el=>{
+    const i=+(el.dataset.b??el.dataset.s);
+    el.onpointermove=e=>{const d=D[k],t=d[0]+d[1];Q('[data-b]').forEach((x,j)=>x.style.opacity=j===i?1:.35);CX.show(CX.tt(N[i]+' · '+Math.round(d[i]/t*100)+'%',CX.fmt(d[i])+' visits'),e.clientX,e.clientY)};
+    el.onpointerleave=()=>{Q('[data-b]').forEach(x=>x.style.opacity=1);CX.hide()};
+  });
+  requestAnimationFrame(paint);
+})();
+
+(()=>{
+  const root=document.getElementById('cxRange'),lanes=root.querySelector('[data-plot]'),leg=root.querySelector('[data-legend]'),tot=root.querySelector('[data-total]');
+  const D=[{name:'Design',color:'var(--cx-1)',a:0,b:3,m:120},{name:'Development',color:'var(--cx-3)',a:1.8,b:6.6,m:150,done:.62},{name:'Communication',color:'var(--cx-2)',a:1.2,b:4.2,m:54}];
+  const off=new Set(),days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],dur=m=>[Math.floor(m/60)?Math.floor(m/60)+' hr':'',m%60?m%60+' m':''].filter(Boolean).join(' ');
+  function paint(){
+    const vis=D.filter((s,i)=>!off.has(i));tot.textContent=dur(vis.reduce((a,s)=>a+s.m,0))||'0 m';
+    lanes.innerHTML=vis.map(s=>{const d=s.done??1;return`<div class="cx-lane"><span class="cx-bar" data-i="${D.indexOf(s)}" style="left:${s.a/7*100}%;width:${(s.b-s.a)/7*100}%;background:${d<1?`color-mix(in oklab,${s.color} 25%,transparent)`:s.color}"><i style="width:${d*100}%;background:${s.color}"></i></span></div>`}).join('');
+  }
+  lanes.onpointermove=e=>{const b=e.target.closest('.cx-bar');if(!b)return CX.hide();const s=D[b.dataset.i];CX.show(CX.tt(s.name+' · '+dur(s.m),days[Math.floor(s.a)]+' – '+days[Math.min(6,Math.ceil(s.b)-1)]),e.clientX,e.clientY)};
+  lanes.onpointerleave=CX.hide;
+  CX.legend(leg,D,off,paint);paint();
+})();
+
+(()=>{
+  const root=document.getElementById('cxHeat'),grid=root.querySelector('[data-plot]'),sel=root.querySelector('[data-range]'),R=['Europe','USA','Asia','Africa'],C=12;
+  const rnd=s=>()=>(s=s*16807%2147483647)/2147483647; // seeded, so each range is stable
+  function paint(){
+    const r=rnd(sel.value==='a'?7:19),V=R.map(()=>Array.from({length:C},()=>Math.round(8+r()*92))),all=V.flat();
+    const mn=Math.min(...all),mx=Math.max(...all),cut=[...all].sort((a,b)=>b-a)[Math.floor(all.length*.1)];
+    grid.innerHTML=R.map((n,i)=>`<b>${n}</b>`+V[i].map((v,j)=>`<i data-r="${i}" data-c="${j}" data-v="${v}" style="background:${v>=cut?'var(--cx-4)':`color-mix(in oklab,var(--cx-1) ${14+(v-mn)/(mx-mn)*72}%,var(--card))`}"></i>`).join('')).join('');
+  }
+  grid.onpointermove=e=>{const c=e.target.closest('i');if(!c)return CX.hide();const h=String(c.dataset.c*2).padStart(2,'0');CX.show(CX.tt('$'+CX.fmt(c.dataset.v*38),R[c.dataset.r]+' · '+h+':00'),e.clientX,e.clientY)};
+  grid.onpointerleave=CX.hide;sel.onchange=paint;paint();
+})();
+
+(()=>{
+  const root=document.getElementById('cxRadar'),plot=root.querySelector('[data-plot]'),leg=root.querySelector('[data-legend]');
+  const A=['Development','Design','SMM','Marketing','Recruit'],off=new Set(),S=[
+    {name:'Team "Alpha"',color:'var(--cx-3)',data:[82,64,48,72,38]},
+    {name:'Team "Beta"',color:'var(--cx-2)',data:[58,76,66,44,70]}];let W=0;
+  function draw(w){
+    W=w;const H=Math.min(w,300),cx=w/2,cy=H/2,R=Math.max(40,Math.min(H/2-30,w/2-72)),n=A.length;
+    const P=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/n;return[cx+r*Math.cos(a),cy+r*Math.sin(a)]},s=CX.svg('svg',{viewBox:`0 0 ${w} ${H}`,height:H});
+    [.25,.5,.75,1].forEach(k=>CX.svg('polygon',{points:A.map((_,i)=>P(i,R*k).join(',')).join(' '),fill:'none',style:'stroke:var(--cx-grid)'},s));
+    A.forEach((a,i)=>{const[x,y]=P(i,R),[lx,ly]=P(i,R+16);CX.svg('line',{x1:cx,y1:cy,x2:x,y2:y,style:'stroke:var(--cx-grid)'},s);
+      CX.svg('text',{x:lx,y:ly+4,'text-anchor':Math.abs(lx-cx)<6?'middle':lx>cx?'start':'end'},s).textContent=a});
+    S.forEach((se,si)=>{
+      if(off.has(si))return;
+      const g=CX.svg('g',{style:`transform-origin:${cx}px ${cy}px;animation:cx-grow .5s cubic-bezier(.2,.8,.2,1) backwards`},s),pts=se.data.map((v,i)=>P(i,R*v/100));
+      CX.svg('polygon',{points:pts.map(p=>p.join(',')).join(' '),style:`fill:${se.color};fill-opacity:.18;stroke:${se.color};stroke-width:1.6;stroke-linejoin:round`},g);
+      pts.forEach(([x,y],i)=>{
+        const d=CX.svg('circle',{cx:x,cy:y,r:4,style:`fill:${se.color};stroke:var(--card);stroke-width:2;cursor:pointer`},g);
+        d.onpointerenter=()=>{d.setAttribute('r',6);const b=d.getBoundingClientRect();CX.show(CX.tt(A[i],se.name+' · $'+se.data[i]+'k'),b.left+b.width/2,b.top)};
+        d.onpointerleave=()=>{d.setAttribute('r',4);CX.hide()};
+      });
+    });
+    plot.replaceChildren(s);
+  }
+  CX.legend(leg,S,off,()=>draw(W));
+  CX.mount(plot,draw);
+})();
 </script>
 </body>
 </html>

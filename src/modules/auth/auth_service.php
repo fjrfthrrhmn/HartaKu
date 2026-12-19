@@ -32,11 +32,11 @@ function validateRegistrationInput(string $name, string $email, string $password
     }
 
     if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        $errors[] = 'Email tidak valid.';
+        $errors[] = 'Alamat email tidak valid.';
     }
 
     if (strlen($password) < 8) {
-        $errors[] = 'Password minimal 8 karakter.';
+        $errors[] = 'Kata sandi minimal 8 karakter.';
     }
 
     return ['errors' => $errors, 'name' => $name, 'email' => $email];
@@ -59,7 +59,7 @@ function registerUser(PDO $pdo, string $name, string $email, string $password): 
     }
 
     if (findUserByEmail($pdo, $validated['email']) !== null) {
-        $validated['errors'][] = 'Email sudah terdaftar.';
+        $validated['errors'][] = 'Alamat email sudah terdaftar.';
         return $validated;
     }
 
@@ -70,7 +70,7 @@ function registerUser(PDO $pdo, string $name, string $email, string $password): 
     } catch (PDOException $e) {
         // Menangani bentrok unik jika dua submit terjadi bersamaan.
         if ($e->getCode() === '23000') {
-            $validated['errors'][] = 'Email sudah terdaftar.';
+            $validated['errors'][] = 'Alamat email sudah terdaftar.';
             return $validated;
         }
         throw $e;

@@ -1,6 +1,7 @@
 ﻿<?php
 
 require_once __DIR__ . '/../config/session.php';
+require_once __DIR__ . '/url.php';
 
 function isLoggedIn(): bool
 {
@@ -17,7 +18,7 @@ function currentUserId(): ?int
 function requireAuth(): void
 {
     if (!isLoggedIn()) {
-        header('Location: /src/app/(public)/auth/login/index.php');
+        header('Location: ' . appUrl('src/app/(public)/auth/login/'));
         exit;
     }
 }
@@ -25,7 +26,7 @@ function requireAuth(): void
 function requireGuest(): void
 {
     if (isLoggedIn()) {
-        header('Location: /src/app/dashboard/index.php');
+        header('Location: ' . appUrl('src/app/dashboard/'));
         exit;
     }
 }

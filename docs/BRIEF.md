@@ -122,7 +122,7 @@ Setelah FR diterima, bagian ini diperbarui dan ruang lingkup, metrik, serta ranc
 | Aspek | Ketentuan |
 | --- | --- |
 | Platform | Aplikasi web; dijalankan secara lokal dengan Laragon; didukung browser modern |
-| Teknologi | PHP 8.1+, MySQL 8, PDO; tanpa framework dan tanpa Composer |
+| Teknologi | PHP 8.1+, MySQL 8, PDO; tanpa framework backend dan tanpa Composer; Tailwind CSS v4 CDN dan Reicon CDN untuk tampilan; `globals.css` untuk token/tema dan `components.css` untuk komponen UI |
 | Keamanan | Prepared statement untuk semua input pengguna, validasi input, escape output HTML, `password_hash()` untuk password, serta perlindungan session/CSRF pada fitur yang membutuhkannya |
 | Privasi | Demo memakai data dummy; tidak memakai data keuangan nyata; kumpulkan data pribadi seminimal mungkin |
 | Integritas data | Gunakan foreign key, validasi angka dan tanggal, serta transaksi database untuk perubahan yang melibatkan beberapa tabel |

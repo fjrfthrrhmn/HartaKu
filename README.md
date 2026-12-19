@@ -8,13 +8,16 @@ Status saat ini: **boilerplate siap**, fitur inti menunggu Functional Requiremen
 
 - PHP 8.1+ dengan PDO
 - MySQL 8 (`utf8mb4`)
-- HTML dan CSS native, tanpa framework dan tanpa Composer
+- HTML semantik, Tailwind CSS v4 (browser CDN), dan Reicon (CDN)
+- PHP tanpa framework backend dan tanpa Composer
 
 ## Struktur Proyek
 
 ```text
 HartaKu/
-├── assets/css/app.css             # Gaya halaman (token dari design system)
+├── src/assets/css/globals.css     # Token dan tema dari design system
+├── src/assets/css/components.css  # Komponen UI reusable
+├── src/assets/js/auth.js          # Toggle kata sandi
 ├── config/
 │   ├── database.example.php       # Contoh konfigurasi database
 │   ├── database.local.php         # Konfigurasi lokal (tidak ikut Git)

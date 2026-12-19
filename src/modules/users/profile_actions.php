@@ -5,6 +5,7 @@ require_once __DIR__ . '/../../config/session.php';
 require_once __DIR__ . '/../../shared/csrf.php';
 require_once __DIR__ . '/../../shared/flash.php';
 require_once __DIR__ . '/../../shared/auth_guard.php';
+require_once __DIR__ . '/../../shared/url.php';
 require_once __DIR__ . '/user_service.php';
 
 /**
@@ -42,7 +43,7 @@ function handleProfileActions(): void
         }
         $_SESSION['user_name'] = $result['name'];
         setFlash('success', 'Profil berhasil diperbarui.');
-        header('Location: /src/app/dashboard/profile/index.php');
+        header('Location: ' . appUrl('src/app/dashboard/profile/'));
         exit;
     }
 
@@ -53,7 +54,7 @@ function handleProfileActions(): void
             return;
         }
         setFlash('success', 'Password berhasil diubah.');
-        header('Location: /src/app/dashboard/profile/index.php');
+        header('Location: ' . appUrl('src/app/dashboard/profile/'));
         exit;
     }
 

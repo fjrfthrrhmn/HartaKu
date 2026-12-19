@@ -4,6 +4,7 @@ require_once __DIR__ . '/../../config/database.php';
 require_once __DIR__ . '/../../config/session.php';
 require_once __DIR__ . '/../../shared/csrf.php';
 require_once __DIR__ . '/../../shared/flash.php';
+require_once __DIR__ . '/../../shared/url.php';
 require_once __DIR__ . '/auth_service.php';
 
 /**
@@ -30,7 +31,7 @@ function handleLogin(): void
     $user = authenticateUser(getConnection(), $email, $password);
 
     if ($user === null) {
-        setFlash('error', 'Email atau password salah.');
+        setFlash('error', 'Alamat email atau kata sandi salah.');
         $_SESSION['old_login'] = ['email' => normalizeEmail($email)];
         return;
     }
@@ -39,6 +40,6 @@ function handleLogin(): void
     $_SESSION['user_id'] = (int) $user['id'];
     $_SESSION['user_name'] = $user['nama'];
     unset($_SESSION['old_login']);
-    header('Location: /src/app/dashboard/index.php');
+    header('Location: ' . appUrl('src/app/dashboard/'));
     exit;
 }

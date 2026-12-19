@@ -3,6 +3,7 @@
 require_once __DIR__ . '/../../shared/auth_guard.php';
 require_once __DIR__ . '/../../shared/csrf.php';
 require_once __DIR__ . '/../../shared/view.php';
+require_once __DIR__ . '/../../shared/url.php';
 require_once __DIR__ . '/../../config/session.php';
 
 requireAuth();
@@ -24,11 +25,11 @@ $name = $_SESSION['user_name'] ?? 'Pengguna';
 
     <nav>
         <ul>
-            <li><a href="/src/app/dashboard/profile/index.php">Profil</a></li>
+            <li><a href="<?= e(appUrl('src/app/dashboard/profile/')) ?>">Profil</a></li>
         </ul>
     </nav>
 
-    <form method="post" action="/src/app/(public)/auth/logout/index.php">
+    <form method="post" action="<?= e(appUrl('src/app/(public)/auth/logout/')) ?>">
         <input type="hidden" name="csrf_token" value="<?= e(csrfToken()) ?>">
         <button type="submit">Keluar</button>
     </form>

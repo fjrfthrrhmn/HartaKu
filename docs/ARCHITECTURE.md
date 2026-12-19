@@ -9,7 +9,7 @@
 
 ## 1. Konteks Sistem
 
-HartaKu adalah aplikasi web **monolith modular**. Artinya: semua bagian aplikasi (tampilan, aturan bisnis, dan akses database) masih berada dalam satu proyek PHP yang sama, tetapi dibagi menjadi folder-folder kecil menurut domain/fitur. Tidak ada backend terpisah dan tidak ada API eksternal.
+HartaKu adalah aplikasi web **monolith modular**. Artinya: semua bagian aplikasi (tampilan, aturan bisnis, dan akses database) masih berada dalam satu proyek PHP yang sama, tetapi dibagi menjadi folder-folder kecil menurut domain/fitur. Tidak ada backend terpisah dan tidak ada API eksternal. Aset tampilan dari CDN (Tailwind CSS dan Reicon) diizinkan.
 
 ```text
 Pengguna (Browser)
@@ -33,11 +33,12 @@ Basis Data (MariaDB / MySQL — hartaku)
 
 | Komponen | Teknologi | Keterangan |
 | --- | --- | --- |
-| Bahasa | PHP 8.1+ | Tanpa framework dan tanpa Composer |
+| Bahasa | PHP 8.1+ | Tanpa framework backend dan tanpa Composer |
 | Database | MariaDB / MySQL 8 (`utf8mb4`) | Database bernama `hartaku`, lewat Laragon |
 | Akses data | PDO | Wajib prepared statement untuk semua input pengguna |
-| Tampilan | HTML dan CSS native | Tanpa library JavaScript; token warna mengikuti `docs/DESIGN_SYSTEM.md` |
-| Gaya | `src/assets/css/app.css` | Berisi token CSS dari design system |
+| Tampilan | HTML semantik + Tailwind CSS v4 (browser CDN) | Kelas utilitas dikompilasi di browser; token mengikuti `docs/DESIGN_SYSTEM.md` |
+| Gaya | `src/assets/css/globals.css` + `components.css` + Tailwind CDN | Token dan tema system di `globals.css`; komponen reusable di `components.css`; utilitas dari CDN |
+| Ikon | Reicon (CDN) | Elemen `<re-icon>` pada toggle kata sandi dan notifikasi; wajib `aria-label` |
 | Autentikasi | Session PHP + `password_hash()` / `password_verify()` | Password tidak pernah disimpan sebagai teks asli (BR-11) |
 | Konfigurasi | `src/config/database.php` | Fungsi `getConnection()` yang mengembalikan objek PDO |
 | Skema & data awal | `database/schema.sql` | Berisi 6 tabel + data dummy akun demo |
@@ -125,7 +126,7 @@ HartaKu/
 │   │   └── analytics/              # Analisis pengeluaran (FR-29 s.d. FR-32)
 │   ├── shared/                     # Kode bersama lintas modul (layout, helper tampilan)
 │   ├── config/                     # Koneksi database dan bootstrap session
-│   └── assets/css/                 # app.css (token design system)
+│   └── assets/                     # css/globals.css (token+tema+style sematic), css/components.css (style design components), js/auth.js (server side)
 ├── index.php                       # Halaman awal / splash
 └── README.md                       # Cara menjalankan dan konvensi kode
 ```

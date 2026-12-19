@@ -4,6 +4,7 @@ require_once __DIR__ . '/../../config/database.php';
 require_once __DIR__ . '/../../config/session.php';
 require_once __DIR__ . '/../../shared/csrf.php';
 require_once __DIR__ . '/../../shared/flash.php';
+require_once __DIR__ . '/../../shared/url.php';
 require_once __DIR__ . '/auth_service.php';
 
 /**
@@ -38,6 +39,6 @@ function handleRegister(): void
 
     unset($_SESSION['old_register']);
     setFlash('success', 'Registrasi berhasil. Silakan masuk.');
-    header('Location: /src/app/(public)/auth/login/index.php');
+    header('Location: ' . appUrl('src/app/(public)/auth/login/'));
     exit;
 }
