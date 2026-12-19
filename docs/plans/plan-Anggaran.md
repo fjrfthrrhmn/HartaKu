@@ -1,9 +1,9 @@
 ﻿# Implementation Plan
 
 **Task:** `Domain Anggaran (FR-16 s.d. FR-19) — rencana implementasi dan strategi pengujian`
-**Status:** `DRAFT`
+**Status:** `DONE`
 **Created:** `2026-12-18`
-**Updated:** `2026-12-18`
+**Updated:** `2026-12-19`
 
 ## 1. Discovery
 
@@ -245,21 +245,21 @@
 
 | Phase | Status | Actual Changes | Validation |
 |---|---|---|---|
-| 1 | PENDING | - | - |
-| 2 | PENDING | - | - |
-| 3 | PENDING | - | - |
-| 4 | PENDING | - | - |
-| 5 | PENDING | - | - |
+| 1 | DONE | `budget_repository.php`, `budget_service.php` (agregasi realisasi, sisa/`is_over`, validasi BR-05/BR-06/BR-07, tangkap PDOException 23000) | `php -l` lolos |
+| 2 | DONE | `budget_actions.php` (auth/CSRF/flash/redirect dengan periode terpilih, state filter/edit) | `php -l` lolos; E2E CSRF/auth PASS |
+| 3 | DONE | `src/app/dashboard/budgets/index.php` (filter periode, daftar realisasi/sisa/status, form tambah/ubah/hapus); link Anggaran di dasbor | `php -l` lolos; uji manual via E2E PASS |
+| 4 | DONE | `tests/e2e-anggaran.php` (44 skenario FR-16 s.d. FR-19) | Exit 0, semua PASS |
+| 5 | DONE | Verifikasi SQL/CSRF/`e()`/BOM; regresi pengguna, dasbor, analisis, target tabungan, transaksi | Semua PASS tanpa FAIL |
 
-**Deviations:** belum ada.
+**Deviations:** Script test ditempatkan di `tests/` mengikuti konvensi proyek di `AGENTS.md` (bukan `test/` pada Q-01). Setup data uji via registrasi user test sementara + insert kategori/transaksi via PDO. Cleanup menghapus anggaran dan transaksi sebelum user karena FK kategori `RESTRICT`.
 
 ## 10. Final Report
 
-- **Summary:** belum dieksekusi (plan only).
-- **Files Changed:** belum ada.
-- **Validation:** belum ada.
-- **Limitations:** plan disusun tanpa mengubah source code / tanpa membuat test script.
-- **Remaining Work:** implementasi Phase 1–5 setelah plan disetujui.
+- **Summary:** Domain Anggaran FR-16 s.d. FR-19 terimplementasi end-to-end (daftar per periode dengan realisasi/sisa/penanda melebihi anggaran, tambah, ubah, hapus).
+- **Files Changed:** `src/modules/budgets/budget_repository.php`, `src/modules/budgets/budget_service.php`, `src/modules/budgets/budget_actions.php`, `src/app/dashboard/budgets/index.php`, `src/app/dashboard/index.php`, `tests/e2e-anggaran.php`, `docs/plans/plan-Anggaran.md`.
+- **Validation:** `php -l` semua file baru/diubah lolos (container `lerd-php85-fpm`); `tests/e2e-anggaran.php` 44 PASS exit 0 di `http://hartaku.test`; regresi `e2e-pengguna`, `e2e-dasbor`, `e2e-analisis`, `e2e-target-tabungan`, `e2e-transaksi` PASS; tidak ada SQL/BOM di halaman anggaran; cleanup bersih (0 user uji tersisa).
+- **Limitations:** Ubah anggaran boleh mengganti kategori/bulan/tahun selama lolos BR-05/BR-06 (default Q-02); sisa negatif ditampilkan apa adanya disertai penanda "Melebihi anggaran" (default Q-03); tidak ada notifikasi/copy anggaran antar bulan (out of scope).
+- **Remaining Work:** tidak ada untuk FR-16 s.d. FR-19.
 - **Commit:** `feat(budgets): implement budget domain (FR-16-FR-19)` (usulan saat implementasi).
 
 ## 11. Assumptions & Open Questions
