@@ -21,11 +21,16 @@ function normalizeCategoryTypeFilter(?string $type): string
  * @param PDO $pdo Koneksi database.
  * @param int $userId ID user.
  * @param string $type Filter tipe ('pemasukan', 'pengeluaran', atau kosong untuk semua).
- * @return array{items:array<int, array{id:int, user_id:int, nama:string, tipe:string, transaction_count:int, budget_count:int}>, summary:array{total:int, pemasukan:int, pengeluaran:int}} Daftar terfilter dan ringkasan seluruh kategori.
+ * @param int|null $month Bulan untuk total transaksi (default: bulan berjalan).
+ * @param int|null $year Tahun untuk total transaksi (default: tahun berjalan).
+ * @return array{items:array<int, array{id:int, user_id:int, nama:string, tipe:string, transaction_count:int, budget_count:int, total_bulan:float}>, summary:array{total:int, pemasukan:int, pengeluaran:int}} Daftar terfilter dan ringkasan seluruh kategori.
  */
-function getCategoryListForUser(PDO $pdo, int $userId, string $type = ''): array
+function getCategoryListForUser(PDO $pdo, int $userId, string $type = '', ?int $month = null, ?int $year = null): array
 {
-    $all = listCategoriesWithUsage($pdo, $userId);
+    $now = new DateTimeImmutable();
+    $month = $month ?? (int) $now->format('n');
+    $year = $year ?? (int) $now->format('Y');
+    $all = listCategoriesWithUsage($pdo, $userId, $month, $year);
     $summary = ['total' => count($all), 'pemasukan' => 0, 'pengeluaran' => 0];
     $items = [];
 

@@ -22,7 +22,7 @@ $old = $_SESSION['old_register'] ?? ['nama' => '', 'email' => ''];
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Daftar Akun - HartaKu</title>
 
-    <link rel="icon" type="image/png" href="../../../../../public/logo.png" />
+    <link rel="icon" type="image/png" href="<?= e(appUrl('public/logo.png')) ?>" />
     <link rel="stylesheet" href="../../../../assets/css/globals.css">
 
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
@@ -44,7 +44,7 @@ $old = $_SESSION['old_register'] ?? ['nama' => '', 'email' => ''];
             <form method="post" action="" class="flex w-full max-w-md flex-col">
                 <input type="hidden" name="csrf_token" value="<?= e(csrfToken()) ?>">
                 <div class="mb-8 inline-flex w-fit items-center rounded-3xl">
-                    <img src="../../../../../public/logo.png" alt="Logo HartaKu" class="size-16 md:size-20 w-auto object-contain shadow-md rounded-3xl border-4">
+                    <img src="<?= e(appUrl('public/logo.png')) ?>" alt="Logo HartaKu" class="size-16 md:size-20 w-auto object-contain shadow-md rounded-3xl border-4">
                 </div>
 
                 <div class="mb-8">

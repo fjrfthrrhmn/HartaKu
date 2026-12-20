@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 
 require_once __DIR__ . '/../../../shared/auth_guard.php';
 require_once __DIR__ . '/../../../shared/csrf.php';
@@ -70,7 +70,7 @@ $totalRemaining = $totalLimit - $totalRealisation;
     <meta name="color-scheme" content="light dark">
     <title>Anggaran - HartaKu</title>
 
-    <link rel="icon" type="image/png" href="../../../../public/logo.png" />
+    <link rel="icon" type="image/png" href="<?= e(appUrl('public/logo.png')) ?>" />
     <link rel="stylesheet" href="../../../assets/css/globals.css">
 
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>

@@ -14,8 +14,8 @@ function appNavItems(string $current): array
 {
     $items = [
         ['key' => 'dashboard', 'label' => 'Dasbor', 'path' => 'src/app/dashboard/index.php', 'icon' => 'home'],
-        ['key' => 'transactions', 'label' => 'Transaksi', 'path' => 'src/app/dashboard/transactions/index.php', 'icon' => 'receipt-text'],
         ['key' => 'categories', 'label' => 'Kategori', 'path' => 'src/app/dashboard/categories/index.php', 'icon' => 'layers'],
+        ['key' => 'transactions', 'label' => 'Transaksi', 'path' => 'src/app/dashboard/transactions/index.php', 'icon' => 'receipt-text'],
         ['key' => 'budgets', 'label' => 'Anggaran', 'path' => 'src/app/dashboard/budgets/index.php', 'icon' => 'wallet'],
         ['key' => 'goals', 'label' => 'Target Tabungan', 'path' => 'src/app/dashboard/goals/index.php', 'icon' => 'target'],
         ['key' => 'analytics', 'label' => 'Analisis', 'path' => 'src/app/dashboard/analytics/index.php', 'icon' => 'chart-pie'],
@@ -97,9 +97,12 @@ function renderAppSidebar(string $current): void
         <div class="flex items-center justify-between">
             <a href="<?= e(appUrl('src/app/dashboard/index.php')) ?>" class="flex items-center gap-2.5 text-base font-semibold no-underline">
                 <span class="b-pri grid size-8 place-items-center rounded-lg">
-                    <img src="../../public/logo.png" alt="" srcset="">
+                    <img src="<?= e(appUrl('public/logo.png')) ?>" alt="Logo HartaKu" class="">
                 </span>
-                HartaKu
+                <div class="flex flex-col">
+                    HartaKu
+                    <small class="text-[var(--muted-foreground)] font-normal">Lorem ipsum dolor</small>
+                </div>
             </a>
         </div>
 

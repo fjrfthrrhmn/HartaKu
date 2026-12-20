@@ -1,9 +1,10 @@
-<?php
+﻿<?php
 
 require_once __DIR__ . '/../../config/session.php';
 require_once __DIR__ . '/../../shared/auth_guard.php';
 require_once __DIR__ . '/../../shared/csrf.php';
 require_once __DIR__ . '/../../shared/flash.php';
+require_once __DIR__ . '/../../shared/url.php';
 require_once __DIR__ . '/transaction_service.php';
 
 /**
@@ -47,7 +48,7 @@ function handleTransactionActions(PDO $pdo, int $userId): array
                 return $state;
             }
             setFlash('success', 'Transaksi berhasil ditambahkan.');
-            header('Location: /src/app/dashboard/transactions/index.php');
+            header('Location: ' . appUrl('src/app/dashboard/transactions/index.php'));
             exit;
         }
 
@@ -59,7 +60,7 @@ function handleTransactionActions(PDO $pdo, int $userId): array
                 return $state;
             }
             setFlash('success', 'Transaksi berhasil diperbarui.');
-            header('Location: /src/app/dashboard/transactions/index.php');
+            header('Location: ' . appUrl('src/app/dashboard/transactions/index.php'));
             exit;
         }
 
@@ -70,7 +71,7 @@ function handleTransactionActions(PDO $pdo, int $userId): array
                 return $state;
             }
             setFlash('success', 'Transaksi berhasil dihapus.');
-            header('Location: /src/app/dashboard/transactions/index.php');
+            header('Location: ' . appUrl('src/app/dashboard/transactions/index.php'));
             exit;
         }
 
@@ -82,7 +83,7 @@ function handleTransactionActions(PDO $pdo, int $userId): array
         $transaction = findTransactionById($pdo, (int) $_GET['edit'], $userId);
         if ($transaction === null) {
             setFlash('error', 'Transaksi tidak ditemukan.');
-            header('Location: /src/app/dashboard/transactions/index.php');
+            header('Location: ' . appUrl('src/app/dashboard/transactions/index.php'));
             exit;
         }
         $state['editing'] = $transaction;
@@ -96,3 +97,4 @@ function handleTransactionActions(PDO $pdo, int $userId): array
 
     return $state;
 }
+

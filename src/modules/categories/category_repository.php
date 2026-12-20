@@ -25,31 +25,37 @@ function listCategoriesByUser(PDO $pdo, int $userId): array
 }
 
 /**
- * Mengambil daftar kategori milik user beserta jumlah pemakaiannya pada transaksi dan anggaran.
+ * Mengambil daftar kategori milik user beserta jumlah pemakaannya dan total transaksi bulan berjalan.
  *
  * @param PDO $pdo Koneksi database.
  * @param int $userId ID user pemilik.
- * @return array<int, array{id:int, user_id:int, nama:string, tipe:string, transaction_count:int, budget_count:int}> Daftar kategori beserta pemakaian.
+ * @param int $month Bulan (1-12) untuk total transaksi.
+ * @param int $year Tahun untuk total transaksi.
+ * @return array<int, array{id:int, user_id:int, nama:string, tipe:string, transaction_count:int, budget_count:int, total_bulan:float}> Daftar kategori beserta pemakaian.
  */
-function listCategoriesWithUsage(PDO $pdo, int $userId): array
+function listCategoriesWithUsage(PDO $pdo, int $userId, int $month, int $year): array
 {
     $stmt = $pdo->prepare(
         'SELECT c.id, c.user_id, c.nama, c.tipe,
                 (SELECT COUNT(*) FROM transactions t
                   WHERE t.category_id = c.id AND t.user_id = c.user_id) AS transaction_count,
+                (SELECT COALESCE(SUM(t2.jumlah), 0) FROM transactions t2
+                  WHERE t2.category_id = c.id AND t2.user_id = c.user_id
+                    AND MONTH(t2.tanggal) = :month AND YEAR(t2.tanggal) = :year) AS total_bulan,
                 (SELECT COUNT(*) FROM budgets b
                   WHERE b.category_id = c.id AND b.user_id = c.user_id) AS budget_count
            FROM categories c
           WHERE c.user_id = :user_id
           ORDER BY c.tipe ASC, c.nama ASC'
     );
-    $stmt->execute(['user_id' => $userId]);
+    $stmt->execute(['user_id' => $userId, 'month' => $month, 'year' => $year]);
 
     $rows = [];
     foreach ($stmt->fetchAll() as $row) {
         $rows[] = normalizeCategoryRow($row) + [
             'transaction_count' => (int) $row['transaction_count'],
             'budget_count' => (int) $row['budget_count'],
+            'total_bulan' => (float) $row['total_bulan'],
         ];
     }
 

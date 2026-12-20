@@ -34,7 +34,7 @@ $openDrawer = isset($_GET['drawer']) && $_GET['drawer'] === 'password';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Profil - HartaKu</title>
-    <link rel="icon" type="image/png" href="../../../../public/logo.png" />
+    <link rel="icon" type="image/png" href="<?= e(appUrl('public/logo.png')) ?>" />
     <link rel="stylesheet" href="../../../assets/css/globals.css">
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <script src="https://unpkg.com/reicon/cdn/reicon.js" defer></script>

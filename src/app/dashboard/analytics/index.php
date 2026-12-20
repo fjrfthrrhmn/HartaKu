@@ -117,7 +117,7 @@ $periodIso = sprintf('%04d-%02d', $period['year'], $period['month']);
     <meta name="color-scheme" content="light dark">
     <title>Analisis Pengeluaran - HartaKu</title>
 
-    <link rel="icon" type="image/png" href="../../../../public/logo.png" />
+    <link rel="icon" type="image/png" href="<?= e(appUrl('public/logo.png')) ?>" />
     <link rel="stylesheet" href="../../../assets/css/globals.css">
 
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>

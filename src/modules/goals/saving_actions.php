@@ -1,9 +1,10 @@
-<?php
+﻿<?php
 
 require_once __DIR__ . '/../../config/session.php';
 require_once __DIR__ . '/../../shared/auth_guard.php';
 require_once __DIR__ . '/../../shared/csrf.php';
 require_once __DIR__ . '/../../shared/flash.php';
+require_once __DIR__ . '/../../shared/url.php';
 require_once __DIR__ . '/goal_service.php';
 
 /**
@@ -48,6 +49,7 @@ function handleSavingActions(PDO $pdo, int $userId, int $goalId): array
     }
 
     setFlash('success', 'Setoran berhasil ditambahkan.');
-    header('Location: /src/app/dashboard/goals/savings/index.php?goal_id=' . $goalId);
+    header('Location: ' . appUrl('src/app/dashboard/goals/savings/index.php') . '?goal_id=' . $goalId);
     exit;
 }
+

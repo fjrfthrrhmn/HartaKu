@@ -1,9 +1,10 @@
-<?php
+﻿<?php
 
 require_once __DIR__ . '/../../config/session.php';
 require_once __DIR__ . '/../../shared/auth_guard.php';
 require_once __DIR__ . '/../../shared/csrf.php';
 require_once __DIR__ . '/../../shared/flash.php';
+require_once __DIR__ . '/../../shared/url.php';
 require_once __DIR__ . '/budget_service.php';
 
 /**
@@ -52,7 +53,7 @@ function handleBudgetActions(PDO $pdo, int $userId): array
                 return $state;
             }
             setFlash('success', 'Anggaran berhasil ditambahkan.');
-            header('Location: /src/app/dashboard/budgets/index.php' . $periodQuery);
+            header('Location: ' . appUrl('src/app/dashboard/budgets/index.php') . $periodQuery);
             exit;
         }
 
@@ -64,7 +65,7 @@ function handleBudgetActions(PDO $pdo, int $userId): array
                 return $state;
             }
             setFlash('success', 'Anggaran berhasil diperbarui.');
-            header('Location: /src/app/dashboard/budgets/index.php' . $periodQuery);
+            header('Location: ' . appUrl('src/app/dashboard/budgets/index.php') . $periodQuery);
             exit;
         }
 
@@ -84,7 +85,7 @@ function handleBudgetActions(PDO $pdo, int $userId): array
                 return $state;
             }
             setFlash('success', 'Anggaran berhasil dihapus.');
-            header('Location: /src/app/dashboard/budgets/index.php?month=' . $deletePeriod['month'] . '&year=' . $deletePeriod['year']);
+            header('Location: ' . appUrl('src/app/dashboard/budgets/index.php') . '?month=' . $deletePeriod['month'] . '&year=' . $deletePeriod['year']);
             exit;
         }
 
@@ -96,7 +97,7 @@ function handleBudgetActions(PDO $pdo, int $userId): array
         $budget = findBudgetById($pdo, (int) $_GET['edit'], $userId);
         if ($budget === null) {
             setFlash('error', 'Anggaran tidak ditemukan.');
-            header('Location: /src/app/dashboard/budgets/index.php?month=' . $state['filters']['month'] . '&year=' . $state['filters']['year']);
+            header('Location: ' . appUrl('src/app/dashboard/budgets/index.php') . '?month=' . $state['filters']['month'] . '&year=' . $state['filters']['year']);
             exit;
         }
         $state['editing'] = $budget;
@@ -110,3 +111,4 @@ function handleBudgetActions(PDO $pdo, int $userId): array
 
     return $state;
 }
+

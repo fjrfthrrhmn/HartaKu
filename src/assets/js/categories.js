@@ -38,6 +38,8 @@ function initCategoryDialog(dialog) {
     });
   });
 
+
+
   dialog.querySelectorAll("[data-close-dialog]").forEach((button) => {
     button.addEventListener("click", () => {
       if (dialog.open) {
@@ -50,6 +52,11 @@ function initCategoryDialog(dialog) {
     if (event.target === dialog && dialog.open) {
       dialog.close();
     }
+  });
+
+  dialog.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    dialog.close();
   });
 
   dialog.addEventListener("close", () => {
@@ -156,6 +163,61 @@ function initCategoryDeleteDialog(dialog) {
   });
 }
 
+function initCategoryMenus() {
+  const closeAll = (except) => {
+    document.querySelectorAll("[data-menu-toggle]").forEach((button) => {
+      const menu = button.nextElementSibling;
+      if (!(menu instanceof HTMLElement) || menu === except) return;
+      menu.classList.remove("show");
+      button.setAttribute("aria-expanded", "false");
+    });
+  };
+
+  document.querySelectorAll("[data-menu-toggle]").forEach((button) => {
+    const menu = button.nextElementSibling;
+    if (!(menu instanceof HTMLElement)) return;
+    button.addEventListener("click", (event) => {
+      event.preventDefault();
+      const willOpen = !menu.classList.contains("show");
+      closeAll();
+      menu.classList.toggle("show", willOpen);
+      button.setAttribute("aria-expanded", willOpen ? "true" : "false");
+    });
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!(event.target instanceof Element)) return;
+    if (event.target.closest("[data-menu-toggle]") || event.target.closest(".menu")) return;
+    closeAll();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeAll();
+  });
+}
+
+function initCategorySearch() {
+  const input = document.getElementById("category-search");
+  const grid = document.getElementById("categories-grid");
+  const empty = document.getElementById("category-search-empty");
+  if (!(input instanceof HTMLInputElement) || !(grid instanceof HTMLElement)) return;
+
+  const apply = () => {
+    const q = input.value.trim().toLowerCase();
+    let shown = 0;
+    grid.querySelectorAll("[data-name]").forEach((card) => {
+      const match = q === "" || (card.getAttribute("data-name") || "").includes(q);
+      card.classList.toggle("hidden", !match);
+      if (match) shown += 1;
+    });
+    if (empty instanceof HTMLElement) {
+      empty.classList.toggle("hidden", shown !== 0);
+    }
+  };
+
+  input.addEventListener("input", apply);
+}
+
 if (typeof HTMLDialogElement !== "undefined") {
   const categoryDialog = document.getElementById("category-dialog");
   if (categoryDialog instanceof HTMLDialogElement) {
@@ -167,3 +229,6 @@ if (typeof HTMLDialogElement !== "undefined") {
     initCategoryDeleteDialog(categoryDeleteDialog);
   }
 }
+
+initCategoryMenus();
+initCategorySearch();

@@ -1,9 +1,10 @@
-<?php
+﻿<?php
 
 require_once __DIR__ . '/../../config/session.php';
 require_once __DIR__ . '/../../shared/auth_guard.php';
 require_once __DIR__ . '/../../shared/csrf.php';
 require_once __DIR__ . '/../../shared/flash.php';
+require_once __DIR__ . '/../../shared/url.php';
 require_once __DIR__ . '/goal_service.php';
 
 /**
@@ -43,7 +44,7 @@ function handleGoalActions(PDO $pdo, int $userId): array
                 return $state;
             }
             setFlash('success', 'Target tabungan berhasil ditambahkan.');
-            header('Location: /src/app/dashboard/goals/index.php');
+            header('Location: ' . appUrl('src/app/dashboard/goals/index.php'));
             exit;
         }
 
@@ -55,7 +56,7 @@ function handleGoalActions(PDO $pdo, int $userId): array
                 return $state;
             }
             setFlash('success', 'Target tabungan berhasil diperbarui.');
-            header('Location: /src/app/dashboard/goals/index.php');
+            header('Location: ' . appUrl('src/app/dashboard/goals/index.php'));
             exit;
         }
 
@@ -66,7 +67,7 @@ function handleGoalActions(PDO $pdo, int $userId): array
                 return $state;
             }
             setFlash('success', 'Target tabungan berhasil dihapus.');
-            header('Location: /src/app/dashboard/goals/index.php');
+            header('Location: ' . appUrl('src/app/dashboard/goals/index.php'));
             exit;
         }
 
@@ -78,7 +79,7 @@ function handleGoalActions(PDO $pdo, int $userId): array
         $goal = findGoalById($pdo, (int) $_GET['edit'], $userId);
         if ($goal === null) {
             setFlash('error', 'Target tabungan tidak ditemukan.');
-            header('Location: /src/app/dashboard/goals/index.php');
+            header('Location: ' . appUrl('src/app/dashboard/goals/index.php'));
             exit;
         }
         $state['editing'] = $goal;
@@ -91,3 +92,4 @@ function handleGoalActions(PDO $pdo, int $userId): array
 
     return $state;
 }
+

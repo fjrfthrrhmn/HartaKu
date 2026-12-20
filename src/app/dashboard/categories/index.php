@@ -1,4 +1,4 @@
-ï»¿<?php
+<?php
 
 require_once __DIR__ . '/../../../shared/auth_guard.php';
 require_once __DIR__ . '/../../../shared/csrf.php';
@@ -28,6 +28,29 @@ $categories = $data['items'];
 $summary = $data['summary'];
 $error = getFlash('error');
 $success = getFlash('success');
+
+$now = new DateTimeImmutable();
+$periodLabel = [
+    1 => 'Januari', 2 => 'Februari', 3 => 'Maret', 4 => 'April', 5 => 'Mei', 6 => 'Juni',
+    7 => 'Juli', 8 => 'Agustus', 9 => 'September', 10 => 'Oktober', 11 => 'November', 12 => 'Desember',
+][(int) $now->format('n')] . ' ' . $now->format('Y');
+$categoryGradients = [
+    ['#1d4ed8', '#22d3ee'],
+    ['#6d28d9', '#e879f9'],
+    ['#047857', '#4ade80'],
+    ['#b45309', '#fbbf24'],
+    ['#be123c', '#fb7185'],
+    ['#0369a1', '#7dd3fc'],
+    ['#a21caf', '#f0abfc'],
+];
+$formatRupiah = static function (float $amount): string {
+    $formatted = 'Rp ' . number_format($amount, 2, ',', '.');
+    $pos = strrpos($formatted, ',');
+    if ($pos === false) {
+        return $formatted;
+    }
+    return substr($formatted, 0, $pos) . '<span class="text-white/40">' . substr($formatted, $pos) . '</span>';
+};
 
 $baseCategoryUrl = appUrl('src/app/dashboard/categories/index.php');
 $filterQuery = $filterType !== '' ? '?type=' . $filterType : '';
@@ -59,7 +82,7 @@ $typeTabs = [
     <meta name="color-scheme" content="light dark">
     <title>Kategori - HartaKu</title>
 
-    <link rel="icon" type="image/png" href="../../../../public/logo.png" />
+    <link rel="icon" type="image/png" href="<?= e(appUrl('public/logo.png')) ?>" />
     <link rel="stylesheet" href="../../../assets/css/globals.css">
 
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
@@ -152,21 +175,26 @@ $typeTabs = [
             </section>
 
             <section aria-labelledby="categories-heading">
-                <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
+                <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
                     <h2 id="categories-heading" class="text-base font-semibold">Daftar Kategori</h2>
-                    <nav class="inline-flex flex-wrap gap-1 rounded-full bg-[var(--muted)] p-1" aria-label="Filter tipe kategori" id="category-filter">
-                        <?php foreach ($typeTabs as $value => $tab): ?>
-                            <?php $isActive = $filterType === $value; ?>
-                            <a
-                                href="<?= e($baseCategoryUrl . ($value !== '' ? '?type=' . $value : '')) ?>"
-                                class="tab"
-                                aria-selected="<?= $isActive ? 'true' : 'false' ?>"
-                                <?= $isActive ? ' aria-current="page"' : '' ?>>
-                                <?= e($tab['label']) ?>
-                                <span class="ml-1 font-mono text-xs tabular-nums opacity-70"><?= e((string) $tab['count']) ?></span>
-                            </a>
-                        <?php endforeach; ?>
-                    </nav>
+                    <div class="flex w-full flex-wrap items-center gap-3 sm:w-auto">
+                        <nav class="inline-flex flex-wrap gap-1 rounded-full bg-[var(--muted)] p-1" aria-label="Filter tipe kategori" id="category-filter">
+                            <?php foreach ($typeTabs as $value => $tab): ?>
+                                <?php $isActive = $filterType === $value; ?>
+                                <a
+                                    href="<?= e($baseCategoryUrl . ($value !== '' ? '?type=' . $value : '')) ?>"
+                                    class="tab"
+                                    aria-selected="<?= $isActive ? 'true' : 'false' ?>"
+                                    <?= $isActive ? ' aria-current="page"' : '' ?>>
+                                    <?= e($tab['label']) ?>
+                                    <span class="ml-1 font-mono text-xs tabular-nums opacity-70"><?= e((string) $tab['count']) ?></span>
+                                </a>
+                            <?php endforeach; ?>
+                        </nav>
+                        <div class="relative w-full sm:w-56">
+                            <input id="category-search" type="search" class="inp pl-9" placeholder="Cari kategori" aria-label="Cari kategori" autocomplete="off">
+                        </div>
+                    </div>
                 </div>
 
                 <?php if ($categories === []): ?>
@@ -193,85 +221,104 @@ $typeTabs = [
                         </a>
                     </div>
                 <?php else: ?>
-                    <div class="overflow-x-auto rounded-2xl border border-[var(--border)] bg-[var(--card)]">
-                        <table id="categories-list" class="w-full min-w-[40rem] text-sm">
-                            <caption class="sr-only">Daftar kategori pemasukan dan pengeluaran</caption>
-                            <thead class="bg-[var(--muted)] text-left text-xs text-[var(--muted-foreground)]">
-                                <tr>
-                                    <th scope="col" class="px-4 py-3 font-medium">ID</th>
-                                    <th scope="col" class="px-4 py-3 font-medium">Nama</th>
-                                    <th scope="col" class="px-4 py-3 font-medium">Tipe</th>
-                                    <th scope="col" class="px-4 py-3 font-medium">Penggunaan</th>
-                                    <th scope="col" class="px-4 py-3 text-right font-medium">Aksi</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-[var(--border)]">
-                                <?php $index = 1; ?>
-                                <?php foreach ($categories as $category): ?>
-                                    <?php
-                                    $isIncome = $category['tipe'] === 'pemasukan';
-                                    $typeLabel = $isIncome ? 'Pemasukan' : 'Pengeluaran';
-                                    $typeClass = $isIncome ? 'bdg bd-ok' : 'bdg bd-er';
-                                    $typeIcon = $isIncome ? 'arrow-right-up' : 'arrow-right-down';
-                                    $iconClass = $isIncome ? 'text-emerald-500' : 'text-rose-500';
-                                    $isUsed = $category['transaction_count'] > 0 || $category['budget_count'] > 0;
-                                    $usageText = $category['transaction_count'] . ' transaksi, ' . $category['budget_count'] . ' anggaran';
-                                    $deleteLabel = $category['nama'] . ' (' . $typeLabel . ')';
-                                    ?>
-                                    <tr class="hover:bg-[var(--accent)]" data-category-id="<?= e((string) $category['id']) ?>">
-                                        <td class="whitespace-nowrap px-4 py-3 font-mono text-xs tabular-nums text-[var(--muted-foreground)]"><?= e((string) $index++) ?></td>
-                                        <td data-field="nama" class="px-4 py-3">
-                                            <span class="inline-flex items-center gap-3">
-                                                <span class="grid size-8 shrink-0 place-items-center rounded-full bg-[var(--muted)] <?= e($iconClass) ?>" aria-hidden="true">
-                                                    <re-icon icon="<?= e($typeIcon) ?>" size="16"></re-icon>
-                                                </span>
-                                                <span class="font-medium"><?= e($category['nama']) ?></span>
-                                            </span>
-                                        </td>
-                                        <td data-field="tipe" class="whitespace-nowrap px-4 py-3">
-                                            <span class="<?= e($typeClass) ?>" data-type="<?= e($category['tipe']) ?>"><?= e($typeLabel) ?></span>
-                                        </td>
-                                        <td data-field="penggunaan" class="whitespace-nowrap px-4 py-3">
-                                            <?php if ($isUsed): ?>
-                                                <span class="text-[var(--muted-foreground)]"><?= e($usageText) ?></span>
-                                            <?php else: ?>
-                                                <span class="bdg bd-mu">Belum dipakai</span>
-                                            <?php endif; ?>
-                                        </td>
-                                        <td class="whitespace-nowrap px-4 py-3 text-right">
-                                            <div class="inline-flex items-center justify-end gap-1">
-                                                <a
-                                                    href="<?= e($baseCategoryUrl . '?edit=' . (string) $category['id'] . $editSuffix) ?>"
-                                                    class="btn b-gho ico"
-                                                    aria-label="Ubah kategori"
-                                                    title="Ubah">
-                                                    <re-icon icon="pen" size="16" aria-hidden="true"></re-icon>
-                                                    <span class="sr-only">Ubah</span>
-                                                </a>
-                                                <form method="post" action="" class="inline-flex">
-                                                    <input type="hidden" name="csrf_token" value="<?= e(csrfToken()) ?>">
-                                                    <input type="hidden" name="action" value="delete">
-                                                    <input type="hidden" name="category_id" value="<?= e((string) $category['id']) ?>">
-                                                    <input type="hidden" name="filter_type" value="<?= e($filterType) ?>">
-                                                    <button
-                                                        type="submit"
-                                                        class="btn b-gho ico"
-                                                        aria-label="Hapus kategori"
-                                                        title="<?= e($isUsed ? 'Tidak dapat dihapus: dipakai ' . $usageText . '.' : 'Hapus') ?>"
-                                                        <?= $isUsed ? ' disabled' : '' ?>
-                                                        data-delete-trigger
-                                                        data-category-label="<?= e($deleteLabel) ?>">
-                                                        <re-icon icon="trash" size="16" aria-hidden="true"></re-icon>
-                                                        <span class="sr-only">Hapus</span>
-                                                    </button>
-                                                </form>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                <?php endforeach; ?>
-                            </tbody>
-                        </table>
+                    <div id="categories-grid" class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                        <?php foreach ($categories as $index => $category): ?>
+                            <?php
+                            $isIncome = $category['tipe'] === 'pemasukan';
+                            $typeLabel = $isIncome ? 'Pemasukan' : 'Pengeluaran';
+                            $txCount = (int) $category['transaction_count'];
+                            $budgetCount = (int) $category['budget_count'];
+                            $isUsed = $txCount > 0 || $budgetCount > 0;
+                            $usageText = $txCount . ' transaksi, ' . $budgetCount . ' anggaran';
+                            $countLabel = $txCount > 0 ? $txCount . ' transaksi' : 'belum ada transaksi';
+                            $deleteLabel = $category['nama'] . ' (' . $typeLabel . ')';
+                            $gradient = $categoryGradients[$index % count($categoryGradients)];
+                            $transactionsUrl = appUrl('src/app/dashboard/transactions/index.php') . '?category_id=' . (int) $category['id'];
+                            $editUrl = $baseCategoryUrl . '?edit=' . (int) $category['id'] . $editSuffix;
+                            ?>
+                            <article
+                                class="rounded-[26px] bg-white dark:bg-zinc-950 p-2.5 text-white shadow-lg ring-2 ring-white/10 border border-[var(--border)]"
+                                data-category-id="<?= e((string) $category['id']) ?>"
+                                data-name="<?= e(mb_strtolower($category['nama'])) ?>">
+                                <div class="flex items-start justify-between gap-3 px-3.5 pb-3.5 pt-3">
+                                    <div class="min-w-0">
+                                        <h3 class="truncate text-xl font-medium text-[var(--foreground)]" data-field="nama"><?= e($category['nama']) ?></h3>
+                                        <p class="mt-0.5 text-sm text-[var(--foreground)]">
+                                            <span data-field="tipe" data-type="<?= e($category['tipe']) ?>"><?= e($typeLabel) ?></span>
+                                            · <?= e($countLabel) ?>
+                                        </p>
+                                        <p class="mt-1 text-xs text-zinc-500" data-field="penggunaan"><?= e($isUsed ? 'Dipakai di ' . $usageText . '.' : 'Belum dipakai di transaksi atau anggaran.') ?></p>
+                                    </div>
+                                    <div class="relative shrink-0">
+                                        <button
+                                            type="button"
+                                            class="grid size-9 place-items-center rounded-full bg-white/10 transition hover:bg-white/20"
+                                            data-menu-toggle
+                                            aria-haspopup="menu"
+                                            aria-expanded="false"
+                                            aria-label="Aksi <?= e($category['nama']) ?>">
+                                            <re-icon icon="menu" size="16" aria-hidden="true"></re-icon>
+                                        </button>
+                                        <div class="menu" role="menu">
+                                            <a role="menuitem" href="<?= e($transactionsUrl) ?>">
+                                                <re-icon icon="receipt-text" size="16" aria-hidden="true"></re-icon>
+                                                Lihat transaksi
+                                            </a>
+                                            <a role="menuitem" href="<?= e($editUrl) ?>">
+                                                <re-icon icon="pen" size="16" aria-hidden="true"></re-icon>
+                                                Ubah
+                                            </a>
+                                            <form method="post" action="" class="m-0">
+                                                <input type="hidden" name="csrf_token" value="<?= e(csrfToken()) ?>">
+                                                <input type="hidden" name="action" value="delete">
+                                                <input type="hidden" name="category_id" value="<?= e((string) $category['id']) ?>">
+                                                <input type="hidden" name="filter_type" value="<?= e($filterType) ?>">
+                                                <button
+                                                    type="submit"
+                                                    role="menuitem"
+                                                    class="text-[var(--destructive)]"
+                                                    <?= $isUsed ? ' disabled title="Tidak dapat dihapus: dipakai ' . e($usageText) . '."' : '' ?>
+                                                    data-delete-trigger
+                                                    data-category-label="<?= e($deleteLabel) ?>">
+                                                    <re-icon icon="trash" size="16" aria-hidden="true"></re-icon>
+                                                    Hapus
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="grain relative h-44 overflow-hidden rounded-[20px] p-5" style="background: radial-gradient(70% 90% at 88% 15%, <?= e($gradient[1]) ?>, transparent 70%), radial-gradient(60% 80% at 8% 100%, <?= e($gradient[1]) ?>99, transparent 70%), linear-gradient(135deg, <?= e($gradient[0]) ?>, color-mix(in oklab, <?= e($gradient[0]) ?> 55%, black));">
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex" aria-hidden="true">
+                                            <span class="size-7 rounded-full bg-white/90"></span>
+                                            <span class="-ml-3 size-7 rounded-full bg-white/25 ring-1 ring-white/50 backdrop-blur"></span>
+                                        </div>
+                                        <?php if ($isUsed): ?>
+                                            <span class="inline-flex items-center gap-1 rounded-full bg-white/20 px-2.5 py-0.5 text-xs font-medium text-white">Dipakai</span>
+                                        <?php else: ?>
+                                            <span class="inline-flex items-center gap-1 rounded-full bg-white/20 px-2.5 py-0.5 text-xs font-medium text-white">Belum dipakai</span>
+                                        <?php endif; ?>
+                                    </div>
+                                    <div class="absolute inset-x-5 bottom-5">
+                                        <p class="text-3xl font-light tracking-tight"><?= $formatRupiah((float) $category['total_bulan']) ?></p>
+                                        <p class="mt-0.5 text-sm text-white/80">Total <?= e($periodLabel) ?></p>
+                                    </div>
+                                </div>
+                            </article>
+                        <?php endforeach; ?>
+
+                        <a
+                            href="<?= e($createUrl) ?>"
+                            class="flex min-h-[18rem] flex-col items-center justify-center gap-2 rounded-[26px] text-sm text-[var(--muted-foreground)] transition hover:bg-[var(--accent)]"
+                            style="border: 1px dashed var(--input);"
+                            data-open-dialog="category-dialog">
+                            <span class="grid size-11 place-items-center rounded-full bg-[var(--muted)] text-[var(--foreground)]" aria-hidden="true">
+                                <re-icon icon="plus" size="20"></re-icon>
+                            </span>
+                            Tambah kategori
+                        </a>
                     </div>
+                    <p id="category-search-empty" class="mt-3 hidden text-sm text-[var(--muted-foreground)]" role="status">Tidak ada kategori yang cocok dengan pencarian.</p>
                     <p class="hint mt-2">Kategori yang sudah dipakai transaksi atau anggaran tidak dapat dihapus.</p>
                 <?php endif; ?>
             </section>

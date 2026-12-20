@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 
 require_once __DIR__ . '/../../../../shared/auth_guard.php';
 require_once __DIR__ . '/../../../../shared/csrf.php';
@@ -26,7 +26,7 @@ $pdo = getConnection();
 $data = $goalId > 0 ? getGoalSavingsForUser($pdo, $goalId, $userId) : null;
 if ($data === null) {
     setFlash('error', 'Target tabungan tidak ditemukan.');
-    header('Location: /src/app/dashboard/goals/index.php');
+    header('Location: ' . appUrl('src/app/dashboard/goals/index.php'));
     exit;
 }
 
@@ -62,14 +62,14 @@ $statusLabel = $goal['tercapai'] ? 'Tercapai' : 'Belum tercapai';
     <meta name="color-scheme" content="light dark">
     <title>Riwayat Setoran - HartaKu</title>
 
-    <link rel="icon" type="image/png" href="../../../../public/logo.png" />
-    <link rel="stylesheet" href="../../../assets/css/globals.css">
+    <link rel="icon" type="image/png" href="<?= e(appUrl('public/logo.png')) ?>" />
+    <link rel="stylesheet" href="../../../../assets/css/globals.css">
 
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <script src="https://unpkg.com/reicon/cdn/reicon.js" defer></script>
-    <script src="../../../assets/js/auth.js" defer></script>
-    <script src="../../../assets/js/sidebar.js" defer></script>
-    <script src="../../../assets/js/goals.js" defer></script>
+    <script src="../../../../assets/js/auth.js" defer></script>
+    <script src="../../../../assets/js/sidebar.js" defer></script>
+    <script src="../../../../assets/js/goals.js" defer></script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -251,4 +251,5 @@ $statusLabel = $goal['tercapai'] ? 'Tercapai' : 'Belum tercapai';
 </body>
 
 </html>
+
 
