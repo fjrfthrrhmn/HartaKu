@@ -154,48 +154,44 @@ $periodIso = sprintf('%04d-%02d', $period['year'], $period['month']);
 
             <section aria-labelledby="analytics-summary-heading" class="mb-4">
                 <h2 id="analytics-summary-heading" class="sr-only">Ringkasan analisis pengeluaran</h2>
-                <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                    <div class="card p-4">
-                        <div class="flex items-center justify-between gap-3">
-                            <span class="text-sm text-[var(--muted-foreground)]">Total pengeluaran periode</span>
-                            <span class="grid size-8 shrink-0 place-items-center rounded-full bg-[var(--muted)]" aria-hidden="true">
-                                <re-icon icon="course-down" size="16"></re-icon>
+                <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                    <div class="flex flex-col justify-between gap-4 rounded-xl bg-gradient-to-br from-rose-700 to-rose-400 p-4 shadow-md">
+                        <div class="flex items-start justify-between gap-3">
+                            <span class="text-sm font-medium text-white/90">Total pengeluaran periode</span>
+                            <span class="grid size-9 shrink-0 place-items-center rounded-full bg-white/20 text-white" aria-hidden="true">
+                                <re-icon icon="arrow-right-down" size="18"></re-icon>
                             </span>
                         </div>
-                        <b id="composition-total" class="mt-2 block font-mono text-xl tabular-nums text-rose-500"><?= e($formatRupiah($currentTotal)) ?></b>
-                        <p class="hint mt-1"><?= e($periodLabel) ?></p>
+                        <div>
+                            <b id="composition-total" class="block font-mono text-2xl font-semibold tracking-tight tabular-nums text-white"><?= e($formatRupiah($currentTotal)) ?></b>
+                            <p class="mt-2 text-xs text-[var(--primary-foreground)]">Total pengeluaran pada periode <?= e($periodLabel) ?> yang dipilih.</p>
+                        </div>
                     </div>
-                    <div class="card p-4">
-                        <div class="flex items-center justify-between gap-3">
-                            <span class="text-sm text-[var(--muted-foreground)]">Total bulan sebelumnya</span>
-                            <span class="grid size-8 shrink-0 place-items-center rounded-full bg-[var(--muted)]" aria-hidden="true">
-                                <re-icon icon="receipt" size="16"></re-icon>
+
+                    <div class="flex flex-col justify-between gap-4 rounded-xl bg-gradient-to-br from-slate-700 to-slate-400 p-4 shadow-md">
+                        <div class="flex items-start justify-between gap-3">
+                            <span class="text-sm font-medium text-white/90">Total bulan sebelumnya</span>
+                            <span class="grid size-9 shrink-0 place-items-center rounded-full bg-white/20 text-white" aria-hidden="true">
+                                <re-icon icon="receipt" size="18"></re-icon>
                             </span>
                         </div>
-                        <b id="previous-period-total" class="mt-2 block font-mono text-xl tabular-nums"><?= e($formatRupiah($previousTotal)) ?></b>
-                        <p class="hint mt-1"><?= e($previousPeriodLabel) ?></p>
+                        <div>
+                            <b id="previous-period-total" class="block font-mono text-2xl font-semibold tracking-tight tabular-nums text-white"><?= e($formatRupiah($previousTotal)) ?></b>
+                            <p class="mt-2 text-xs text-[var(--primary-foreground)]">Total pengeluaran <?= e($previousPeriodLabel) ?> sebagai pembanding.</p>
+                        </div>
                     </div>
-                    <div class="card p-4">
-                        <div class="flex items-center justify-between gap-3">
-                            <span class="text-sm text-[var(--muted-foreground)]">Selisih total</span>
-                            <span class="grid size-8 shrink-0 place-items-center rounded-full bg-[var(--muted)]" aria-hidden="true">
-                                <re-icon icon="<?= $totalTrend === 'turun' ? 'course-down' : 'course-up' ?>" size="16"></re-icon>
+
+                    <div class="flex flex-col justify-between gap-4 rounded-xl bg-gradient-to-br from-amber-600 to-amber-400 p-4 shadow-md">
+                        <div class="flex items-start justify-between gap-3">
+                            <span class="text-sm font-medium text-white/90">Selisih total</span>
+                            <span class="grid size-9 shrink-0 place-items-center rounded-full bg-white/20 text-white" aria-hidden="true">
+                                <re-icon icon="<?= $totalTrend === 'turun' ? 'arrow-right-down' : 'arrow-right-up' ?>" size="18"></re-icon>
                             </span>
                         </div>
-                        <b id="total-difference" class="mt-2 block font-mono text-xl tabular-nums"><?= e($formatRupiah($totalDifference)) ?></b>
-                        <p class="mt-1">
-                            <span class="<?= e($totalTrendClass) ?>"><?= e($totalTrendLabel) ?></span>
-                        </p>
-                    </div>
-                    <div class="card p-4">
-                        <div class="flex items-center justify-between gap-3">
-                            <span class="text-sm text-[var(--muted-foreground)]">Jumlah kategori</span>
-                            <span class="grid size-8 shrink-0 place-items-center rounded-full bg-[var(--muted)]" aria-hidden="true">
-                                <re-icon icon="layers" size="16"></re-icon>
-                            </span>
+                        <div>
+                            <b id="total-difference" class="block font-mono text-2xl font-semibold tracking-tight tabular-nums text-white"><?= e($formatRupiah($totalDifference)) ?></b>
+                            <p class="mt-2 text-xs text-[var(--primary-foreground)]">Selisih pengeluaran periode ini dibanding bulan sebelumnya.</p>
                         </div>
-                        <b id="composition-category-count" class="mt-2 block font-mono text-xl tabular-nums"><?= e((string) $categoryCount) ?></b>
-                        <p class="hint mt-1">Kategori dengan pengeluaran</p>
                     </div>
                 </div>
             </section>
@@ -296,14 +292,17 @@ $periodIso = sprintf('%04d-%02d', $period['year'], $period['month']);
                                     <caption class="sr-only">Komposisi pengeluaran per kategori periode <?= e($periodLabel) ?></caption>
                                     <thead class="bg-[var(--muted)] text-left text-xs text-[var(--muted-foreground)]">
                                         <tr>
+                                            <th scope="col" class="px-4 py-3 font-medium">ID</th>
                                             <th scope="col" class="px-4 py-3 font-medium">Kategori</th>
                                             <th scope="col" class="px-4 py-3 text-right font-medium">Total</th>
                                             <th scope="col" class="px-4 py-3 text-right font-medium">Persentase</th>
                                         </tr>
                                     </thead>
                                     <tbody class="divide-y divide-[var(--border)]">
+                                        <?php $index = 1; ?>
                                         <?php foreach ($composition['items'] as $item): ?>
                                             <tr class="hover:bg-[var(--accent)]" data-category-id="<?= e((string) $item['category_id']) ?>">
+                                                <td class="whitespace-nowrap px-4 py-3 font-mono text-xs tabular-nums text-[var(--muted-foreground)]"><?= e((string) $index++) ?></td>
                                                 <th scope="row" class="px-4 py-3 font-medium"><?= e($item['category_name']) ?></th>
                                                 <td data-field="total" class="whitespace-nowrap px-4 py-3 text-right font-mono tabular-nums"><?= e($formatRupiah($item['total'])) ?></td>
                                                 <td data-field="percentage" class="whitespace-nowrap px-4 py-3 text-right font-mono tabular-nums"><?= e($formatPercentage($item['percentage'])) ?></td>
@@ -341,7 +340,7 @@ $periodIso = sprintf('%04d-%02d', $period['year'], $period['month']);
                                 <caption class="sr-only">Peringkat kategori pengeluaran periode <?= e($periodLabel) ?></caption>
                                 <thead class="bg-[var(--muted)] text-left text-xs text-[var(--muted-foreground)]">
                                     <tr>
-                                        <th scope="col" class="px-4 py-3 font-medium">Peringkat</th>
+                                        <th scope="col" class="px-4 py-3 font-medium">ID</th>
                                         <th scope="col" class="px-4 py-3 font-medium">Kategori</th>
                                         <th scope="col" class="px-4 py-3 text-right font-medium">Total</th>
                                         <th scope="col" class="px-4 py-3 text-right font-medium">Persentase</th>
@@ -411,6 +410,7 @@ $periodIso = sprintf('%04d-%02d', $period['year'], $period['month']);
                                 <caption class="sr-only">5 transaksi pengeluaran terbesar periode <?= e($periodLabel) ?></caption>
                                 <thead class="bg-[var(--muted)] text-left text-xs text-[var(--muted-foreground)]">
                                     <tr>
+                                        <th scope="col" class="px-4 py-3 font-medium">ID</th>
                                         <th scope="col" class="px-4 py-3 font-medium">Tanggal</th>
                                         <th scope="col" class="px-4 py-3 font-medium">Kategori</th>
                                         <th scope="col" class="px-4 py-3 text-right font-medium">Jumlah</th>
@@ -418,8 +418,10 @@ $periodIso = sprintf('%04d-%02d', $period['year'], $period['month']);
                                     </tr>
                                 </thead>
                                 <tbody class="divide-y divide-[var(--border)]">
+                                    <?php $index = 1; ?>
                                     <?php foreach ($topExpenses as $expense): ?>
                                         <tr class="hover:bg-[var(--accent)]" data-transaction-id="<?= e((string) $expense['id']) ?>">
+                                            <td class="whitespace-nowrap px-4 py-3 font-mono text-xs tabular-nums text-[var(--muted-foreground)]"><?= e((string) $index++) ?></td>
                                             <td data-field="date" class="whitespace-nowrap px-4 py-3 font-mono text-xs tabular-nums text-[var(--muted-foreground)]">
                                                 <time datetime="<?= e($expense['date']) ?>"><?= e($expense['date']) ?></time>
                                             </td>
@@ -459,6 +461,7 @@ $periodIso = sprintf('%04d-%02d', $period['year'], $period['month']);
                                 <caption class="sr-only">Perbandingan pengeluaran per kategori periode <?= e($periodLabel) ?> terhadap <?= e($previousPeriodLabel) ?></caption>
                                 <thead class="bg-[var(--muted)] text-left text-xs text-[var(--muted-foreground)]">
                                     <tr>
+                                        <th scope="col" class="px-4 py-3 font-medium">ID</th>
                                         <th scope="col" class="px-4 py-3 font-medium">Kategori</th>
                                         <th scope="col" class="px-4 py-3 text-right font-medium">Pengeluaran <?= e($periodLabel) ?></th>
                                         <th scope="col" class="px-4 py-3 text-right font-medium">Pengeluaran <?= e($previousPeriodLabel) ?></th>
@@ -467,6 +470,7 @@ $periodIso = sprintf('%04d-%02d', $period['year'], $period['month']);
                                     </tr>
                                 </thead>
                                 <tbody class="divide-y divide-[var(--border)]">
+                                    <?php $index = 1; ?>
                                     <?php foreach ($comparison as $row): ?>
                                         <?php
                                         if ($row['status'] === 'naik') {
@@ -487,6 +491,7 @@ $periodIso = sprintf('%04d-%02d', $period['year'], $period['month']);
                                         }
                                         ?>
                                         <tr class="hover:bg-[var(--accent)]" data-category-id="<?= e((string) $row['category_id']) ?>" data-status="<?= e($row['status']) ?>">
+                                            <td class="whitespace-nowrap px-4 py-3 font-mono text-xs tabular-nums text-[var(--muted-foreground)]"><?= e((string) $index++) ?></td>
                                             <th scope="row" class="px-4 py-3 font-medium"><?= e($row['category_name']) ?></th>
                                             <td data-field="current" class="whitespace-nowrap px-4 py-3 text-right font-mono tabular-nums"><?= e($formatRupiah($row['current_total'])) ?></td>
                                             <td data-field="previous" class="whitespace-nowrap px-4 py-3 text-right font-mono tabular-nums text-[var(--muted-foreground)]"><?= e($formatRupiah($row['previous_total'])) ?></td>
@@ -510,3 +515,4 @@ $periodIso = sprintf('%04d-%02d', $period['year'], $period['month']);
 </body>
 
 </html>
+

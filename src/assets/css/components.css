@@ -309,8 +309,8 @@
 }
 
 .nav a[aria-current="true"] {
-  background: var(--accent);
-  color: var(--accent-foreground);
+  background: color-mix(in srgb, var(--primary) 25%, transparent);
+  color: var(--primary);
   font-weight: 500;
 }
 

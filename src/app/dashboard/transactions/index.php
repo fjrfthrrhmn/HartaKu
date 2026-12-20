@@ -109,117 +109,80 @@ $hasTransactionFormErrors = $state['errors'] !== [] && ($isTransactionFormPost |
 
 
             <section aria-labelledby="transaction-summary-heading" class="mb-5">
-                <h2 id="transaction-summary-heading" class="sr-only">
-                    Ringkasan transaksi
-                </h2>
-
-                <div class="grid gap-3 sm:grid-cols-3 py-5">
-
-                    <!-- Total Transaksi -->
-                    <div class="group relative overflow-hidden rounded-xl border border-[var(--border)] bg-gradient-to-tr from-[var(--primary)] to-blue-100 p-4 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-md dark:from-sky-800 dark:via-sky-900 dark:to-black">
-
-                        <div class="relative flex items-center justify-between gap-3">
-                            <span class="text-sm font-medium text-[var(--foreground)]">
-                                Transaksi Ditampilkan
-                            </span>
-
-                            <span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-sky-500/15 text-sky-700 dark:bg-sky-400/15 dark:text-sky-300">
+                <h2 id="transaction-summary-heading" class="sr-only">Ringkasan transaksi</h2>
+                <div class="grid gap-3 py-5 sm:grid-cols-3">
+                    <div class="flex flex-col justify-between gap-4 rounded-xl bg-gradient-to-br from-sky-700 to-sky-400 p-4 shadow-md">
+                        <div class="flex items-start justify-between gap-3">
+                            <span class="text-sm font-medium text-white/90">Transaksi Ditampilkan</span>
+                            <span class="grid size-9 shrink-0 place-items-center rounded-full bg-white/20 text-white" aria-hidden="true">
                                 <re-icon icon="receipt" size="18"></re-icon>
                             </span>
                         </div>
-
-                        <b id="transaction-summary-count"
-                            class="relative mt-2 block font-mono text-2xl font-semibold tracking-tight tabular-nums text-[var(--foreground)]">
-                            <?= e((string) $summary['count']) ?>
-                        </b>
-
-                        <p class="relative mt-1 text-xs text-[var(--foreground)]">
-                            Total transaksi
-                        </p>
+                        <div>
+                            <b id="transaction-summary-count" class="block font-mono text-2xl font-semibold tracking-tight tabular-nums text-white"><?= e((string) $summary['count']) ?></b>
+                            <p class="mt-2 text-xs text-[var(--primary-foreground)]">Jumlah transaksi yang tampil sesuai filter dan pencarian saat ini.</p>
+                        </div>
                     </div>
 
-                    <!-- Total Pemasukan -->
-                    <div class="group relative overflow-hidden rounded-xl border border-[var(--border)] bg-gradient-to-tr from-emerald-500 to-white p-4 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-md dark:from-emerald-800 dark:via-emerald-900 dark:to-black">
-
-                        <div class="relative flex items-center justify-between gap-3">
-                            <span class="text-sm font-medium text-emerald-800 dark:text-emerald-300">
-                                Total Pemasukan
-                            </span>
-
-                            <span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-700 dark:bg-emerald-400/15 dark:text-emerald-300">
-                                <re-icon icon="course-up" size="18"></re-icon>
+                    <div class="flex flex-col justify-between gap-4 rounded-xl bg-gradient-to-br from-emerald-700 to-emerald-400 p-4 shadow-md">
+                        <div class="flex items-start justify-between gap-3">
+                            <span class="text-sm font-medium text-white/90">Total Pemasukan</span>
+                            <span class="grid size-9 shrink-0 place-items-center rounded-full bg-white/20 text-white" aria-hidden="true">
+                                <re-icon icon="arrow-right-up" size="18"></re-icon>
                             </span>
                         </div>
-
-                        <b id="transaction-summary-income"
-                            class="relative mt-2 block font-mono text-2xl font-semibold tracking-tight tabular-nums text-[var(--foreground)]">
-                            <?= e($formatRupiah($summary['total_income'])) ?>
-                        </b>
-
-                        <p class="relative mt-1 text-xs text-[var(--foreground)]">
-                            Total uang masuk
-                        </p>
+                        <div>
+                            <b id="transaction-summary-income" class="block font-mono text-2xl font-semibold tracking-tight tabular-nums text-white"><?= e($formatRupiah($summary['total_income'])) ?></b>
+                            <p class="mt-2 text-xs text-[var(--primary-foreground)]">Total nominal uang masuk dari seluruh transaksi yang ditampilkan.</p>
+                        </div>
                     </div>
 
-                    <!-- Total Pengeluaran -->
-                    <div class="group relative overflow-hidden rounded-xl border border-[var(--border)] dark:border-none bg-gradient-to-tr from-rose-500 to-white p-4 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-md dark:from-rose-800 dark:via-rose-900 dark:to-black">
-
-                        <div class="relative flex items-center justify-between gap-3">
-                            <span class="text-sm font-medium text-[var(--foreground)]">
-                                Total Pengeluaran
-                            </span>
-
-                            <span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-rose-500/15 text-rose-700 dark:bg-rose-400/15 dark:text-rose-300">
-                                <re-icon icon="course-down" size="18"></re-icon>
+                    <div class="flex flex-col justify-between gap-4 rounded-xl bg-gradient-to-br from-rose-700 to-rose-400 p-4 shadow-md">
+                        <div class="flex items-start justify-between gap-3">
+                            <span class="text-sm font-medium text-white/90">Total Pengeluaran</span>
+                            <span class="grid size-9 shrink-0 place-items-center rounded-full bg-white/20 text-white" aria-hidden="true">
+                                <re-icon icon="arrow-right-down" size="18"></re-icon>
                             </span>
                         </div>
-
-                        <b id="transaction-summary-expense"
-                            class="relative mt-2 block font-mono text-2xl font-semibold tracking-tight tabular-nums text-[var(--foreground)]">
-                            <?= e($formatRupiah($summary['total_expense'])) ?>
-                        </b>
-
-                        <p class="relative mt-1 text-xs text-[var(--foreground)]">
-                            Total uang keluar
-                        </p>
+                        <div>
+                            <b id="transaction-summary-expense" class="block font-mono text-2xl font-semibold tracking-tight tabular-nums text-white"><?= e($formatRupiah($summary['total_expense'])) ?></b>
+                            <p class="mt-2 text-xs text-[var(--primary-foreground)]">Total nominal uang keluar dari seluruh transaksi yang ditampilkan.</p>
+                        </div>
                     </div>
-
                 </div>
             </section>
 
 
 
-            <section aria-labelledby="transaction-filter-heading" class="mb-4">
-                <!-- <h2 id="transaction-filter-heading" class="text-base font-semibold">Filter dan Pencarian</h2> -->
-                <form method="get" action="" id="transaction-filter" class="space-y-4">
-                    <div class="grid gap-3 lg:grid-cols-6">
+            <section aria-labelledby="transaction-filter-heading" class="card mb-4">
+                <h2 id="transaction-filter-heading" class="text-base font-semibold">Filter &amp; Pencarian</h2>
+                <form method="get" action="" id="transaction-filter" class="mt-4 space-y-4">
+                    <div class="grid gap-3 lg:grid-cols-6 lg:items-end">
                         <div class="lg:col-span-4">
                             <label for="q" class="fl mb-1.5">Kata kunci</label>
-                            <div class="relative">
-                                <input
-                                    id="q"
-                                    name="q"
-                                    type="search"
-                                    maxlength="100"
-                                    value="<?= e($filters['q']) ?>"
-                                    placeholder="Cari catatan atau nama kategori"
-                                    class="inp pl-9"
-                                    aria-describedby="q-hint">
-                            </div>
+                            <input
+                                id="q"
+                                name="q"
+                                type="search"
+                                maxlength="100"
+                                value="<?= e($filters['q']) ?>"
+                                placeholder="Cari catatan atau nama kategori"
+                                class="inp"
+                                aria-describedby="q-hint">
                             <p id="q-hint" class="hint mt-1.5">Cari berdasarkan catatan atau nama kategori.</p>
                         </div>
-                        <div class="flex flex- items-center gap-2 lg:col-span-2">
+                        <div class="flex items-end gap-2 lg:col-span-2">
                             <button type="submit" class="btn b-pri w-full">
                                 <re-icon icon="search" size="16" aria-hidden="true"></re-icon>
                                 Cari
                             </button>
-                            <a href="<?= e($baseTransactionUrl) ?>" class="btn b-out border border-[var(--border)] w-full">Atur Ulang</a>
+                            <a href="<?= e($baseTransactionUrl) ?>" class="btn b-out w-full border border-[var(--border)]">Atur Ulang</a>
                         </div>
                     </div>
 
                     <details
                         id="transaction-advanced-filter"
-                        class="rounded-xl border border-[var(--border)] p-3 card"
+                        class="rounded-xl border border-[var(--border)] p-3"
                         <?= $hasAdvancedFilters ? ' open' : '' ?>>
                         <summary class="cursor-pointer text-sm font-medium">Semua filter</summary>
                         <div class="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

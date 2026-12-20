@@ -25,6 +25,38 @@ function listCategoriesByUser(PDO $pdo, int $userId): array
 }
 
 /**
+ * Mengambil daftar kategori milik user beserta jumlah pemakaiannya pada transaksi dan anggaran.
+ *
+ * @param PDO $pdo Koneksi database.
+ * @param int $userId ID user pemilik.
+ * @return array<int, array{id:int, user_id:int, nama:string, tipe:string, transaction_count:int, budget_count:int}> Daftar kategori beserta pemakaian.
+ */
+function listCategoriesWithUsage(PDO $pdo, int $userId): array
+{
+    $stmt = $pdo->prepare(
+        'SELECT c.id, c.user_id, c.nama, c.tipe,
+                (SELECT COUNT(*) FROM transactions t
+                  WHERE t.category_id = c.id AND t.user_id = c.user_id) AS transaction_count,
+                (SELECT COUNT(*) FROM budgets b
+                  WHERE b.category_id = c.id AND b.user_id = c.user_id) AS budget_count
+           FROM categories c
+          WHERE c.user_id = :user_id
+          ORDER BY c.tipe ASC, c.nama ASC'
+    );
+    $stmt->execute(['user_id' => $userId]);
+
+    $rows = [];
+    foreach ($stmt->fetchAll() as $row) {
+        $rows[] = normalizeCategoryRow($row) + [
+            'transaction_count' => (int) $row['transaction_count'],
+            'budget_count' => (int) $row['budget_count'],
+        ];
+    }
+
+    return $rows;
+}
+
+/**
  * Mengambil satu kategori milik user berdasarkan ID.
  *
  * @param PDO $pdo Koneksi database.

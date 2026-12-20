@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 
 require_once __DIR__ . '/../../../shared/auth_guard.php';
 require_once __DIR__ . '/../../../shared/csrf.php';
@@ -126,21 +126,56 @@ $totalRemaining = $totalLimit - $totalRealisation;
             <section aria-labelledby="budget-summary-heading" class="mb-4">
                 <h2 id="budget-summary-heading" class="sr-only">Ringkasan anggaran</h2>
                 <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                    <div class="card p-4">
-                        <span class="text-sm text-[var(--muted-foreground)]">Total batas anggaran</span>
-                        <b id="budget-summary-limit" class="mt-1 block font-mono text-xl tabular-nums"><?= e($formatRupiah($totalLimit)) ?></b>
+                    <div class="flex flex-col justify-between gap-4 rounded-xl bg-gradient-to-br from-sky-700 to-sky-400 p-4 shadow-md">
+                        <div class="flex items-start justify-between gap-3">
+                            <span class="text-sm font-medium text-white/90">Total batas anggaran</span>
+                            <span class="grid size-9 shrink-0 place-items-center rounded-full bg-white/20 text-white" aria-hidden="true">
+                                <re-icon icon="wallet" size="18"></re-icon>
+                            </span>
+                        </div>
+                        <div>
+                            <b id="budget-summary-limit" class="block font-mono text-2xl font-semibold tracking-tight tabular-nums text-white"><?= e($formatRupiah($totalLimit)) ?></b>
+                            <p class="mt-2 text-xs text-[var(--primary-foreground)]">Total batas anggaran yang ditetapkan untuk periode terpilih.</p>
+                        </div>
                     </div>
-                    <div class="card p-4">
-                        <span class="text-sm text-[var(--muted-foreground)]">Total realisasi</span>
-                        <b id="budget-summary-realisation" class="mt-1 block font-mono text-xl tabular-nums text-rose-500"><?= e($formatRupiah($totalRealisation)) ?></b>
+
+                    <div class="flex flex-col justify-between gap-4 rounded-xl bg-gradient-to-br from-rose-700 to-rose-400 p-4 shadow-md">
+                        <div class="flex items-start justify-between gap-3">
+                            <span class="text-sm font-medium text-white/90">Total realisasi</span>
+                            <span class="grid size-9 shrink-0 place-items-center rounded-full bg-white/20 text-white" aria-hidden="true">
+                                <re-icon icon="arrow-right-down" size="18"></re-icon>
+                            </span>
+                        </div>
+                        <div>
+                            <b id="budget-summary-realisation" class="block font-mono text-2xl font-semibold tracking-tight tabular-nums text-white"><?= e($formatRupiah($totalRealisation)) ?></b>
+                            <p class="mt-2 text-xs text-[var(--primary-foreground)]">Total pengeluaran aktual yang sudah terpakai pada periode ini.</p>
+                        </div>
                     </div>
-                    <div class="card p-4">
-                        <span class="text-sm text-[var(--muted-foreground)]">Total sisa</span>
-                        <b id="budget-summary-remaining" class="mt-1 block font-mono text-xl tabular-nums<?= $totalRemaining < 0 ? ' text-rose-500' : ' text-emerald-500' ?>"><?= e($formatRupiah($totalRemaining)) ?></b>
+
+                    <div class="flex flex-col justify-between gap-4 rounded-xl bg-gradient-to-br from-teal-700 to-teal-400 p-4 shadow-md">
+                        <div class="flex items-start justify-between gap-3">
+                            <span class="text-sm font-medium text-white/90">Total sisa</span>
+                            <span class="grid size-9 shrink-0 place-items-center rounded-full bg-white/20 text-white" aria-hidden="true">
+                                <re-icon icon="receipt" size="18"></re-icon>
+                            </span>
+                        </div>
+                        <div>
+                            <b id="budget-summary-remaining" class="block font-mono text-2xl font-semibold tracking-tight tabular-nums text-white"><?= e($formatRupiah($totalRemaining)) ?></b>
+                            <p class="mt-2 text-xs text-[var(--primary-foreground)]">Sisa dana anggaran yang masih tersedia setelah realisasi.</p>
+                        </div>
                     </div>
-                    <div class="card p-4">
-                        <span class="text-sm text-[var(--muted-foreground)]">Kategori melebihi anggaran</span>
-                        <b id="budget-summary-over" class="mt-1 block font-mono text-xl tabular-nums"><?= e((string) $overCount) ?></b>
+
+                    <div class="flex flex-col justify-between gap-4 rounded-xl bg-gradient-to-br from-amber-600 to-amber-400 p-4 shadow-md">
+                        <div class="flex items-start justify-between gap-3">
+                            <span class="text-sm font-medium text-white/90">Kategori melebihi anggaran</span>
+                            <span class="grid size-9 shrink-0 place-items-center rounded-full bg-white/20 text-white" aria-hidden="true">
+                                <re-icon icon="alert-circle" size="18"></re-icon>
+                            </span>
+                        </div>
+                        <div>
+                            <b id="budget-summary-over" class="block font-mono text-2xl font-semibold tracking-tight tabular-nums text-white"><?= e((string) $overCount) ?></b>
+                            <p class="mt-2 text-xs text-[var(--primary-foreground)]">Jumlah kategori pengeluaran yang realisasinya melewati batas anggaran.</p>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -412,3 +447,4 @@ $totalRemaining = $totalLimit - $totalRealisation;
 </body>
 
 </html>
+

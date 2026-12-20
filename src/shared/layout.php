@@ -66,7 +66,7 @@ function appUserDisplay(): array
 function renderAppSidebar(string $current): void
 {
     $user = appUserDisplay();
-    ?>
+?>
     <header class="sticky top-0 z-40 flex items-center justify-between border-b border-[var(--border)] bg-[var(--background)] px-4 py-3 backdrop-blur lg:hidden">
         <a href="<?= e(appUrl('src/app/dashboard/index.php')) ?>" class="flex items-center gap-2.5 text-base font-semibold">
             <span class="b-pri grid size-8 place-items-center rounded-lg">
@@ -80,8 +80,7 @@ function renderAppSidebar(string $current): void
             aria-label="Buka navigasi"
             aria-controls="app-sidebar"
             aria-expanded="false"
-            data-sidebar-toggle
-        >
+            data-sidebar-toggle>
             <re-icon icon="menu" size="18" aria-hidden="true"></re-icon>
         </button>
     </header>
@@ -89,53 +88,61 @@ function renderAppSidebar(string $current): void
     <div
         class="fixed inset-0 z-40 hidden bg-black/40 lg:hidden"
         data-sidebar-overlay
-        aria-hidden="true"
-    ></div>
+        aria-hidden="true"></div>
 
     <aside
         id="app-sidebar"
         class="fixed inset-y-3 left-3 z-50 flex w-64 -translate-x-[115%] flex-col gap-2 overflow-y-auto rounded-2xl border border-[var(--sidebar-border)] bg-[var(--sidebar)] p-4 text-[var(--sidebar-foreground)] shadow-lg transition-transform duration-300 data-[open=true]:translate-x-0 lg:translate-x-0"
-        aria-label="Navigasi samping"
-    >
+        aria-label="Navigasi samping">
         <div class="flex items-center justify-between">
             <a href="<?= e(appUrl('src/app/dashboard/index.php')) ?>" class="flex items-center gap-2.5 text-base font-semibold no-underline">
                 <span class="b-pri grid size-8 place-items-center rounded-lg">
-                    <re-icon icon="wallet" size="16" aria-hidden="true"></re-icon>
+                    <img src="../../public/logo.png" alt="" srcset="">
                 </span>
                 HartaKu
             </a>
         </div>
 
-        <nav class="nav mt-3 flex flex-col gap-0.5" aria-label="Navigasi utama">
+        <hr class="dark:border-zinc-800 border-zinc-200 my-4">
+
+
+        <nav class="nav flex flex-col gap-0.5" aria-label="Navigasi utama">
             <?php foreach (appNavItems($current) as $navItem): ?>
                 <a
                     href="<?= e(appUrl($navItem['path'])) ?>"
                     <?php if ($navItem['current']): ?>
-                        aria-current="page"
-                        class="rounded-full bg-[var(--accent)] font-medium text-[var(--accent-foreground)]"
-                    <?php endif; ?>
-                >
+                    aria-current="page"
+                    class="rounded-full bg-[var(--primary)]/10 font-medium !text-[var(--primary)]"
+                    <?php endif; ?>>
                     <re-icon icon="<?= e($navItem['icon']) ?>" size="16" aria-hidden="true"></re-icon>
                     <?= e($navItem['label']) ?>
                 </a>
             <?php endforeach; ?>
         </nav>
 
-        <div class="mt-auto flex items-center gap-3 rounded-xl border border-[var(--border)] p-2">
-            <span class="grid size-9 shrink-0 place-items-center rounded-full bg-[var(--muted)] text-sm font-semibold" aria-hidden="true">
-                <?= e($user['initials']) ?>
-            </span>
-            <div class="min-w-0 flex-1 text-sm">
-                <b class="block truncate"><?= e($user['name']) ?></b>
-                <span class="block truncate text-xs text-[var(--muted-foreground)]"><?= e($user['email']) ?></span>
+        <div class="mt-auto space-y-3">
+            <div>
+                <p class="px-3 pb-1 text-xs font-medium text-[var(--muted-foreground)]">Lainnya</p>
+                <div class="flex flex-col gap-0.5">
+                    <button type="button" class="flex w-full cursor-pointer items-center gap-2.5 rounded-full px-3.5 py-2 text-left text-sm text-[var(--muted-foreground)] transition hover:bg-[var(--accent)] hover:text-[var(--accent-foreground)]" data-soon="Bantuan">
+                        <re-icon icon="info-circle" size="16" aria-hidden="true"></re-icon>
+                        Bantuan
+                    </button>
+                    <button type="button" class="flex w-full cursor-pointer items-center gap-2.5 rounded-full px-3.5 py-2 text-left text-sm text-[var(--muted-foreground)] transition hover:bg-[var(--accent)] hover:text-[var(--accent-foreground)]" data-soon="Dukungan">
+                        <re-icon icon="chat-round" size="16" aria-hidden="true"></re-icon>
+                        Dukungan
+                    </button>
+                </div>
             </div>
+
             <form method="post" action="<?= e(appUrl('src/app/(public)/auth/logout/')) ?>">
                 <input type="hidden" name="csrf_token" value="<?= e(csrfToken()) ?>">
-                <button type="submit" class="btn b-gho ico" aria-label="Keluar" title="Keluar">
-                    <re-icon icon="arrow-right-up" size="16" aria-hidden="true"></re-icon>
+                <button type="submit" class="btn btn-destructive flex w-full cursor-pointer items-center gap-2.5 rounded-full px-3.5 py-2 text-left text-sm text-[var(--muted-foreground)] transition hover:bg-[var(--accent)] hover:text-[var(--accent-foreground)]">
+                    <re-icon icon="logout2" size="16" class="stroke-2" aria-hidden="true"></re-icon>
+                    Keluar
                 </button>
             </form>
         </div>
     </aside>
-    <?php
+<?php
 }

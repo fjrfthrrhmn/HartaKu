@@ -55,3 +55,32 @@ const sidebarToggle = document.querySelector("[data-sidebar-toggle]");
 if (appSidebar instanceof HTMLElement && sidebarToggle instanceof HTMLButtonElement) {
   initSidebarToggle(sidebarToggle, appSidebar);
 }
+
+function showSoonToast(label) {
+  let stack = document.querySelector(".toast-stack");
+  if (!(stack instanceof HTMLElement)) {
+    stack = document.createElement("div");
+    stack.className = "toast-stack";
+    stack.setAttribute("aria-live", "polite");
+    stack.setAttribute("aria-atomic", "true");
+    document.body.appendChild(stack);
+  }
+  const t = document.createElement("div");
+  t.className = "toast";
+  t.setAttribute("role", "status");
+  t.innerHTML = '<re-icon icon="info-circle" class="toast-icon" aria-hidden="true"></re-icon><span></span>';
+  const text = t.querySelector("span");
+  if (text) text.textContent = (label ? label + " " : "") + "belum tersedia.";
+  stack.appendChild(t);
+  setTimeout(() => {
+    t.classList.add("is-leaving");
+    setTimeout(() => t.remove(), 200);
+  }, 2200);
+}
+
+document.addEventListener("click", (event) => {
+  const target = event.target;
+  if (!(target instanceof Element)) return;
+  const soon = target.closest("[data-soon]");
+  if (soon instanceof HTMLElement) showSoonToast(soon.dataset.soon || "");
+});

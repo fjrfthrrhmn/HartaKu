@@ -63,24 +63,7 @@ $formatRupiah = static function (float $amount): string {
 $formatPercentage = static function (float $value): string {
     return number_format($value, 2, ',', '.') . '%';
 };
-$formatChange = static function (?float $change): string {
-    if ($change === null) {
-        return '-';
-    }
-
-    return ($change > 0 ? '+' : '') . number_format($change, 1, ',', '.') . '%';
-};
 // Pemasukan/tabungan naik = baik; pengeluaran naik = buruk.
-$changeClass = static function (?float $change, bool $upIsGood): string {
-    if ($change === null || $change == 0.0) {
-        return 'bdg bd-mu';
-    }
-    if ($change > 0) {
-        return $upIsGood ? 'bdg bd-ok' : 'bdg bd-er';
-    }
-
-    return $upIsGood ? 'bdg bd-wa' : 'bdg bd-ok';
-};
 $barHeight = static function (float $value, float $max): string {
     if ($max <= 0.0 || $value <= 0.0) {
         return '0';
@@ -90,9 +73,33 @@ $barHeight = static function (float $value, float $max): string {
 };
 
 $stats = [
-    ['label' => 'Pemasukan', 'value' => $overview['income'], 'change' => $overview['income_change'], 'icon' => 'arrow-right-up', 'up_is_good' => true],
-    ['label' => 'Pengeluaran', 'value' => $overview['expense'], 'change' => $overview['expense_change'], 'icon' => 'arrow-right-down', 'up_is_good' => false],
-    ['label' => 'Setoran tabungan', 'value' => $overview['savings'], 'change' => $overview['savings_change'], 'icon' => 'target', 'up_is_good' => true],
+    [
+        'label' => 'Pemasukan',
+        'value' => $overview['income'],
+        'change' => $overview['income_change'],
+        'icon' => 'arrow-right-up',
+        'up_is_good' => true,
+        'gradient' => 'from-emerald-700 to-emerald-400',
+        'description' => 'Total pemasukan yang masuk pada bulan berjalan dibanding bulan lalu.',
+    ],
+    [
+        'label' => 'Pengeluaran',
+        'value' => $overview['expense'],
+        'change' => $overview['expense_change'],
+        'icon' => 'arrow-right-down',
+        'up_is_good' => false,
+        'gradient' => 'from-rose-700 to-rose-400',
+        'description' => 'Total pengeluaran yang tercatat pada bulan berjalan dibanding bulan lalu.',
+    ],
+    [
+        'label' => 'Setoran tabungan',
+        'value' => $overview['savings'],
+        'change' => $overview['savings_change'],
+        'icon' => 'target',
+        'up_is_good' => true,
+        'gradient' => 'from-sky-700 to-sky-400',
+        'description' => 'Total dana tabungan yang disetor pada bulan berjalan dibanding bulan lalu.',
+    ],
 ];
 
 // Tren 6 bulan (FR-22).
@@ -170,22 +177,18 @@ $donutGradient = implode(', ', $donutStops);
             <section aria-labelledby="monthly-summary-heading" class="mb-4">
                 <h2 id="monthly-summary-heading" class="sr-only">Ringkasan bulan berjalan</h2>
                 <div class="grid gap-3 sm:grid-cols-3">
-                    <?php foreach ($stats as $index => $stat): ?>
-                        <?php $isHighlight = $index === 0; ?>
-                        <div
-                            class="rounded-xl p-5 <?= $isHighlight ? 'text-white shadow-md' : 'card' ?>"
-                            <?= $isHighlight ? 'style="background: linear-gradient(to top, #0369a1, #0ea5e9)"' : '' ?>>
-                            <div class="flex items-center justify-between text-sm <?= $isHighlight ? 'opacity-90' : 'text-[var(--muted-foreground)]' ?>">
-                                <?= e($stat['label']) ?>
-                                <span class="grid size-8 place-items-center rounded-full <?= $isHighlight ? 'bg-white/90 text-sky-600' : 'bg-[var(--muted)] text-[var(--foreground)]' ?>" aria-hidden="true">
-                                    <re-icon icon="<?= e($stat['icon']) ?>" size="16"></re-icon>
+                    <?php foreach ($stats as $stat): ?>
+                        <div class="flex flex-col justify-between gap-4 rounded-xl bg-gradient-to-br <?= e($stat['gradient']) ?> p-4 shadow-md">
+                            <div class="flex items-start justify-between gap-3">
+                                <span class="text-sm font-medium text-white/90"><?= e($stat['label']) ?></span>
+                                <span class="grid size-9 shrink-0 place-items-center rounded-full bg-white/20 text-white" aria-hidden="true">
+                                    <re-icon icon="<?= e($stat['icon']) ?>" size="18"></re-icon>
                                 </span>
                             </div>
-                            <div class="mt-2 flex flex-wrap items-end gap-2">
-                                <b class="font-mono text-xl tabular-nums"><?= e($formatRupiah($stat['value'])) ?></b>
-                                <span class="<?= $isHighlight ? 'bdg bg-white/25' : e($changeClass($stat['change'], $stat['up_is_good'])) ?>"><?= e($formatChange($stat['change'])) ?></span>
+                            <div>
+                                <b class="block font-mono text-2xl font-semibold tracking-tight tabular-nums text-white"><?= e($formatRupiah($stat['value'])) ?></b>
+                                <p class="mt-2 text-xs text-[var(--primary-foreground)]"><?= e($stat['description']) ?></p>
                             </div>
-                            <p class="mt-1 text-xs <?= $isHighlight ? 'opacity-80' : 'text-[var(--muted-foreground)]' ?>">vs bulan lalu</p>
                         </div>
                     <?php endforeach; ?>
                 </div>
@@ -268,8 +271,11 @@ $donutGradient = implode(', ', $donutStops);
             </div> -->
 
             <div class="grid gap-3 lg:grid-cols-3">
-                <section aria-labelledby="composition-heading" class="card min-h-max max-h-[350px]">
+                <section aria-labelledby="composition-heading" class="card">
                     <h2 id="composition-heading" class="text-sm font-medium">Komposisi pengeluaran</h2>
+
+            <hr class="dark:border-zinc-800 border-zinc-200 my-6">
+
                     <?php if (!$composition['has_data']): ?>
                         <p id="composition-empty" class="mt-4 text-sm text-[var(--muted-foreground)]">Data pengeluaran belum tersedia untuk bulan ini.</p>
                     <?php else: ?>
@@ -299,11 +305,14 @@ $donutGradient = implode(', ', $donutStops);
                     <?php endif; ?>
                 </section>
 
-                <section aria-labelledby="goals-heading" class="card min-h-max max-h-[350px]">
+                <section aria-labelledby="goals-heading" class="card">
                     <div class="flex items-start justify-between gap-2">
                         <h2 id="goals-heading" class="text-sm font-medium">Target tabungan</h2>
                         <a href="<?= e(appUrl('src/app/dashboard/goals/index.php')) ?>" class="text-xs text-[var(--primary)] hover:underline">Lihat semua</a>
                     </div>
+        
+                    <hr class="dark:border-zinc-800 border-zinc-200 my-6">
+
                     <?php if ($goals === []): ?>
                         <p id="goals-empty" class="mt-4 text-sm text-[var(--muted-foreground)]">Belum ada target tabungan.</p>
                     <?php else: ?>
@@ -329,6 +338,9 @@ $donutGradient = implode(', ', $donutStops);
                         <h2 id="budgets-heading" class="text-sm font-medium">Anggaran <?= e($monthNames[$overview['month']]) ?></h2>
                         <a href="<?= e(appUrl('src/app/dashboard/budgets/index.php')) ?>" class="text-xs text-[var(--primary)] hover:underline">Lihat semua</a>
                     </div>
+
+            <hr class="dark:border-zinc-800 border-zinc-200 my-6">
+
                     <?php if ($budgets === []): ?>
                         <p id="budgets-empty" class="mt-4 text-sm text-[var(--muted-foreground)]">Belum ada anggaran pada bulan ini.</p>
                     <?php else: ?>

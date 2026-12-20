@@ -120,22 +120,44 @@ foreach ($goals as $goal) {
 
             <section aria-labelledby="goal-summary-heading" class="mb-4">
                 <h2 id="goal-summary-heading" class="sr-only">Ringkasan target tabungan</h2>
-                <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                    <div class="card p-4">
-                        <span class="text-sm text-[var(--muted-foreground)]">Total target</span>
-                        <b id="goal-summary-target" class="mt-1 block font-mono text-xl tabular-nums"><?= e($formatRupiah($totalTarget)) ?></b>
+                <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                    <div class="flex flex-col justify-between gap-4 rounded-xl bg-gradient-to-br from-indigo-700 to-indigo-400 p-4 shadow-md">
+                        <div class="flex items-start justify-between gap-3">
+                            <span class="text-sm font-medium text-white/90">Total target</span>
+                            <span class="grid size-9 shrink-0 place-items-center rounded-full bg-white/20 text-white" aria-hidden="true">
+                                <re-icon icon="target" size="18"></re-icon>
+                            </span>
+                        </div>
+                        <div>
+                            <b id="goal-summary-target" class="block font-mono text-2xl font-semibold tracking-tight tabular-nums text-white"><?= e($formatRupiah($totalTarget)) ?></b>
+                            <p class="mt-2 text-xs text-[var(--primary-foreground)]">Total nominal seluruh target tabungan yang sedang dikejar.</p>
+                        </div>
                     </div>
-                    <div class="card p-4">
-                        <span class="text-sm text-[var(--muted-foreground)]">Total terkumpul</span>
-                        <b id="goal-summary-saved" class="mt-1 block font-mono text-xl tabular-nums text-emerald-500"><?= e($formatRupiah($totalTerkumpul)) ?></b>
+
+                    <div class="flex flex-col justify-between gap-4 rounded-xl bg-gradient-to-br from-emerald-700 to-emerald-400 p-4 shadow-md">
+                        <div class="flex items-start justify-between gap-3">
+                            <span class="text-sm font-medium text-white/90">Total terkumpul</span>
+                            <span class="grid size-9 shrink-0 place-items-center rounded-full bg-white/20 text-white" aria-hidden="true">
+                                <re-icon icon="arrow-right-up" size="18"></re-icon>
+                            </span>
+                        </div>
+                        <div>
+                            <b id="goal-summary-saved" class="block font-mono text-2xl font-semibold tracking-tight tabular-nums text-white"><?= e($formatRupiah($totalTerkumpul)) ?></b>
+                            <p class="mt-2 text-xs text-[var(--primary-foreground)]">Total dana yang sudah berhasil terkumpul dari semua target.</p>
+                        </div>
                     </div>
-                    <div class="card p-4">
-                        <span class="text-sm text-[var(--muted-foreground)]">Total sisa</span>
-                        <b id="goal-summary-remaining" class="mt-1 block font-mono text-xl tabular-nums"><?= e($formatRupiah($totalSisa)) ?></b>
-                    </div>
-                    <div class="card p-4">
-                        <span class="text-sm text-[var(--muted-foreground)]">Target tercapai</span>
-                        <b id="goal-summary-achieved" class="mt-1 block font-mono text-xl tabular-nums"><?= e((string) $achievedCount) ?></b>
+
+                    <div class="flex flex-col justify-between gap-4 rounded-xl bg-gradient-to-br from-sky-700 to-sky-400 p-4 shadow-md">
+                        <div class="flex items-start justify-between gap-3">
+                            <span class="text-sm font-medium text-white/90">Total sisa</span>
+                            <span class="grid size-9 shrink-0 place-items-center rounded-full bg-white/20 text-white" aria-hidden="true">
+                                <re-icon icon="wallet" size="18"></re-icon>
+                            </span>
+                        </div>
+                        <div>
+                            <b id="goal-summary-remaining" class="block font-mono text-2xl font-semibold tracking-tight tabular-nums text-white"><?= e($formatRupiah($totalSisa)) ?></b>
+                            <p class="mt-2 text-xs text-[var(--primary-foreground)]">Sisa nominal yang masih perlu dikumpulkan untuk mencapai target.</p>
+                        </div>
                     </div>
                 </div>
             </section>

@@ -5,6 +5,7 @@ require_once __DIR__ . '/../../../shared/csrf.php';
 require_once __DIR__ . '/../../../shared/flash.php';
 require_once __DIR__ . '/../../../shared/view.php';
 require_once __DIR__ . '/../../../shared/url.php';
+require_once __DIR__ . '/../../../shared/layout.php';
 require_once __DIR__ . '/../../../config/database.php';
 require_once __DIR__ . '/../../../modules/users/profile_actions.php';
 require_once __DIR__ . '/../../../modules/users/user_repository.php';
@@ -38,21 +39,21 @@ $openDrawer = isset($_GET['drawer']) && $_GET['drawer'] === 'password';
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <script src="https://unpkg.com/reicon/cdn/reicon.js" defer></script>
     <script src="../../../assets/js/auth.js" defer></script>
+    <script src="../../../assets/js/sidebar.js" defer></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet" />
 </head>
 
-<body class="min-h-screen bg-[var(--background)] text-[var(--foreground)]">
-    <main class="mx-auto max-w-[1040px] px-6 py-10">
+<body class="min-h-screen bg-[var(--background)] text-[var(--foreground)] antialiased">
+    <?php renderAppSidebar('profile'); ?>
+    <main class="px-4 pb-16 pt-6 lg:ml-72 lg:px-10">
+        <div class="mx-auto max-w-6xl">
         <header class="mb-8 flex flex-wrap items-start justify-between gap-4">
             <div>
                 <h1 class="mt-1 text-3xl font-semibold tracking-tight">Profil</h1>
                 <p class="mt-2 text-sm text-[var(--muted-foreground)]">Kelola informasi akun dan keamanan Anda.</p>
             </div>
-            <nav aria-label="Navigasi profil" class="flex items-center gap-2">
-                <a href="<?= e(appUrl('src/app/dashboard/')) ?>" class="btn btn-outline"><re-icon icon="chevron-left" class="stroke-2" size="16"></re-icon>Kembali ke Dasbor</a>
-            </nav>
         </header>
 
         <div class="toast-stack" aria-live="polite" aria-atomic="true">
@@ -181,6 +182,7 @@ $openDrawer = isset($_GET['drawer']) && $_GET['drawer'] === 'password';
                 </form>
             </div>
         </section>
+        </div>
     </main>
 
     <dialog id="profileDrawer" class="drawer" style="max-width:768px;">
@@ -245,22 +247,6 @@ $openDrawer = isset($_GET['drawer']) && $_GET['drawer'] === 'password';
             if (close) {
                 var dc = document.getElementById(close.dataset.close);
                 if (dc) dc.close();
-            }
-            var soon = e.target.closest('[data-soon]');
-            if (soon) {
-                var stack = document.querySelector('.toast-stack');
-                if (!stack) return;
-                var t = document.createElement('div');
-                t.className = 'toast';
-                t.setAttribute('role', 'status');
-                t.innerHTML = '<re-icon icon="info-circle" class="toast-icon" aria-hidden="true"></re-icon><span>Fitur belum tersedia.</span>';
-                stack.appendChild(t);
-                setTimeout(function() {
-                    t.classList.add('is-leaving');
-                    setTimeout(function() {
-                        t.remove();
-                    }, 200);
-                }, 2200);
             }
         });
         document.querySelectorAll('dialog.drawer').forEach(function(d) {

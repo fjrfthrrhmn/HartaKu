@@ -12,22 +12,28 @@ require_once __DIR__ . '/category_service.php';
  *
  * @param PDO $pdo Koneksi database.
  * @param int $userId ID user login.
- * @return array{errors:string[],old:array{nama:string,tipe:string},editing:array|null} State form: error, nilai terakhir, dan kategori yang sedang diubah.
+ * @return array{errors:string[],old:array{nama:string,tipe:string},editing:array|null,filter_type:string} State form: error, nilai terakhir, kategori yang sedang diubah, dan filter tipe aktif.
  */
 function handleCategoryActions(PDO $pdo, int $userId): array
 {
+    $isPost = $_SERVER['REQUEST_METHOD'] === 'POST';
+    $filterSource = $isPost ? ($_POST['filter_type'] ?? '') : ($_GET['type'] ?? '');
+    $filterType = normalizeCategoryTypeFilter(is_string($filterSource) ? $filterSource : '');
+
     $state = [
         'errors' => [],
         'old' => ['nama' => '', 'tipe' => ''],
         'editing' => null,
+        'filter_type' => $filterType,
     ];
 
-    $redirect = static function (): void {
-        header('Location: ' . appUrl('src/app/dashboard/categories/index.php'));
+    $redirect = static function () use ($filterType): void {
+        $query = $filterType !== '' ? '?type=' . $filterType : '';
+        header('Location: ' . appUrl('src/app/dashboard/categories/index.php') . $query);
         exit;
     };
 
-    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if ($isPost) {
         $state['old'] = [
             'nama' => (string) ($_POST['nama'] ?? ''),
             'tipe' => (string) ($_POST['tipe'] ?? ''),
