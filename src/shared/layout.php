@@ -101,7 +101,7 @@ function renderAppSidebar(string $current): void
                 </span>
                 <div class="flex flex-col">
                     HartaKu
-                    <small class="text-[var(--muted-foreground)] font-normal">Lorem ipsum dolor</small>
+                    <small class="text-[var(--muted-foreground)] font-normal">Hartaku Web Terbaik</small>
                 </div>
             </a>
         </div>
