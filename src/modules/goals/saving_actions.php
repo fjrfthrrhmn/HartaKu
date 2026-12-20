@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 
 require_once __DIR__ . '/../../config/session.php';
 require_once __DIR__ . '/../../shared/auth_guard.php';
