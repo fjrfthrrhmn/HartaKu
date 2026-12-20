@@ -116,10 +116,10 @@ $hasTransactionFormErrors = $state['errors'] !== [] && ($isTransactionFormPost |
                 <div class="grid gap-3 sm:grid-cols-3 py-5">
 
                     <!-- Total Transaksi -->
-                    <div class="group relative overflow-hidden rounded-xl border border-[var(--border)] bg-gradient-to-tr from-sky-300 via-sky-200 to-white p-4 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-md dark:from-sky-800 dark:via-sky-900 dark:to-black">
+                    <div class="group relative overflow-hidden rounded-xl border border-[var(--border)] bg-gradient-to-tr from-[var(--primary)] to-blue-100 p-4 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-md dark:from-sky-800 dark:via-sky-900 dark:to-black">
 
                         <div class="relative flex items-center justify-between gap-3">
-                            <span class="text-sm font-medium text-sky-800 dark:text-sky-300">
+                            <span class="text-sm font-medium text-[var(--foreground)]">
                                 Transaksi Ditampilkan
                             </span>
 
@@ -129,17 +129,17 @@ $hasTransactionFormErrors = $state['errors'] !== [] && ($isTransactionFormPost |
                         </div>
 
                         <b id="transaction-summary-count"
-                            class="relative mt-2 block font-mono text-2xl font-semibold tracking-tight tabular-nums text-sky-950 dark:text-sky-100">
+                            class="relative mt-2 block font-mono text-2xl font-semibold tracking-tight tabular-nums text-[var(--foreground)]">
                             <?= e((string) $summary['count']) ?>
                         </b>
 
-                        <p class="relative mt-1 text-xs text-sky-800/70 dark:text-sky-300/70">
+                        <p class="relative mt-1 text-xs text-[var(--foreground)]">
                             Total transaksi
                         </p>
                     </div>
 
                     <!-- Total Pemasukan -->
-                    <div class="group relative overflow-hidden rounded-xl border border-[var(--border)] bg-gradient-to-tr from-emerald-300 via-emerald-200 to-white p-4 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-md dark:from-emerald-800 dark:via-emerald-900 dark:to-black">
+                    <div class="group relative overflow-hidden rounded-xl border border-[var(--border)] bg-gradient-to-tr from-emerald-500 to-white p-4 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-md dark:from-emerald-800 dark:via-emerald-900 dark:to-black">
 
                         <div class="relative flex items-center justify-between gap-3">
                             <span class="text-sm font-medium text-emerald-800 dark:text-emerald-300">
@@ -152,20 +152,20 @@ $hasTransactionFormErrors = $state['errors'] !== [] && ($isTransactionFormPost |
                         </div>
 
                         <b id="transaction-summary-income"
-                            class="relative mt-2 block font-mono text-2xl font-semibold tracking-tight tabular-nums text-emerald-950 dark:text-emerald-100">
+                            class="relative mt-2 block font-mono text-2xl font-semibold tracking-tight tabular-nums text-[var(--foreground)]">
                             <?= e($formatRupiah($summary['total_income'])) ?>
                         </b>
 
-                        <p class="relative mt-1 text-xs text-emerald-800/70 dark:text-emerald-300/70">
+                        <p class="relative mt-1 text-xs text-[var(--foreground)]">
                             Total uang masuk
                         </p>
                     </div>
 
                     <!-- Total Pengeluaran -->
-                    <div class="group relative overflow-hidden rounded-xl border border-[var(--border)] dark:border-none bg-gradient-to-tr from-rose-300 via-rose-200 to-white p-4 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-md dark:from-rose-800 dark:via-rose-900 dark:to-black">
+                    <div class="group relative overflow-hidden rounded-xl border border-[var(--border)] dark:border-none bg-gradient-to-tr from-rose-500 to-white p-4 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-md dark:from-rose-800 dark:via-rose-900 dark:to-black">
 
                         <div class="relative flex items-center justify-between gap-3">
-                            <span class="text-sm font-medium text-rose-800 dark:text-rose-300">
+                            <span class="text-sm font-medium text-[var(--foreground)]">
                                 Total Pengeluaran
                             </span>
 
@@ -175,11 +175,11 @@ $hasTransactionFormErrors = $state['errors'] !== [] && ($isTransactionFormPost |
                         </div>
 
                         <b id="transaction-summary-expense"
-                            class="relative mt-2 block font-mono text-2xl font-semibold tracking-tight tabular-nums text-rose-950 dark:text-rose-100">
+                            class="relative mt-2 block font-mono text-2xl font-semibold tracking-tight tabular-nums text-[var(--foreground)]">
                             <?= e($formatRupiah($summary['total_expense'])) ?>
                         </b>
 
-                        <p class="relative mt-1 text-xs text-rose-800/70 dark:text-rose-300/70">
+                        <p class="relative mt-1 text-xs text-[var(--foreground)]">
                             Total uang keluar
                         </p>
                     </div>

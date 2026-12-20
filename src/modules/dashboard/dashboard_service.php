@@ -78,3 +78,55 @@ function getDashboardTrend(PDO $pdo, int $userId, ?DateTimeImmutable $now = null
 
     return $trend;
 }
+
+
+/**
+ * Menghitung persentase perubahan nilai bulan ini terhadap bulan lalu.
+ *
+ * @param float $current Nilai bulan ini.
+ * @param float $previous Nilai bulan lalu.
+ * @return float|null Persentase perubahan, atau null jika nilai bulan lalu 0.
+ */
+function calculateChangePercent(float $current, float $previous): ?float
+{
+    if ($previous <= 0.0) {
+        return null;
+    }
+
+    return (($current - $previous) / $previous) * 100;
+}
+
+/**
+ * Menyusun kartu ringkasan bulan berjalan beserta perubahannya dari bulan lalu.
+ *
+ * @param PDO $pdo Koneksi database.
+ * @param int $userId ID user.
+ * @param DateTimeImmutable|null $now Waktu acuan; waktu server dipakai bila null.
+ * @return array{month: int, year: int, income: float, expense: float, savings: float, income_change: ?float, expense_change: ?float, savings_change: ?float} Ringkasan bulan berjalan.
+ */
+function getDashboardOverview(PDO $pdo, int $userId, ?DateTimeImmutable $now = null): array
+{
+    $now ??= new DateTimeImmutable();
+    $previous = $now->modify('first day of last month');
+
+    $month = (int) $now->format('n');
+    $year = (int) $now->format('Y');
+    $previousMonth = (int) $previous->format('n');
+    $previousYear = (int) $previous->format('Y');
+
+    $current = getMonthlySummary($pdo, $userId, $month, $year);
+    $before = getMonthlySummary($pdo, $userId, $previousMonth, $previousYear);
+    $savings = getMonthlySavingsTotal($pdo, $userId, $month, $year);
+    $previousSavings = getMonthlySavingsTotal($pdo, $userId, $previousMonth, $previousYear);
+
+    return [
+        'month' => $month,
+        'year' => $year,
+        'income' => $current['income'],
+        'expense' => $current['expense'],
+        'savings' => $savings,
+        'income_change' => calculateChangePercent($current['income'], $before['income']),
+        'expense_change' => calculateChangePercent($current['expense'], $before['expense']),
+        'savings_change' => calculateChangePercent($savings, $previousSavings),
+    ];
+}

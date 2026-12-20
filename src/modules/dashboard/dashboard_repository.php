@@ -81,3 +81,34 @@ function getCashflowTrend(PDO $pdo, int $userId, string $startDate, string $endD
 
     return $rows;
 }
+
+
+/**
+ * Mengambil total setoran tabungan user pada satu bulan.
+ *
+ * @param PDO $pdo Koneksi database.
+ * @param int $userId ID user.
+ * @param int $month Bulan (1-12).
+ * @param int $year Tahun empat digit.
+ * @return float Total setoran tabungan pada bulan tersebut.
+ */
+function getMonthlySavingsTotal(PDO $pdo, int $userId, int $month, int $year): float
+{
+    $startDate = new DateTimeImmutable(sprintf('%04d-%02d-01', $year, $month));
+    $endDate = $startDate->modify('last day of this month');
+
+    $stmt = $pdo->prepare(
+        'SELECT COALESCE(SUM(gs.jumlah), 0)
+           FROM goal_savings gs
+           INNER JOIN goals g ON g.id = gs.goal_id
+          WHERE g.user_id = :user_id
+            AND gs.tanggal BETWEEN :start_date AND :end_date'
+    );
+    $stmt->execute([
+        'user_id' => $userId,
+        'start_date' => $startDate->format('Y-m-d'),
+        'end_date' => $endDate->format('Y-m-d'),
+    ]);
+
+    return (float) $stmt->fetchColumn();
+}
