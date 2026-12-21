@@ -245,7 +245,7 @@ $typeTabs = [
                                         <h3 class="truncate text-xl font-medium text-[var(--foreground)]" data-field="nama"><?= e($category['nama']) ?></h3>
                                         <p class="mt-0.5 text-sm text-[var(--foreground)]">
                                             <span data-field="tipe" data-type="<?= e($category['tipe']) ?>"><?= e($typeLabel) ?></span>
-                                            · <?= e($countLabel) ?>
+                                            â€” <?= e($countLabel) ?>
                                         </p>
                                         <p class="mt-1 text-xs text-zinc-500" data-field="penggunaan"><?= e($isUsed ? 'Dipakai di ' . $usageText . '.' : 'Belum dipakai di transaksi atau anggaran.') ?></p>
                                     </div>

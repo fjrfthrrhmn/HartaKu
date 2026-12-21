@@ -128,8 +128,8 @@ $periodIso = sprintf('%04d-%02d', $period['year'], $period['month']);
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Lora:ital,wght@0,400..700;1,400..700&display=swap"
-      rel="stylesheet" />
+        href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Lora:ital,wght@0,400..700;1,400..700&display=swap"
+        rel="stylesheet" />
 </head>
 
 <body class="min-h-screen bg-[var(--background)] text-[var(--foreground)] antialiased">
@@ -204,7 +204,7 @@ $periodIso = sprintf('%04d-%02d', $period['year'], $period['month']);
                             <label for="month" class="fl mb-1.5">Bulan</label>
                             <select id="month" name="month" class="inp">
                                 <?php foreach ($monthNames as $value => $label): ?>
-                                    <option value="<?= e((string) $value) ?>"<?= $value === $period['month'] ? ' selected' : '' ?>><?= e($label) ?></option>
+                                    <option value="<?= e((string) $value) ?>" <?= $value === $period['month'] ? ' selected' : '' ?>><?= e($label) ?></option>
                                 <?php endforeach; ?>
                             </select>
                         </div>
@@ -220,74 +220,73 @@ $periodIso = sprintf('%04d-%02d', $period['year'], $period['month']);
                 </form>
             </section>
 
-            <section aria-labelledby="composition-heading" class="mb-4">
-                <div class="card">
-                    <div class="mb-4 flex flex-wrap items-start justify-between gap-2">
-                        <div>
-                            <h2 id="composition-heading" class="text-base font-semibold">Komposisi Pengeluaran per Kategori</h2>
-                            <p class="mt-1 text-sm text-[var(--muted-foreground)]">Proporsi pengeluaran setiap kategori pada <?= e($periodLabel) ?>.</p>
-                        </div>
-                    </div>
+            <div class="grid grid-cols-12 gap-4 mb-4">
 
-                    <?php if (!$composition['has_data']): ?>
-                        <div
-                            class="grid place-items-center rounded-2xl border border-dashed border-[var(--border)] bg-[var(--background)] p-10 text-center"
-                            role="status"
-                        >
-                            <span class="grid size-11 place-items-center rounded-full bg-[var(--muted)]" aria-hidden="true">
-                                <re-icon icon="chart-pie" size="22"></re-icon>
-                            </span>
-                            <p id="composition-empty" class="mt-3 font-semibold">Data pengeluaran belum tersedia untuk periode ini.</p>
-                            <p class="mt-1 text-sm text-[var(--muted-foreground)]">Catat transaksi pengeluaran atau pilih periode lain.</p>
-                        </div>
-                    <?php else: ?>
-                        <div class="grid gap-6 lg:grid-cols-[minmax(0,18rem)_minmax(0,1fr)] lg:items-start">
+                <section aria-labelledby="composition-heading" class="col-span-4 h-full">
+                    <div class="card">
+                        <div class="mb-4 flex flex-wrap items-start justify-between gap-2">
                             <div>
-                                <figure id="expense-pie-chart" class="m-0">
-                                    <svg viewBox="0 0 200 200" role="img" aria-labelledby="pie-chart-title pie-chart-desc" class="mx-auto block size-56 max-w-full">
-                                        <title id="pie-chart-title">Diagram lingkaran komposisi pengeluaran <?= e($periodLabel) ?></title>
-                                        <desc id="pie-chart-desc">Komposisi pengeluaran per kategori juga ditampilkan pada tabel di bawah dan legenda di sampingnya.</desc>
-                                        <?php foreach ($pieSlices as $slice): ?>
-                                            <?php if ($slice['full_circle']): ?>
-                                                <circle
-                                                    cx="100"
-                                                    cy="100"
-                                                    r="80"
-                                                    fill="<?= e($slice['color']) ?>"
-                                                    data-category-id="<?= e((string) $slice['category_id']) ?>"
-                                                    data-percentage="<?= e((string) $slice['percentage']) ?>"
-                                                >
-                                                    <title><?= e($slice['category_name']) ?>: <?= e($formatPercentage($slice['percentage'])) ?></title>
-                                                </circle>
-                                            <?php else: ?>
-                                                <path
-                                                    d="<?= e($slice['path']) ?>"
-                                                    fill="<?= e($slice['color']) ?>"
-                                                    data-category-id="<?= e((string) $slice['category_id']) ?>"
-                                                    data-percentage="<?= e((string) $slice['percentage']) ?>"
-                                                >
-                                                    <title><?= e($slice['category_name']) ?>: <?= e($formatPercentage($slice['percentage'])) ?></title>
-                                                </path>
-                                            <?php endif; ?>
-                                        <?php endforeach; ?>
-                                    </svg>
-                                    <figcaption class="sr-only">Diagram lingkaran komposisi pengeluaran periode <?= e($periodLabel) ?>.</figcaption>
-                                </figure>
-
-                                <ul class="mt-4 grid gap-2" aria-label="Legenda kategori pengeluaran">
-                                    <?php foreach ($pieSlices as $slice): ?>
-                                        <li class="flex items-center justify-between gap-3 text-sm">
-                                            <span class="flex min-w-0 items-center gap-2">
-                                                <span class="size-2.5 shrink-0 rounded-full" style="background-color: <?= e($slice['color']) ?>" aria-hidden="true"></span>
-                                                <span class="truncate"><?= e($slice['category_name']) ?></span>
-                                            </span>
-                                            <span class="whitespace-nowrap font-mono text-xs tabular-nums text-[var(--muted-foreground)]"><?= e($formatPercentage($slice['percentage'])) ?></span>
-                                        </li>
-                                    <?php endforeach; ?>
-                                </ul>
+                                <h2 id="composition-heading" class="text-base font-semibold">Komposisi Pengeluaran per Kategori</h2>
+                                <p class="mt-1 text-sm text-[var(--muted-foreground)]">Proporsi pengeluaran setiap kategori pada <?= e($periodLabel) ?>.</p>
                             </div>
+                        </div>
 
-                            <div class="overflow-x-auto rounded-2xl border border-[var(--border)]">
+                        <?php if (!$composition['has_data']): ?>
+                            <div
+                                class="grid place-items-center rounded-2xl border border-dashed border-[var(--border)] bg-[var(--background)] p-10 text-center"
+                                role="status">
+                                <span class="grid size-11 place-items-center rounded-full bg-[var(--muted)]" aria-hidden="true">
+                                    <re-icon icon="chart-pie" size="22"></re-icon>
+                                </span>
+                                <p id="composition-empty" class="mt-3 font-semibold">Data pengeluaran belum tersedia untuk periode ini.</p>
+                                <p class="mt-1 text-sm text-[var(--muted-foreground)]">Catat transaksi pengeluaran atau pilih periode lain.</p>
+                            </div>
+                        <?php else: ?>
+                            <div class="grid gap-6 lg:grid-cols-[minmax(0,18rem)_minmax(0,1fr)] lg:items-start">
+                                <div>
+                                    <figure id="expense-pie-chart" class="m-0">
+                                        <svg viewBox="0 0 200 200" role="img" aria-labelledby="pie-chart-title pie-chart-desc" class="mx-auto block size-56 max-w-full">
+                                            <title id="pie-chart-title">Diagram lingkaran komposisi pengeluaran <?= e($periodLabel) ?></title>
+                                            <desc id="pie-chart-desc">Komposisi pengeluaran per kategori juga ditampilkan pada tabel di bawah dan legenda di sampingnya.</desc>
+                                            <?php foreach ($pieSlices as $slice): ?>
+                                                <?php if ($slice['full_circle']): ?>
+                                                    <circle
+                                                        cx="100"
+                                                        cy="100"
+                                                        r="80"
+                                                        fill="<?= e($slice['color']) ?>"
+                                                        data-category-id="<?= e((string) $slice['category_id']) ?>"
+                                                        data-percentage="<?= e((string) $slice['percentage']) ?>">
+                                                        <title><?= e($slice['category_name']) ?>: <?= e($formatPercentage($slice['percentage'])) ?></title>
+                                                    </circle>
+                                                <?php else: ?>
+                                                    <path
+                                                        d="<?= e($slice['path']) ?>"
+                                                        fill="<?= e($slice['color']) ?>"
+                                                        data-category-id="<?= e((string) $slice['category_id']) ?>"
+                                                        data-percentage="<?= e((string) $slice['percentage']) ?>">
+                                                        <title><?= e($slice['category_name']) ?>: <?= e($formatPercentage($slice['percentage'])) ?></title>
+                                                    </path>
+                                                <?php endif; ?>
+                                            <?php endforeach; ?>
+                                        </svg>
+                                        <figcaption class="sr-only">Diagram lingkaran komposisi pengeluaran periode <?= e($periodLabel) ?>.</figcaption>
+                                    </figure>
+
+                                    <ul class="mt-4 grid gap-2" aria-label="Legenda kategori pengeluaran">
+                                        <?php foreach ($pieSlices as $slice): ?>
+                                            <li class="flex items-center justify-between gap-3 text-sm">
+                                                <span class="flex min-w-0 items-center gap-2">
+                                                    <span class="size-2.5 shrink-0 rounded-full" style="background-color: <?= e($slice['color']) ?>" aria-hidden="true"></span>
+                                                    <span class="truncate"><?= e($slice['category_name']) ?></span>
+                                                </span>
+                                                <span class="whitespace-nowrap font-mono text-xs tabular-nums text-[var(--muted-foreground)]"><?= e($formatPercentage($slice['percentage'])) ?></span>
+                                            </li>
+                                        <?php endforeach; ?>
+                                    </ul>
+                                </div>
+
+                                <!-- <div class="overflow-x-auto rounded-2xl border border-[var(--border)]">
                                 <table id="expense-composition" class="w-full min-w-[24rem] text-sm" aria-describedby="composition-heading">
                                     <caption class="sr-only">Komposisi pengeluaran per kategori periode <?= e($periodLabel) ?></caption>
                                     <thead class="bg-[var(--muted)] text-left text-xs text-[var(--muted-foreground)]">
@@ -310,83 +309,83 @@ $periodIso = sprintf('%04d-%02d', $period['year'], $period['month']);
                                         <?php endforeach; ?>
                                     </tbody>
                                 </table>
+                            </div> -->
                             </div>
-                        </div>
-                    <?php endif; ?>
-                </div>
-            </section>
-
-            <section aria-labelledby="ranking-heading" class="mb-4">
-                <div class="card">
-                    <div class="mb-4">
-                        <h2 id="ranking-heading" class="text-base font-semibold">Peringkat Pengeluaran per Kategori</h2>
-                        <p class="mt-1 text-sm text-[var(--muted-foreground)]">Urutan kategori dari total pengeluaran terbesar pada <?= e($periodLabel) ?>.</p>
+                        <?php endif; ?>
                     </div>
+                </section>
 
-                    <?php if (!$composition['has_data']): ?>
-                        <div
-                            class="grid place-items-center rounded-2xl border border-dashed border-[var(--border)] bg-[var(--background)] p-10 text-center"
-                            role="status"
-                        >
-                            <span class="grid size-11 place-items-center rounded-full bg-[var(--muted)]" aria-hidden="true">
-                                <re-icon icon="layers" size="22"></re-icon>
-                            </span>
-                            <p id="ranking-empty" class="mt-3 font-semibold">Data pengeluaran belum tersedia untuk periode ini.</p>
-                            <p class="mt-1 text-sm text-[var(--muted-foreground)]">Peringkat akan muncul setelah ada pengeluaran tercatat.</p>
+                <section aria-labelledby="ranking-heading" class="col-span-8 h-full">
+                    <div class="card h-full">
+                        <div class="mb-4">
+                            <h2 id="ranking-heading" class="text-base font-semibold">Peringkat Pengeluaran per Kategori</h2>
+                            <p class="mt-1 text-sm text-[var(--muted-foreground)]">Urutan kategori dari total pengeluaran terbesar pada <?= e($periodLabel) ?>.</p>
                         </div>
-                    <?php else: ?>
-                        <div class="overflow-x-auto rounded-2xl border border-[var(--border)]">
-                            <table id="expense-ranking" class="w-full min-w-[42rem] text-sm" aria-describedby="ranking-heading">
-                                <caption class="sr-only">Peringkat kategori pengeluaran periode <?= e($periodLabel) ?></caption>
-                                <thead class="bg-[var(--muted)] text-left text-xs text-[var(--muted-foreground)]">
-                                    <tr>
-                                        <th scope="col" class="px-4 py-3 font-medium">ID</th>
-                                        <th scope="col" class="px-4 py-3 font-medium">Kategori</th>
-                                        <th scope="col" class="px-4 py-3 text-right font-medium">Total</th>
-                                        <th scope="col" class="px-4 py-3 text-right font-medium">Persentase</th>
-                                        <th scope="col" class="min-w-32 px-4 py-3 font-medium">Proporsi</th>
-                                        <th scope="col" class="px-4 py-3 text-right font-medium">Jumlah Transaksi</th>
-                                    </tr>
-                                </thead>
-                                <tbody class="divide-y divide-[var(--border)]">
-                                    <?php foreach ($composition['items'] as $index => $item): ?>
-                                        <?php
-                                        $rank = $index + 1;
-                                        $barWidth = max(0.0, min(100.0, (float) $item['percentage']));
-                                        ?>
-                                        <tr class="hover:bg-[var(--accent)]" data-category-id="<?= e((string) $item['category_id']) ?>">
-                                            <td data-field="rank" class="px-4 py-3 font-mono tabular-nums text-[var(--muted-foreground)]"><?= e((string) $rank) ?></td>
-                                            <th scope="row" class="px-4 py-3 font-medium">
-                                                <span class="inline-flex items-center gap-2">
-                                                    <span class="size-2.5 shrink-0 rounded-full" style="background-color: <?= e($palette[$index % count($palette)]) ?>" aria-hidden="true"></span>
-                                                    <?= e($item['category_name']) ?>
-                                                </span>
-                                            </th>
-                                            <td data-field="total" class="whitespace-nowrap px-4 py-3 text-right font-mono tabular-nums"><?= e($formatRupiah($item['total'])) ?></td>
-                                            <td data-field="percentage" class="whitespace-nowrap px-4 py-3 text-right font-mono tabular-nums"><?= e($formatPercentage($item['percentage'])) ?></td>
-                                            <td class="min-w-32 px-4 py-3">
-                                                <div
-                                                    class="h-2 overflow-hidden rounded-full bg-[var(--muted)]"
-                                                    role="progressbar"
-                                                    aria-valuenow="<?= e((string) (int) round($item['percentage'])) ?>"
-                                                    aria-valuemin="0"
-                                                    aria-valuemax="100"
-                                                    aria-label="Proporsi pengeluaran <?= e($item['category_name']) ?>"
-                                                >
-                                                    <i class="block h-full rounded-full bg-[var(--primary)]" style="width: <?= e(number_format($barWidth, 2, '.', '')) ?>%"></i>
-                                                </div>
-                                            </td>
-                                            <td data-field="transaction-count" class="whitespace-nowrap px-4 py-3 text-right font-mono tabular-nums"><?= e((string) $item['transaction_count']) ?></td>
+
+                        <?php if (!$composition['has_data']): ?>
+                            <div
+                                class="grid place-items-center rounded-2xl border border-dashed border-[var(--border)] bg-[var(--background)] p-10 text-center"
+                                role="status">
+                                <span class="grid size-11 place-items-center rounded-full bg-[var(--muted)]" aria-hidden="true">
+                                    <re-icon icon="layers" size="22"></re-icon>
+                                </span>
+                                <p id="ranking-empty" class="mt-3 font-semibold">Data pengeluaran belum tersedia untuk periode ini.</p>
+                                <p class="mt-1 text-sm text-[var(--muted-foreground)]">Peringkat akan muncul setelah ada pengeluaran tercatat.</p>
+                            </div>
+                        <?php else: ?>
+                            <div class="overflow-x-auto rounded-2xl border border-[var(--border)]">
+                                <table id="expense-ranking" class="w-full min-w-[42rem] text-sm" aria-describedby="ranking-heading">
+                                    <caption class="sr-only">Peringkat kategori pengeluaran periode <?= e($periodLabel) ?></caption>
+                                    <thead class="bg-[var(--muted)] text-left text-xs text-[var(--muted-foreground)]">
+                                        <tr>
+                                            <th scope="col" class="px-4 py-3 font-medium">ID</th>
+                                            <th scope="col" class="px-4 py-3 font-medium">Kategori</th>
+                                            <th scope="col" class="px-4 py-3 text-right font-medium">Total</th>
+                                            <th scope="col" class="px-4 py-3 text-right font-medium">Persentase</th>
+                                            <th scope="col" class="min-w-32 px-4 py-3 font-medium">Proporsi</th>
+                                            <th scope="col" class="px-4 py-3 text-right font-medium">Jumlah Transaksi</th>
                                         </tr>
-                                    <?php endforeach; ?>
-                                </tbody>
-                            </table>
-                        </div>
-                    <?php endif; ?>
-                </div>
-            </section>
+                                    </thead>
+                                    <tbody class="divide-y divide-[var(--border)]">
+                                        <?php foreach ($composition['items'] as $index => $item): ?>
+                                            <?php
+                                            $rank = $index + 1;
+                                            $barWidth = max(0.0, min(100.0, (float) $item['percentage']));
+                                            ?>
+                                            <tr class="hover:bg-[var(--accent)]" data-category-id="<?= e((string) $item['category_id']) ?>">
+                                                <td data-field="rank" class="px-4 py-3 font-mono tabular-nums text-[var(--muted-foreground)]"><?= e((string) $rank) ?></td>
+                                                <th scope="row" class="px-4 py-3 font-medium">
+                                                    <span class="inline-flex items-center gap-2">
+                                                        <span class="size-2.5 shrink-0 rounded-full" style="background-color: <?= e($palette[$index % count($palette)]) ?>" aria-hidden="true"></span>
+                                                        <?= e($item['category_name']) ?>
+                                                    </span>
+                                                </th>
+                                                <td data-field="total" class="whitespace-nowrap px-4 py-3 text-right font-mono tabular-nums"><?= e($formatRupiah($item['total'])) ?></td>
+                                                <td data-field="percentage" class="whitespace-nowrap px-4 py-3 text-right font-mono tabular-nums"><?= e($formatPercentage($item['percentage'])) ?></td>
+                                                <td class="min-w-32 px-4 py-3">
+                                                    <div
+                                                        class="h-2 overflow-hidden rounded-full bg-[var(--muted)]"
+                                                        role="progressbar"
+                                                        aria-valuenow="<?= e((string) (int) round($item['percentage'])) ?>"
+                                                        aria-valuemin="0"
+                                                        aria-valuemax="100"
+                                                        aria-label="Proporsi pengeluaran <?= e($item['category_name']) ?>">
+                                                        <i class="block h-full rounded-full bg-[var(--primary)]" style="width: <?= e(number_format($barWidth, 2, '.', '')) ?>%"></i>
+                                                    </div>
+                                                </td>
+                                                <td data-field="transaction-count" class="whitespace-nowrap px-4 py-3 text-right font-mono tabular-nums"><?= e((string) $item['transaction_count']) ?></td>
+                                            </tr>
+                                        <?php endforeach; ?>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <?php endif; ?>
+                    </div>
+                </section>
 
-            <section aria-labelledby="top-expenses-heading" class="mb-4">
+            </div>
+
+            <!-- <section aria-labelledby="top-expenses-heading" class="mb-4">
                 <div class="card">
                     <div class="mb-4">
                         <h2 id="top-expenses-heading" class="text-base font-semibold">5 Transaksi Pengeluaran Terbesar</h2>
@@ -435,7 +434,7 @@ $periodIso = sprintf('%04d-%02d', $period['year'], $period['month']);
                         </div>
                     <?php endif; ?>
                 </div>
-            </section>
+            </section> -->
 
             <section aria-labelledby="comparison-heading">
                 <div class="card">
@@ -447,8 +446,7 @@ $periodIso = sprintf('%04d-%02d', $period['year'], $period['month']);
                     <?php if ($comparison === []): ?>
                         <div
                             class="grid place-items-center rounded-2xl border border-dashed border-[var(--border)] bg-[var(--background)] p-10 text-center"
-                            role="status"
-                        >
+                            role="status">
                             <span class="grid size-11 place-items-center rounded-full bg-[var(--muted)]" aria-hidden="true">
                                 <re-icon icon="course-up" size="22"></re-icon>
                             </span>
@@ -515,4 +513,3 @@ $periodIso = sprintf('%04d-%02d', $period['year'], $period['month']);
 </body>
 
 </html>
-

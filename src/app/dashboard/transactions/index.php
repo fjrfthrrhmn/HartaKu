@@ -157,7 +157,7 @@ $hasTransactionFormErrors = $state['errors'] !== [] && ($isTransactionFormPost |
             <section aria-labelledby="transaction-filter-heading" class="card mb-4">
                 <h2 id="transaction-filter-heading" class="text-base font-semibold">Filter &amp; Pencarian</h2>
                 <form method="get" action="" id="transaction-filter" class="mt-4 space-y-4">
-                    <div class="grid gap-3 lg:grid-cols-6 lg:items-end">
+                    <div class="grid gap-3 lg:grid-cols-6">
                         <div class="lg:col-span-4">
                             <label for="q" class="fl mb-1.5">Kata kunci</label>
                             <input
@@ -171,7 +171,7 @@ $hasTransactionFormErrors = $state['errors'] !== [] && ($isTransactionFormPost |
                                 aria-describedby="q-hint">
                             <p id="q-hint" class="hint mt-1.5">Cari berdasarkan catatan atau nama kategori.</p>
                         </div>
-                        <div class="flex items-end gap-2 lg:col-span-2">
+                        <div class="flex items-center gap-2 lg:col-span-2">
                             <button type="submit" class="btn b-pri w-full">
                                 <re-icon icon="search" size="16" aria-hidden="true"></re-icon>
                                 Cari

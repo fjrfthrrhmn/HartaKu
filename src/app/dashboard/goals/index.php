@@ -77,9 +77,8 @@ foreach ($goals as $goal) {
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Lora:ital,wght@0,400..700;1,400..700&display=swap"
-      rel="stylesheet"
-    />
+        href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Lora:ital,wght@0,400..700;1,400..700&display=swap"
+        rel="stylesheet" />
 </head>
 
 <body class="min-h-screen bg-[var(--background)] text-[var(--foreground)] antialiased">
@@ -96,8 +95,7 @@ foreach ($goals as $goal) {
                     <a
                         href="<?= e($baseGoalUrl . '?create=1') ?>"
                         class="btn b-pri"
-                        data-open-dialog="goal-dialog"
-                    >
+                        data-open-dialog="goal-dialog">
                         <re-icon icon="plus" size="16" aria-hidden="true"></re-icon>
                         Tambah Target
                     </a>
@@ -169,8 +167,7 @@ foreach ($goals as $goal) {
                     <div
                         id="goals-empty"
                         class="grid place-items-center rounded-2xl border border-dashed border-[var(--border)] bg-[var(--card)] p-10 text-center"
-                        role="status"
-                    >
+                        role="status">
                         <span class="grid size-11 place-items-center rounded-full bg-[var(--muted)]" aria-hidden="true">
                             <re-icon icon="target" size="22"></re-icon>
                         </span>
@@ -178,8 +175,7 @@ foreach ($goals as $goal) {
                         <a
                             href="<?= e($baseGoalUrl . '?create=1') ?>"
                             class="btn b-pri mt-4"
-                            data-open-dialog="goal-dialog"
-                        >
+                            data-open-dialog="goal-dialog">
                             <re-icon icon="plus" size="16" aria-hidden="true"></re-icon>
                             Tambah Target
                         </a>
@@ -227,14 +223,14 @@ foreach ($goals as $goal) {
                                     <p class="hint mt-1 font-mono tabular-nums"><?= e($formatPercentage($percent)) ?></p>
                                 </div>
 
-                                <div class="mt-5 flex flex-wrap items-center gap-2 pt-1 mt-auto">
+                                <div class="mt-5 flex flex-wrap items-center justify-end gap-2 pt-1 mt-auto">
+                                    <a href="<?= e($baseSavingsUrl . '?goal_id=' . (string) $goal['id']) ?>" class="btn b-out border border-[var(--border)]">
+                                        <re-icon icon="receipt-text" size="16" aria-hidden="true" class="stroke-2"></re-icon>
+                                        Lihat Setoran
+                                    </a>
                                     <a href="<?= e($baseGoalUrl . '?edit=' . (string) $goal['id']) ?>" class="btn b-out border border-[var(--border)]">
                                         <re-icon icon="pen" size="16" aria-hidden="true"></re-icon>
                                         Ubah
-                                    </a>
-                                    <a href="<?= e($baseSavingsUrl . '?goal_id=' . (string) $goal['id']) ?>" class="btn b-gho">
-                                        <re-icon icon="receipt-text" size="16" aria-hidden="true"></re-icon>
-                                        Lihat Setoran
                                     </a>
                                     <form method="post" action="" class="inline-flex">
                                         <input type="hidden" name="csrf_token" value="<?= e(csrfToken()) ?>">
@@ -242,10 +238,9 @@ foreach ($goals as $goal) {
                                         <input type="hidden" name="goal_id" value="<?= e((string) $goal['id']) ?>">
                                         <button
                                             type="submit"
-                                            class="btn b-gho text-[var(--destructive)]"
+                                            class="btn btn-destructive"
                                             data-delete-trigger
-                                            data-goal-label="<?= e($deleteLabel) ?>"
-                                        >
+                                            data-goal-label="<?= e($deleteLabel) ?>">
                                             <re-icon icon="trash" size="16" aria-hidden="true"></re-icon>
                                             Hapus
                                         </button>
@@ -263,8 +258,7 @@ foreach ($goals as $goal) {
         id="goal-dialog"
         class="max-h-[90vh] overflow-y-auto"
         aria-labelledby="goal-form-heading"
-        <?= $openGoalDialog ? ' open data-auto-open="true"' : '' ?>
-    >
+        <?= $openGoalDialog ? ' open data-auto-open="true"' : '' ?>>
         <div class="flex items-start justify-between gap-3">
             <div>
                 <h2 id="goal-form-heading" class="text-lg font-semibold">
@@ -279,8 +273,7 @@ foreach ($goals as $goal) {
                 class="btn b-gho ico"
                 data-close-dialog="goal-dialog"
                 aria-label="Tutup dialog"
-                title="Tutup"
-            >
+                title="Tutup">
                 <re-icon icon="close" size="16" aria-hidden="true"></re-icon>
             </button>
         </div>
@@ -320,8 +313,7 @@ foreach ($goals as $goal) {
                     value="<?= e($old['target_nominal']) ?>"
                     placeholder="0"
                     class="inp"
-                    aria-describedby="target_nominal-hint"
-                >
+                    aria-describedby="target_nominal-hint">
                 <p id="target_nominal-hint" class="hint mt-1.5">Harus lebih besar dari 0.</p>
             </div>
 
@@ -343,8 +335,7 @@ foreach ($goals as $goal) {
         id="delete-dialog"
         class="max-h-[90vh] overflow-y-auto"
         aria-labelledby="delete-dialog-title"
-        aria-describedby="delete-dialog-description"
-    >
+        aria-describedby="delete-dialog-description">
         <div class="flex items-start gap-3">
             <span class="grid size-11 shrink-0 place-items-center rounded-full bg-[var(--muted)] text-[var(--destructive)]" aria-hidden="true">
                 <re-icon icon="trash" size="20"></re-icon>
