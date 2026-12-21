@@ -1,14 +1,13 @@
 <?php
 
 /**
- * Mengambil daftar transaksi milik user sesuai filter opsional.
+ * Membangun klausa WHERE filter transaksi bersama untuk query daftar dan agregat.
  *
- * @param PDO $pdo Koneksi database.
- * @param int $userId ID user.
+ * @param int $userId ID user pemilik.
  * @param array{type:string, category_id:int, date_from:string, date_to:string, q:string} $filters Filter ternormalisasi.
- * @return array<int, array{id:int, user_id:int, category_id:int, jumlah:float, tanggal:string, catatan:?string, category_name:string, category_type:string}> Daftar transaksi terbaru lebih dulu.
+ * @return array{where:string, params:array<string, mixed>} Klausa WHERE (tanpa kata WHERE) dan parameter bind.
  */
-function listTransactions(PDO $pdo, int $userId, array $filters): array
+function buildTransactionWhere(int $userId, array $filters): array
 {
     $where = ['t.user_id = :user_id'];
     $params = ['user_id' => $userId];
@@ -37,15 +36,40 @@ function listTransactions(PDO $pdo, int $userId, array $filters): array
         $params['q_category'] = $pattern;
     }
 
-    $stmt = $pdo->prepare(
-        'SELECT t.id, t.user_id, t.category_id, t.jumlah, t.tanggal, t.catatan,
+    return ['where' => implode(' AND ', $where), 'params' => $params];
+}
+
+/**
+ * Mengambil daftar transaksi milik user sesuai filter opsional.
+ *
+ * @param PDO $pdo Koneksi database.
+ * @param int $userId ID user.
+ * @param array{type:string, category_id:int, date_from:string, date_to:string, q:string} $filters Filter ternormalisasi.
+ * @param int|null $limit Batas baris; null berarti semua baris (dipakai ekspor).
+ * @param int $offset Offset baris untuk pagination.
+ * @return array<int, array{id:int, user_id:int, category_id:int, jumlah:float, tanggal:string, catatan:?string, category_name:string, category_type:string}> Daftar transaksi terbaru lebih dulu.
+ */
+function listTransactions(PDO $pdo, int $userId, array $filters, ?int $limit = null, int $offset = 0): array
+{
+    ['where' => $where, 'params' => $params] = buildTransactionWhere($userId, $filters);
+
+    $sql = 'SELECT t.id, t.user_id, t.category_id, t.jumlah, t.tanggal, t.catatan,
                 c.nama AS category_name, c.tipe AS category_type
            FROM transactions t
            JOIN categories c ON c.id = t.category_id
-          WHERE ' . implode(' AND ', $where) . '
-          ORDER BY t.tanggal DESC, t.id DESC'
-    );
-    $stmt->execute($params);
+          WHERE ' . $where . '
+          ORDER BY t.tanggal DESC, t.id DESC';
+    if ($limit !== null) {
+        $sql .= ' LIMIT :limit OFFSET :offset';
+        $params['limit'] = $limit;
+        $params['offset'] = $offset;
+    }
+
+    $stmt = $pdo->prepare($sql);
+    foreach ($params as $name => $value) {
+        $stmt->bindValue($name, $value, is_int($value) ? PDO::PARAM_INT : PDO::PARAM_STR);
+    }
+    $stmt->execute();
 
     $rows = [];
     foreach ($stmt->fetchAll() as $row) {
@@ -53,6 +77,39 @@ function listTransactions(PDO $pdo, int $userId, array $filters): array
     }
 
     return $rows;
+}
+
+/**
+ * Menghitung ringkasan seluruh transaksi milik user sesuai filter via query agregat.
+ *
+ * @param PDO $pdo Koneksi database.
+ * @param int $userId ID user.
+ * @param array{type:string, category_id:int, date_from:string, date_to:string, q:string} $filters Filter ternormalisasi.
+ * @return array{count:int, total_income:float, total_expense:float} Jumlah transaksi sesuai filter dan total pemasukan/pengeluaran seluruhnya.
+ */
+function summarizeTransactionsForUser(PDO $pdo, int $userId, array $filters): array
+{
+    ['where' => $where, 'params' => $params] = buildTransactionWhere($userId, $filters);
+
+    $stmt = $pdo->prepare(
+        "SELECT COUNT(*) AS total,
+                COALESCE(SUM(CASE WHEN c.tipe = 'pemasukan' THEN t.jumlah ELSE 0 END), 0) AS total_income,
+                COALESCE(SUM(CASE WHEN c.tipe = 'pengeluaran' THEN t.jumlah ELSE 0 END), 0) AS total_expense
+           FROM transactions t
+           JOIN categories c ON c.id = t.category_id
+          WHERE $where"
+    );
+    foreach ($params as $name => $value) {
+        $stmt->bindValue($name, $value, is_int($value) ? PDO::PARAM_INT : PDO::PARAM_STR);
+    }
+    $stmt->execute();
+    $row = $stmt->fetch();
+
+    return [
+        'count' => $row === false ? 0 : (int) $row['total'],
+        'total_income' => $row === false ? 0.0 : (float) $row['total_income'],
+        'total_expense' => $row === false ? 0.0 : (float) $row['total_expense'],
+    ];
 }
 
 /**

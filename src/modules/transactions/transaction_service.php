@@ -119,30 +119,59 @@ function getTransactionsForUser(PDO $pdo, int $userId, array $filters): array
 }
 
 /**
- * Menghitung ringkasan tampilan dari daftar transaksi yang sedang ditampilkan (FR-10).
+ * Ukuran halaman daftar transaksi (maksimal 10 baris per halaman).
  *
- * @param array<int, array<string, mixed>> $transactions Daftar transaksi hasil query.
- * @return array{count:int, total_income:float, total_expense:float} Jumlah transaksi, total pemasukan, dan total pengeluaran.
+ * @return int Jumlah baris per halaman.
  */
-function summarizeTransactions(array $transactions): array
+function getTransactionPageSize(): int
 {
-    $totalIncome = 0.0;
-    $totalExpense = 0.0;
+    return 10;
+}
 
-    foreach ($transactions as $transaction) {
-        $amount = (float) ($transaction['jumlah'] ?? 0);
-        $type = (string) ($transaction['category_type'] ?? '');
-        if ($type === 'pemasukan') {
-            $totalIncome += $amount;
-        } elseif ($type === 'pengeluaran') {
-            $totalExpense += $amount;
-        }
+/**
+ * Menormalisasi parameter halaman dari query string menjadi integer positif.
+ *
+ * @param mixed $raw Nilai mentah dari $_GET['page'].
+ * @return int Halaman minimal 1; nilai 0, negatif, dan non-numerik menjadi 1.
+ */
+function normalizeTransactionPage(mixed $raw): int
+{
+    if (is_int($raw)) {
+        return $raw >= 1 ? $raw : 1;
     }
+    $page = trim((string) $raw);
+
+    return ctype_digit($page) && (int) $page >= 1 ? (int) $page : 1;
+}
+
+/**
+ * Mengambil satu halaman transaksi milik user beserta ringkasan seluruh hasil filter (FR-10).
+ *
+ * @param PDO $pdo Koneksi database.
+ * @param int $userId ID user.
+ * @param array{type:string, category_id:int, date_from:string, date_to:string, q:string} $filters Filter ternormalisasi.
+ * @param mixed $rawPage Halaman mentah; di-clamp ke rentang valid [1, total_pages].
+ * @return array{items:array, summary:array{count:int, total_income:float, total_expense:float}, pagination:array{page:int, per_page:int, total:int, total_pages:int, offset:int}} Item halaman aktif, ringkasan seluruh filter, dan metadata pagination.
+ */
+function getTransactionPageForUser(PDO $pdo, int $userId, array $filters, mixed $rawPage): array
+{
+    $summary = summarizeTransactionsForUser($pdo, $userId, $filters);
+    $perPage = getTransactionPageSize();
+    $total = $summary['count'];
+    $totalPages = $total > 0 ? (int) ceil($total / $perPage) : 1;
+    $page = min(normalizeTransactionPage($rawPage), $totalPages);
+    $offset = ($page - 1) * $perPage;
 
     return [
-        'count' => count($transactions),
-        'total_income' => $totalIncome,
-        'total_expense' => $totalExpense,
+        'items' => listTransactions($pdo, $userId, $filters, $perPage, $offset),
+        'summary' => $summary,
+        'pagination' => [
+            'page' => $page,
+            'per_page' => $perPage,
+            'total' => $total,
+            'total_pages' => $totalPages,
+            'offset' => $offset,
+        ],
     ];
 }
 
