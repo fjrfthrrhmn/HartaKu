@@ -227,7 +227,7 @@ $openDrawer = isset($_GET['drawer']) && $_GET['drawer'] === 'password';
                         <re-icon icon="eye-off" class="hidden size-5 stroke-2" data-icon-hide></re-icon>
                     </button>
                 </div>
-                <p id="new-password-hint" class="hint">Kata sandi baru minimal 8 karakter.</p>
+                <p id="new-password-hint" class="hint">Kata sandi baru minimal 8 karakter dan harus berbeda dari kata sandi saat ini.</p>
             </div>
             <div class="flex justify-end gap-2 pt-2">
                 <button type="button" class="btn btn-outline" data-close="profileDrawer">Batal</button>
