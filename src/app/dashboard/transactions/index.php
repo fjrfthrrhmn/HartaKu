@@ -24,8 +24,10 @@ $editing = $state['editing'];
 $old = $state['old'];
 $filters = $state['filters'];
 $categories = getCategoriesForUser($pdo, $userId);
-$transactions = getTransactionsForUser($pdo, $userId, $filters);
-$summary = summarizeTransactions($transactions);
+$pageResult = getTransactionPageForUser($pdo, $userId, $filters, $_GET['page'] ?? '1');
+$transactions = $pageResult['items'];
+$summary = $pageResult['summary'];
+$pagination = $pageResult['pagination'];
 $error = getFlash('error');
 $success = getFlash('success');
 
@@ -34,6 +36,38 @@ $formatRupiah = static function (float $amount): string {
 };
 
 $baseTransactionUrl = appUrl('src/app/dashboard/transactions/index.php');
+$buildPageUrl = static function (int $page) use ($filters, $baseTransactionUrl): string {
+    $params = [];
+    if ($filters['type'] !== '') {
+        $params['type'] = $filters['type'];
+    }
+    if ($filters['category_id'] > 0) {
+        $params['category_id'] = $filters['category_id'];
+    }
+    if ($filters['date_from'] !== '') {
+        $params['date_from'] = $filters['date_from'];
+    }
+    if ($filters['date_to'] !== '') {
+        $params['date_to'] = $filters['date_to'];
+    }
+    if ($filters['q'] !== '') {
+        $params['q'] = $filters['q'];
+    }
+    $params['page'] = $page;
+
+    return $baseTransactionUrl . '?' . http_build_query($params);
+};
+$paginationInfo = $pagination['total'] === 0
+    ? 'Menampilkan 0 dari 0'
+    : 'Menampilkan ' . ($pagination['offset'] + 1) . '–' . ($pagination['offset'] + count($transactions)) . ' dari ' . $pagination['total'];
+$pageNumbers = [];
+if ($pagination['total_pages'] > 1) {
+    $pageNumbers = array_values(array_unique(array_filter(
+        [1, $pagination['total_pages'], $pagination['page'] - 1, $pagination['page'], $pagination['page'] + 1],
+        static fn (int $number): bool => $number >= 1 && $number <= $pagination['total_pages']
+    )));
+    sort($pageNumbers);
+}
 $hasAdvancedFilters = $filters['type'] !== ''
     || $filters['category_id'] > 0
     || $filters['date_from'] !== ''
@@ -120,7 +154,7 @@ $hasTransactionFormErrors = $state['errors'] !== [] && ($isTransactionFormPost |
                         </div>
                         <div>
                             <b id="transaction-summary-count" class="block font-mono text-2xl font-semibold tracking-tight tabular-nums text-white"><?= e((string) $summary['count']) ?></b>
-                            <p class="mt-2 text-xs text-[var(--primary-foreground)]">Jumlah transaksi yang tampil sesuai filter dan pencarian saat ini.</p>
+                            <p class="mt-2 text-xs text-[var(--primary-foreground)]">Jumlah seluruh transaksi sesuai filter dan pencarian saat ini.</p>
                         </div>
                     </div>
 
@@ -133,7 +167,7 @@ $hasTransactionFormErrors = $state['errors'] !== [] && ($isTransactionFormPost |
                         </div>
                         <div>
                             <b id="transaction-summary-income" class="block font-mono text-2xl font-semibold tracking-tight tabular-nums text-white"><?= e($formatRupiah($summary['total_income'])) ?></b>
-                            <p class="mt-2 text-xs text-[var(--primary-foreground)]">Total nominal uang masuk dari seluruh transaksi yang ditampilkan.</p>
+                            <p class="mt-2 text-xs text-[var(--primary-foreground)]">Total nominal uang masuk dari seluruh transaksi sesuai filter.</p>
                         </div>
                     </div>
 
@@ -146,7 +180,7 @@ $hasTransactionFormErrors = $state['errors'] !== [] && ($isTransactionFormPost |
                         </div>
                         <div>
                             <b id="transaction-summary-expense" class="block font-mono text-2xl font-semibold tracking-tight tabular-nums text-white"><?= e($formatRupiah($summary['total_expense'])) ?></b>
-                            <p class="mt-2 text-xs text-[var(--primary-foreground)]">Total nominal uang keluar dari seluruh transaksi yang ditampilkan.</p>
+                            <p class="mt-2 text-xs text-[var(--primary-foreground)]">Total nominal uang keluar dari seluruh transaksi sesuai filter.</p>
                         </div>
                     </div>
                 </div>
@@ -218,6 +252,7 @@ $hasTransactionFormErrors = $state['errors'] !== [] && ($isTransactionFormPost |
 
             <section aria-labelledby="transactions-heading">
                 <h2 id="transactions-heading" class="mb-3 text-base font-semibold">Daftar Transaksi</h2>
+                <p id="transaction-pagination-info" class="mb-3 text-sm text-[var(--muted-foreground)]"><?= e($paginationInfo) ?></p>
                 <?php if ($transactions === []): ?>
                     <div
                         id="transactions-empty"
@@ -245,7 +280,7 @@ $hasTransactionFormErrors = $state['errors'] !== [] && ($isTransactionFormPost |
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-[var(--border)]">
-                                <?php $index = 1; ?>
+                                <?php $index = $pagination['offset'] + 1; ?>
                                 <?php foreach ($transactions as $transaction): ?>
                                     <?php
                                     $isIncome = $transaction['category_type'] === 'pemasukan';
@@ -307,6 +342,35 @@ $hasTransactionFormErrors = $state['errors'] !== [] && ($isTransactionFormPost |
                             </tbody>
                         </table>
                     </div>
+                <?php endif; ?>
+
+                <?php if ($pagination['total_pages'] > 1): ?>
+                    <nav aria-label="Navigasi halaman transaksi" class="mt-4 flex flex-wrap items-center gap-2">
+                        <?php if ($pagination['page'] > 1): ?>
+                            <a href="<?= e($buildPageUrl($pagination['page'] - 1)) ?>" class="btn b-out border border-[var(--border)]">Sebelumnya</a>
+                        <?php else: ?>
+                            <span class="btn b-out border border-[var(--border)] opacity-50" aria-disabled="true">Sebelumnya</span>
+                        <?php endif; ?>
+
+                        <?php $previousNumber = null; ?>
+                        <?php foreach ($pageNumbers as $number): ?>
+                            <?php if ($previousNumber !== null && $number > $previousNumber + 1): ?>
+                                <span aria-hidden="true">…</span>
+                            <?php endif; ?>
+                            <?php if ($number === $pagination['page']): ?>
+                                <a href="<?= e($buildPageUrl($number)) ?>" class="btn b-pri" aria-current="page"><?= e((string) $number) ?></a>
+                            <?php else: ?>
+                                <a href="<?= e($buildPageUrl($number)) ?>" class="btn b-out border border-[var(--border)]"><?= e((string) $number) ?></a>
+                            <?php endif; ?>
+                            <?php $previousNumber = $number; ?>
+                        <?php endforeach; ?>
+
+                        <?php if ($pagination['page'] < $pagination['total_pages']): ?>
+                            <a href="<?= e($buildPageUrl($pagination['page'] + 1)) ?>" class="btn b-out border border-[var(--border)]">Berikutnya</a>
+                        <?php else: ?>
+                            <span class="btn b-out border border-[var(--border)] opacity-50" aria-disabled="true">Berikutnya</span>
+                        <?php endif; ?>
+                    </nav>
                 <?php endif; ?>
             </section>
         </div>

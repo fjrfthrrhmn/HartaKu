@@ -333,6 +333,66 @@ try {
             'FR-13 hapus transaksi milik sendiri'
         );
     }
+
+    // FR-10 pagination: user khusus dengan 12 pengeluaran langsung via DB agar total pasti 12.
+    $emailC = "e2e-tx-page-$suffix@example.com";
+    $cookieC = tempnam(sys_get_temp_dir(), 'hktx');
+    $emails[] = $emailC;
+    $cookies[] = $cookieC;
+    ok(registerAndLogin($base, $emailC, 'E2E Pagination C', $password, $cookieC), 'Persiapan registrasi dan login user pagination', $emailC);
+    $userIdC = findUserId($pdo, $emailC);
+    $catExpenseC = createCategory($pdo, $userIdC, 'MakanPaginationE2E', 'pengeluaran');
+    $insertTx = $pdo->prepare('INSERT INTO transactions (user_id, category_id, jumlah, tanggal, catatan) VALUES (:user_id, :category_id, :jumlah, :tanggal, :catatan)');
+    for ($i = 1; $i <= 12; $i++) {
+        $insertTx->execute([
+            'user_id' => $userIdC,
+            'category_id' => $catExpenseC,
+            'jumlah' => (string) ($i * 1000),
+            'tanggal' => '2026-12-01',
+            'catatan' => sprintf('PaginationE2E %02d', $i),
+        ]);
+    }
+
+    $r = req('GET', $base . $txPath, [], $cookieC);
+    ok(
+        $r['status'] === 200 && substr_count($r['body'], 'data-transaction-id=') === 10
+        && str_contains($r['body'], 'Menampilkan 1–10 dari 12'),
+        'FR-10 pagination halaman 1 tampil 10 baris dan rentang 1–10 dari 12'
+    );
+    ok(
+        str_contains($r['body'], '>12</b>') && str_contains($r['body'], 'Rp 78.000,00'),
+        'FR-10 pagination ringkasan = seluruh 12 transaksi (count 12, total Rp 78.000,00)'
+    );
+    ok(
+        str_contains($r['body'], 'aria-label="Navigasi halaman transaksi"')
+        && str_contains($r['body'], 'aria-current="page"') && str_contains($r['body'], 'page=2'),
+        'FR-10 pagination halaman 1 punya navigasi, halaman aktif, dan tautan halaman 2'
+    );
+
+    $r = req('GET', $base . $txPath . '?page=2', [], $cookieC);
+    ok(
+        $r['status'] === 200 && substr_count($r['body'], 'data-transaction-id=') === 2
+        && str_contains($r['body'], 'Menampilkan 11–12 dari 12'),
+        'FR-10 pagination halaman 2 tampil 2 baris dan rentang 11–12 dari 12'
+    );
+
+    $r = req('GET', $base . $txPath . '?type=pengeluaran&q=PaginationE2E', [], $cookieC);
+    ok(
+        $r['status'] === 200 && substr_count($r['body'], 'data-transaction-id=') === 10
+        && str_contains($r['body'], 'Menampilkan 1–10 dari 12')
+        && str_contains($r['body'], 'type=pengeluaran') && str_contains($r['body'], 'q=PaginationE2E')
+        && str_contains($r['body'], 'page=2'),
+        'FR-14/FR-15 pagination mempertahankan filter type+q pada tautan halaman'
+    );
+
+    foreach ([['0', 10, 'Menampilkan 1–10 dari 12'], ['abc', 10, 'Menampilkan 1–10 dari 12'], ['999', 2, 'Menampilkan 11–12 dari 12']] as [$rawPage, $expectedRows, $expectedRange]) {
+        $r = req('GET', $base . $txPath . '?page=' . $rawPage, [], $cookieC);
+        ok(
+            $r['status'] === 200 && substr_count($r['body'], 'data-transaction-id=') === $expectedRows
+            && str_contains($r['body'], $expectedRange) && !str_contains($r['body'], 'SQLSTATE'),
+            "FR-10 pagination page=$rawPage aman dan di-clamp ke halaman valid"
+        );
+    }
 } catch (Throwable $e) {
     ok(false, 'Test berhenti karena error', $e->getMessage());
 } finally {
