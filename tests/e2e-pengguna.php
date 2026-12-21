@@ -200,6 +200,16 @@ $afterShort = userByEmail($email);
 ok(str_contains($rBad['body'], 'Password baru minimal 8 karakter') && $afterShort !== null && password_verify($pass, $afterShort['password']), 'FR-05 tolak password baru kurang dari 8 karakter', "url={$rBad['url']}");
 
 $r = req('GET', $profileUrl, [], $cookie);
+$rSame = req('POST', $profileUrl, ['csrf_token' => csrf($r['body']), 'action' => 'change_password', 'old_password' => $pass, 'new_password' => $pass], $cookie);
+$afterSame = userByEmail($email);
+ok(str_contains($rSame['body'], 'Password baru tidak boleh sama dengan password saat ini.') && $afterSame !== null && password_verify($pass, $afterSame['password']), 'FR-05 tolak password baru sama dengan password saat ini dan hash tidak berubah', "url={$rSame['url']}");
+
+$r = req('GET', $profileUrl, [], $cookie);
+$rSameType = req('POST', $profileUrl, ['csrf_token' => csrf($r['body']), 'action' => 'update_profile', 'nama' => 'E2E Baru', 'email' => $email, 'old_password' => $pass, 'new_password' => $pass], $cookie);
+$afterSameType = userByEmail($email);
+ok(str_contains($rSameType['body'], 'Password baru tidak boleh sama dengan password saat ini.') && $afterSameType !== null && password_verify($pass, $afterSameType['password']), 'FR-05 tolak password baru sama lewat jalur update_profile dan hash tidak berubah', "url={$rSameType['url']}");
+
+$r = req('GET', $profileUrl, [], $cookie);
 $rOkPw = req('POST', $profileUrl, ['csrf_token' => csrf($r['body']), 'action' => 'change_password', 'old_password' => $pass, 'new_password' => $pass2], $cookie);
 $afterPw = userByEmail($email);
 ok(str_contains($rOkPw['body'], 'Password berhasil diubah') && $afterPw !== null && password_verify($pass2, $afterPw['password']) && !password_verify($pass, $afterPw['password']), 'FR-05 ubah password valid memperbarui hash di DB', 'verifikasi password baru/lama gagal');

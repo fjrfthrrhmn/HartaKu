@@ -76,6 +76,9 @@ function changePasswordForUser(PDO $pdo, int $userId, string $oldPassword, strin
     if (!password_verify($oldPassword, $user['password'])) {
         $errors[] = 'Password lama tidak benar.';
     }
+    if (password_verify($newPassword, $user['password'])) {
+        $errors[] = 'Password baru tidak boleh sama dengan password saat ini.';
+    }
     if (strlen($newPassword) < 8) {
         $errors[] = 'Password baru minimal 8 karakter.';
     }
